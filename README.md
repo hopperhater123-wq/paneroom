@@ -74,11 +74,11 @@ Grenzen, die bleiben: Wer etwas sehen darf, kann es abfilmen. Das Wasserzeichen 
 
 ## Mitmachen
 
-Fehler, Ideen und Pull Requests sind willkommen. Sicherheitslücken bitte nicht öffentlich melden, sondern wie in [SECURITY.md](SECURITY.md) beschrieben.
+Fehler, Ideen und Pull Requests sind willkommen. Für Beiträge gilt die [Beitragsvereinbarung (CLA)](CLA.md), Details in [CONTRIBUTING.md](CONTRIBUTING.md). Sicherheitslücken bitte nicht öffentlich melden, sondern wie in [SECURITY.md](SECURITY.md) beschrieben.
 
 ## Lizenz
 
-[GNU AGPL-3.0](LICENSE). Du darfst den Code nutzen, ändern und weitergeben. Wer eine geänderte Fassung als Online-Dienst betreibt, muss den Quellcode dieser Fassung ebenfalls offenlegen.
+[GNU AGPL-3.0](LICENSE). Du darfst den Code nutzen, ändern und weitergeben. Wer eine geänderte Fassung als Online-Dienst betreibt, muss den Quellcode dieser Fassung ebenfalls offenlegen. Für Firmen, die das nicht können, gibt es auf Anfrage eine kommerzielle Lizenz.
 
 ---
 

@@ -62,6 +62,7 @@ export function combineKey(shares) {
  * @param {Uint8Array} [aad]  Zusatzdaten, die mitgeprüft werden (z. B. die Datei-ID)
  */
 export async function seal(plaintext, n, aad) {
+  if (!Number.isInteger(n) || n < 2) throw new RangeError("Es braucht mindestens zwei Anteile.");
   const raw = random(KEY_BYTES);
   const iv = random(IV_BYTES);
   try {

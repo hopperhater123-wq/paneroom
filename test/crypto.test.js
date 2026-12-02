@@ -60,3 +60,7 @@ test("wipe überschreibt mit Nullen", () => {
   wipe(a);
   assert.deepEqual(a, new Uint8Array(3));
 });
+
+test("seal lehnt weniger als zwei Beteiligte ab, bevor verschlüsselt wird", async () => {
+  await assert.rejects(seal(enc("x"), 1), RangeError);
+});

@@ -117,3 +117,4 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 .veil-t{font-weight:600}
 .veil-s{opacity:.75;font-size:15px;margin-top:6px}
 .viewer pre{font-family:inherit}
+.veil[hidden]{display:none}

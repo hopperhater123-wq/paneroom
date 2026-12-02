@@ -2,6 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { seal, open, wipe } from "./crypto.js";
 
+const MAX_BYTES = 50 * 1024 * 1024;
+let busy = false;
+// Gleichverteilte Zufallszahl in [0, n) ohne Modulo-Verzerrung
+const randomBelow = n => { const lim = Math.floor(0x100000000 / n) * n; let x; do { x = crypto.getRandomValues(new Uint32Array(1))[0]; } while(x >= lim); return x % n; };
+// Nicht in fremde Seiten einbetten lassen (Schutz vor Clickjacking)
+if(window.top !== window.self){ document.documentElement.hidden = true; }
+
 const aadFor = id => new TextEncoder().encode(`vitreo:item:${id}`);
 const NAMES = {L:"Lena", T:"Tarek"};
 const COLOR = {L:"#2438e8", T:"#b0304f"};
@@ -173,7 +180,7 @@ function viewerHtml(){
   const v = S.viewer;
   const stamp = `${NAMES[S.me]}, ${v.t}`;
   return `<div class="viewer"><header><span>${esc(v.title)}</span><button type="button" data-closeview>Schließen</button></header>
-    <div class="media" id="media"><div class="wm" aria-hidden="true">${Array(40).fill(`<span>${esc(stamp)}</span>`).join("")}</div>${v.blur ? '<div class="veil"><div><p class="veil-t">Ansicht verborgen</p><p class="veil-s">Das Fenster war nicht im Vordergrund.</p></div></div>' : ""}</div>
+    <div class="media" id="media"><div class="wm" aria-hidden="true">${Array(40).fill(`<span>${esc(stamp)}</span>`).join("")}</div><div class="veil"${v.blur ? "" : " hidden"}><div><p class="veil-t">Ansicht verborgen</p><p class="veil-s">Das Fenster war nicht im Vordergrund.</p></div></div></div>
     <footer>Nur auf diesem Gerät entschlüsselt. Kein Download.</footer></div>`;
 }
 function mountViewer(){
@@ -202,36 +209,48 @@ $("#screen").addEventListener("click", async e => {
   const ds = d.dataset;
   if(ds.open){ S.sheet = {type:"item", id:ds.open}; }
   else if(ds.ask){ if(!reqFor(ds.ask, S.me)) S.reqs.push({item:ds.ask, by:S.me, ok:false}); const it = S.items.find(i => i.id === ds.ask); S.sheet = null; log(`${NAMES[S.me]} fragt an, „${it.title}“ anzusehen`); }
-  else if(ds.approve){ const r = S.reqs.find(r => r.item === ds.approve && r.by !== S.me); r.ok = true; const it = S.items.find(i => i.id === ds.approve); log(`${NAMES[S.me]} gibt „${it.title}“ frei. Beide Schlüsselhälften liegen bereit`); }
+  else if(ds.approve){ const r = S.reqs.find(r => r.item === ds.approve && r.by !== S.me); if(!r) return; r.ok = true; const it = S.items.find(i => i.id === ds.approve); log(`${NAMES[S.me]} gibt „${it.title}“ frei. Beide Schlüsselhälften liegen bereit`); }
   else if(ds.deny){ S.reqs = S.reqs.filter(r => !(r.item === ds.deny && r.by !== S.me)); log(`${NAMES[S.me]} lehnt die Anfrage ab`); }
   else if(ds.view){
+    if(S.viewer || busy) return;
     const it = S.items.find(i => i.id === ds.view);
-    const bytes = await open({ciphertext:it.ciphertext, iv:it.iv}, [it.shares.L, it.shares.T], aadFor(it.id));
-    const url = it.kind === "note" ? null : URL.createObjectURL(new Blob([bytes], {type:it.mime}));
-    S.viewer = {title:it.title, kind:it.kind, bytes, url, t:now(), blur:false};
+    const r = reqFor(ds.view, S.me);
+    if(!it || it.dead || !r || !r.ok) return;
+    busy = true;
+    let bytes;
+    try { bytes = await open({ciphertext:it.ciphertext, iv:it.iv}, [it.shares.L, it.shares.T], aadFor(it.id)); }
+    catch(_) { busy = false; log(`„${it.title}“ ließ sich nicht entschlüsseln. Die Datei ist beschädigt oder ein Schlüsselanteil fehlt`); render(); return; }
+    finally { busy = false; }
+    let url = null;
+    if(it.kind !== "note"){ url = URL.createObjectURL(new Blob([bytes], {type:it.mime})); bytes.fill(0); bytes = null; }
+    S.viewer = {title:it.title, kind:it.kind, bytes, url, t:now(), blur:!document.hasFocus()};
     S.reqs = S.reqs.filter(r => !(r.item === it.id && r.by === S.me));
     S.sheet = null;
     log(`${NAMES[S.me]} sieht „${it.title}“ an. Die Freigabe ist damit verbraucht`);
   }
   else if(ds.delask){ S.sheet.confirm = true; }
   else if(ds.kill){ const it = S.items.find(i => i.id === ds.kill); kill(it); S.sheet = null; log(`${NAMES[S.me]} hat „${it.title}“ allein gelöscht`); }
-  else if(ds.invite){ S.code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6,"0").replace(/(\d{3})(\d{3})/,"$1 $2"); S.sheet = {type:"invite"}; }
-  else if(ds.panic){ S.sheet = {type:"panic"}; }
-  else if(ds.wipe){ S.items.forEach(kill); S.reqs = []; S.sheet = null; log(`${NAMES[S.me]} hat den ganzen Tresor gelöscht, ohne Zustimmung`); }
-  else if(ds.closeview){ closeViewer(); }
+  else if("invite" in ds){ S.code = String(randomBelow(1000000)).padStart(6,"0").replace(/(\d{3})(\d{3})/,"$1 $2"); S.sheet = {type:"invite"}; }
+  else if("panic" in ds){ S.sheet = {type:"panic"}; }
+  else if("wipe" in ds){ closeViewer(); S.items.forEach(kill); S.reqs = []; S.sheet = null; log(`${NAMES[S.me]} hat den ganzen Tresor gelöscht, ohne Zustimmung`); }
+  else if("closeview" in ds){ closeViewer(); }
   else if("close" in ds){ S.sheet = null; }
   render();
 });
 $("#screen").addEventListener("change", async e => {
   if(e.target.id !== "up" || !e.target.files[0]) return;
   const f = e.target.files[0];
+  e.target.value = "";
+  if(f.size > MAX_BYTES){ log(`„${f.name.slice(0,40)}“ ist größer als 50 MB. Die Demo nimmt nur kleinere Dateien an`); return; }
   const kind = f.type.startsWith("image/") ? "photo" : f.type.startsWith("video/") ? "video" : f.type.startsWith("audio/") ? "audio" : "note";
   await addItem(f.name.slice(0,40), kind, f.type || "text/plain", new Uint8Array(await f.arrayBuffer()), S.me);
   render();
 });
 
-const blurOn = () => { if(S.viewer && !S.viewer.blur){ S.viewer.blur = true; render(); } };
-const blurOff = () => { if(S.viewer && S.viewer.blur && !document.hidden){ S.viewer.blur = false; render(); } };
+// Nur den Schleier umschalten, nicht neu zeichnen: sonst startet ein laufendes Video neu.
+const setVeil = on => { if(!S.viewer) return; S.viewer.blur = on; const v = document.querySelector(".viewer .veil"); if(v) v.hidden = !on; };
+const blurOn = () => setVeil(true);
+const blurOff = () => { if(!document.hidden) setVeil(false); };
 window.addEventListener("blur", blurOn);
 window.addEventListener("focus", blurOff);
 document.addEventListener("visibilitychange", () => document.hidden ? blurOn() : blurOff());

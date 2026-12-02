@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keine Netzwerkzugriffe: Die Seite darf nichts nachladen und nichts senden. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Schauglas – Ansehen, ohne herzugeben</title>
+<meta name="description" content="Ende-zu-Ende verschlüsselter Tresor: Inhalte nur gemeinsam freigeben, jede Ansicht mit Namen, löschen kann jeder allein. Open-Source-Prototyp.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Schauglas Start"><img src="assets/icon.svg" alt="" width="28" height="28">Schauglas</a>
+  <a class="btn" id="repo" href="https://github.com/">Quellcode</a>
+</div></nav>
+
+<main id="top">
+<section class="wrap hero">
+  <div class="top">
+    <h1>Ansehen, ohne herzugeben.</h1>
+    <p class="lead">Ein Tresor für Fotos, Videos und Dokumente. Geöffnet wird nur, wenn alle zustimmen. Löschen kann jeder allein. Jede Ansicht trägt einen Namen.</p>
+  </div>
+  <div class="pane" id="pane">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <svg class="scene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M0 300 C180 250 300 280 460 262 S760 230 900 268 S1100 250 1200 270 V338 H0Z" fill="#6e3157"/>
+      <path d="M0 318 C220 296 420 312 640 304 S1000 296 1200 310 V338 H0Z" fill="#53234a"/>
+      <path d="M300 430 H760 V452 H300Z" fill="#2a0f22"/>
+      <g fill="#2a0f22"><rect x="330" y="452" width="10" height="70"/><rect x="520" y="452" width="10" height="70"/><rect x="720" y="452" width="10" height="70"/></g>
+      <g fill="#1d0918">
+        <circle cx="560" cy="340" r="20"/><path d="M532 432 C530 380 540 362 560 362 C584 362 594 384 592 432Z"/>
+        <circle cx="612" cy="348" r="18"/><path d="M588 432 C588 388 596 370 614 370 C634 370 642 390 640 432Z"/>
+        <path d="M586 392 C596 386 604 386 610 392" stroke="#1d0918" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="mark" aria-hidden="true"><span id="markText">Lena und Tarek</span></div>
+    <div class="slab" id="slab"><p id="frostText">Schauglas. Erst wenn beide bestätigen, wird es klar.</p></div>
+    <div class="thumbs">
+      <button type="button" class="thumb" id="thL" aria-pressed="false"><span class="ring"><svg viewBox="0 0 32 32" fill="none" stroke="#2438e8" stroke-width="1.8" stroke-linecap="round"><path d="M9 10a9 9 0 0114 0M7 15a9 9 0 0118 0M11 26c-2-3-2-6-2-9a7 7 0 0114 0v1M16 17v3c0 3 1 5 3 7M12.5 16a3.5 3.5 0 017 0v4c0 2 .5 4 1.5 5"/></svg></span>Lena bestätigt</button>
+      <button type="button" class="thumb" id="thT" aria-pressed="false"><span class="ring"><svg viewBox="0 0 32 32" fill="none" stroke="#b0304f" stroke-width="1.8" stroke-linecap="round"><path d="M9 10a9 9 0 0114 0M7 15a9 9 0 0118 0M11 26c-2-3-2-6-2-9a7 7 0 0114 0v1M16 17v3c0 3 1 5 3 7M12.5 16a3.5 3.5 0 017 0v4c0 2 .5 4 1.5 5"/></svg></span>Tarek bestätigt</button>
+    </div>
+  </div>
+  <p class="hint">Tippe beide Fingerabdrücke an. Eine Bestätigung allein reicht nicht.</p>
+  <p class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="#2438e8" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Diese Seite lädt nichts nach und sendet nichts. Alles passiert in deinem Browser.</p>
+</section>
+
+<section class="wrap band">
+  <h2>Drei Regeln</h2>
+  <div class="rules">
+    <div><h3>Ansehen nur gemeinsam</h3><p>Jede Datei hat einen eigenen Schlüssel, geteilt in so viele Anteile, wie Personen beteiligt sind. Ein Anteil allein ist Zufallsrauschen.</p></div>
+    <div><h3>Löschen kann jeder allein</h3><p>Niemand muss um Erlaubnis fragen. Bei intimen Aufnahmen sieht es auch der Bundesgerichtshof so (VI ZR 271/14).</p></div>
+    <div><h3>Jede Ansicht trägt einen Namen</h3><p>Weil man einen Bildschirm immer abfilmen kann, steht im Bild, wer schaut und wann.</p></div>
+  </div>
+</section>
+
+<section class="wrap band" id="demo">
+  <h2>Probier es aus</h2>
+  <div class="demo">
+    <div>
+      <div class="who" role="group" aria-label="Ansicht wechseln">
+        <button type="button" id="asL" aria-pressed="true">Als Lena</button>
+        <button type="button" id="asT" aria-pressed="false">Als Tarek</button>
+      </div>
+      <div class="phone"><div class="screen" id="screen"></div></div>
+    </div>
+    <div class="side">
+      <h3>So geht es</h3>
+      <ol class="steps">
+        <li>Tarek möchte „Gardasee, Abend“ sehen. Gib es als Lena frei.</li>
+        <li>Wechsle zu Tarek und entsperre die Datei. Sein Name liegt als Wasserzeichen darüber, und sie verschwimmt, wenn das Fenster den Fokus verliert.</li>
+        <li>Lege eine eigene Datei ab. Sie wird in deinem Browser verschlüsselt und verlässt dein Gerät nicht.</li>
+        <li>Lösche eine Datei oder den ganzen Tresor. Niemand muss zustimmen.</li>
+      </ol>
+      <h3>Was im Tresor passiert</h3>
+      <ul class="log" id="log" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band">
+  <h2>Was der Prototyp kann und was nicht</h2>
+  <div class="faq">
+    <div><h3>Echt</h3><p>AES-256-GCM über die Web-Crypto-Schnittstelle des Browsers. Ein Schlüssel pro Datei, geteilt in Anteile. Ohne alle Anteile lässt sich nichts öffnen, das zeigen die Tests im Repository.</p></div>
+    <div><h3>Gespielt</h3><p>Lena und Tarek sitzen im selben Browser. In einer echten App liegt jeder Anteil verschlüsselt auf dem Gerät seines Besitzers, und ein Server vermittelt nur Geheimtext.</p></div>
+    <div><h3>Screenshots</h3><p>Eine Webseite kann Screenshots nicht verhindern. Eine Handy-App kann sie auf Android sperren und auf dem iPhone erkennen. Gegen Abfilmen hilft nur das Wasserzeichen.</p></div>
+    <div><h3>Für echte Inhalte?</h3><p>Noch nicht. Es gibt kein Sicherheitsaudit und keinen Server. Lege hier nichts ab, das wirklich privat ist.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap"><span>Schauglas ist ein Open-Source-Prototyp unter AGPL-3.0, kein laufender Dienst.</span><span>Keine Cookies, keine Tracker, keine Netzwerkzugriffe.</span></div></footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

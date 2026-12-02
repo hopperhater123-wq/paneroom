@@ -1,0 +1,15 @@
+{
+  "name": "schauglas",
+  "version": "0.1.0",
+  "description": "Ende-zu-Ende verschlüsselter Tresor zum Ansehen ohne Herausgeben. Prototyp.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

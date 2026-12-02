@@ -11,7 +11,7 @@ Ein *Schauglas* ist das kleine Fenster in einer Rohrleitung oder einem Kessel: M
 Die Demo ist eine statische Seite ohne Abhängigkeiten. Weil sie ES-Module nutzt, muss sie über einen lokalen Server laufen:
 
 ```bash
-git clone https://github.com/<konto>/schauglas.git
+git clone https://github.com/hopperhater123-wq/schauglas.git
 cd schauglas
 python3 -m http.server 8080   # oder: npx serve
 ```

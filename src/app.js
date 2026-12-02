@@ -11,7 +11,7 @@ if(window.top !== window.self){ document.documentElement.hidden = true; }
 
 const aadFor = id => new TextEncoder().encode(`vitreo:item:${id}`);
 const NAMES = {L:"Lena", T:"Tarek"};
-const COLOR = {L:"#2438e8", T:"#b0304f"};
+const COLOR = {L:"#141414", T:"#6b6b6b"};
 const S = {me:"L", items:[], reqs:[], log:[], sheet:null, viewer:null, code:null};
 const $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -57,20 +57,14 @@ const cv = $("#gl"), gl = cv.getContext("webgl", {antialias:false, premultiplied
 if(gl){
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const fs = `precision mediump float;uniform vec2 r;uniform float t;uniform float k;
-  vec3 sky(vec2 u){vec3 top=vec3(.33,.15,.32),mid=vec3(.88,.49,.42),low=vec3(.98,.77,.6);
-    float y=clamp((u.y-.4)/.6,0.,1.);vec3 c=mix(low,mid,smoothstep(0.,.42,y));c=mix(c,top,smoothstep(.42,1.,y));
-    vec2 s=vec2(.633,.47);float d=length((u-s)*vec2(2.14,1.));
-    c+=vec3(1.,.82,.58)*exp(-d*5.)*(.45+.55*k);c=mix(c,vec3(1.,.9,.76),smoothstep(.135,.125,d));return c;}
-  void main(){float sc=max(r.x/1200.,r.y/560.);vec2 o=(r-vec2(1200.,560.)*sc)*.5;
-    vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y);vec2 sp=(px-o)/sc;vec2 u=vec2(sp.x/1200.,1.-sp.y/560.);
-    vec3 c;
-    if(u.y>.4){c=sky(u);}
-    else{float d=.4-u.y;float w=sin(u.y*220./(d+.08)*.05+t*1.3)*.006+sin(u.x*38.+t*1.8+u.y*120.)*.004;
-      vec2 m=vec2(u.x+w*(1.+d*6.),.8-u.y+w*.5);c=sky(m)*mix(.82,.45,smoothstep(0.,.4,d));
-      float streak=smoothstep(.06,0.,abs(u.x-.633+w*3.))*smoothstep(.4,.0,d);
-      float glint=step(.86,fract(sin(dot(floor(vec2(u.x*90.,u.y*260.+t*2.)),vec2(12.9,78.2)))*43758.5));
-      c+=vec3(1.,.85,.62)*streak*(.25+.35*glint)*(.6+.4*k);}
-    c=mix(c,c*vec3(1.05,1.,.96),k);gl_FragColor=vec4(c,1.);}`;
+  void main(){vec2 u=gl_FragCoord.xy/r;vec2 p=vec2(u.x*r.x/r.y,u.y);
+    vec3 c=mix(vec3(.06),vec3(.11),smoothstep(1.,0.,length(u-vec2(.62,.58))));
+    float g=0.;
+    for(int i=0;i<7;i++){float f=float(i);
+      float y=.14+f*.115+.055*sin(p.x*2.1+t*.35+f*1.7)+.025*sin(p.x*5.3-t*.5+f);
+      g+=.0022/(abs(p.y-y)+.0045)*(.3+.7*f/6.);}
+    c+=vec3(.843,.957,.243)*g*.32*(.65+.35*k);
+    gl_FragColor=vec4(c,1.);}`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
@@ -116,7 +110,7 @@ function sample(c1, c2, sun){
     grad.addColorStop(0, c1); grad.addColorStop(1, c2);
     g.fillStyle = grad; g.fillRect(0,0,640,800);
     g.fillStyle = sun; g.beginPath(); g.arc(320,430,120,0,Math.PI*2); g.fill();
-    g.fillStyle = "rgba(40,10,30,.55)";
+    g.fillStyle = "rgba(10,10,10,.5)";
     g.beginPath(); g.moveTo(0,560); g.quadraticCurveTo(200,480,380,560); g.quadraticCurveTo(520,610,640,540); g.lineTo(640,800); g.lineTo(0,800); g.fill();
     c.toBlob(b => b.arrayBuffer().then(x => res(new Uint8Array(x))), "image/png");
   });
@@ -261,8 +255,8 @@ $("#asT").addEventListener("click", () => { closeViewer(); S.sheet = null; S.me 
 (async () => {
   paneState(); render(); renderLog();
   await addItem("Notiz für dich", "note", "text/plain", new TextEncoder().encode("Danke für das Wochenende am See.\nNächstes Mal wieder die kleine Pension?"), "T");
-  await addItem("Gardasee, Abend", "photo", "image/png", await sample("#5a2a55", "#f6c39a", "#ffe3bf"), "L");
-  await addItem("Hotelzimmer, Wien", "photo", "image/png", await sample("#2a3a7a", "#e8b4a6", "#fff1dc"), "T");
+  await addItem("Gardasee, Abend", "photo", "image/png", await sample("#1c1c1c", "#8f8f8c", "#d7f43e"), "L");
+  await addItem("Hotelzimmer, Wien", "photo", "image/png", await sample("#3a3a38", "#dcdcd8", "#f6f6f4"), "T");
   S.reqs.push({item:S.items[1].id, by:"T", ok:false});
   log("Tarek fragt an, „Gardasee, Abend“ anzusehen");
   render();

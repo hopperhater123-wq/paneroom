@@ -231,15 +231,57 @@ $("#screen").addEventListener("click", async e => {
   else if("close" in ds){ S.sheet = null; }
   render();
 });
-$("#screen").addEventListener("change", async e => {
-  if(e.target.id !== "up" || !e.target.files[0]) return;
-  const f = e.target.files[0];
-  e.target.value = "";
-  if(f.size > MAX_BYTES){ log(`„${f.name.slice(0,40)}“ ist größer als 50 MB. Die Demo nimmt nur kleinere Dateien an`); return; }
-  const kind = f.type.startsWith("image/") ? "photo" : f.type.startsWith("video/") ? "video" : f.type.startsWith("audio/") ? "audio" : "note";
-  await addItem(f.name.slice(0,40), kind, f.type || "text/plain", new Uint8Array(await f.arrayBuffer()), S.me);
+// Eine Datei verschlüsselt ablegen, egal ob gewählt, hineingezogen oder aus der Galerie geteilt
+async function importFile(f, how){
+  const name = (f.name || "Geteilte Datei").slice(0,40);
+  if(f.size > MAX_BYTES){ log(`„${name}“ ist größer als 50 MB. Die Demo nimmt nur kleinere Dateien an`); return false; }
+  const type = f.type || "text/plain";
+  const kind = type.startsWith("image/") ? "photo" : type.startsWith("video/") ? "video" : type.startsWith("audio/") ? "audio" : "note";
+  await addItem(name, kind, type, new Uint8Array(await f.arrayBuffer()), S.me);
+  if(how) log(`„${name}“ kam ${how}`);
+  return true;
+}
+async function importFiles(files, how){
+  for(const f of files) await importFile(f, how);
   render();
+}
+
+$("#screen").addEventListener("change", async e => {
+  if(e.target.id !== "up" || !e.target.files.length) return;
+  const files = [...e.target.files];
+  e.target.value = "";
+  await importFiles(files);
 });
+
+// Dateien in das Handy ziehen
+const scr = $("#screen");
+["dragenter","dragover"].forEach(t => scr.addEventListener(t, e => { if([...(e.dataTransfer?.types || [])].includes("Files")){ e.preventDefault(); scr.classList.add("drop"); } }));
+["dragleave","drop"].forEach(t => scr.addEventListener(t, e => { if(t === "dragleave" && scr.contains(e.relatedTarget)) return; scr.classList.remove("drop"); }));
+scr.addEventListener("drop", async e => { e.preventDefault(); const files = [...(e.dataTransfer?.files || [])]; if(files.length) await importFiles(files, "per Ziehen in den Tresor"); });
+
+// Teilen aus der Galerie: Der Service Worker legt geteilte Dateien kurz ab, die Seite holt sie, verschlüsselt sie und löscht die Kopie.
+const SHARE_CACHE = "vitreo-share";
+async function takeShared(){
+  const p = new URLSearchParams(location.search);
+  if(!p.has("shared") || !("caches" in window)) return;
+  history.replaceState(null, "", location.pathname + location.hash);
+  try {
+    const cache = await caches.open(SHARE_CACHE);
+    const keys = await cache.keys();
+    const files = [];
+    for(const k of keys){
+      const r = await cache.match(k);
+      const name = decodeURIComponent(r.headers.get("x-name") || "Geteilte Datei");
+      files.push(new File([await r.blob()], name, {type: r.headers.get("content-type") || ""}));
+      await cache.delete(k);
+    }
+    await caches.delete(SHARE_CACHE);
+    if(files.length){ await importFiles(files, "aus der Galerie, geteilt über das Teilen-Menü"); document.getElementById("demo").scrollIntoView(); }
+  } catch(_) { log("Die geteilten Dateien ließen sich nicht übernehmen. Versuche es noch einmal"); }
+}
+if("serviceWorker" in navigator && window.isSecureContext){
+  navigator.serviceWorker.register("./sw.js", {scope: "./"}).catch(() => {});
+}
 
 // Nur den Schleier umschalten, nicht neu zeichnen: sonst startet ein laufendes Video neu.
 const setVeil = on => { if(!S.viewer) return; S.viewer.blur = on; const v = document.querySelector(".viewer .veil"); if(v) v.hidden = !on; };
@@ -260,5 +302,6 @@ $("#asT").addEventListener("click", () => { closeViewer(); S.sheet = null; S.me 
   S.reqs.push({item:S.items[1].id, by:"T", ok:false});
   log("Tarek möchte „Gardasee, Abend“ ansehen");
   render();
+  await takeShared();
 })();
 document.addEventListener("contextmenu", e => { if(e.target.closest(".viewer")) e.preventDefault(); });

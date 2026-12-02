@@ -24,6 +24,12 @@ Die Tests brauchen Node.js ab Version 20 und keine Pakete.
 npm test
 ```
 
+## Aus der Galerie teilen
+
+Auf Android öffnest du die Demo in Chrome und tippst im Menü auf „App installieren“. Danach steht Vitreo im Teilen-Menü der Galerie, auch bei Samsung. Du tippst ein Bild an, wählst „Teilen“ und dann Vitreo. Das Bild landet verschlüsselt im Tresor. Am Computer ziehst du Dateien einfach in das Handy der Demo.
+
+Auf dem iPhone geht das erst mit einer echten App. Safari lässt Webseiten nicht ins Teilen-Menü.
+
 ## Die drei Regeln
 
 1. **Ansehen nur gemeinsam.** Jede Datei bekommt einen eigenen AES-256-GCM-Schlüssel. Vitreo speichert diesen Schlüssel nie. Es zerlegt ihn in so viele Anteile, wie Personen beteiligt sind. Erst alle Anteile zusammen ergeben den Schlüssel, und das nur für eine einzige Entschlüsselung.
@@ -40,6 +46,8 @@ npm test
 
 ```
 index.html            Demo-Seite mit strenger Content-Security-Policy, ohne Netzwerkzugriffe
+manifest.webmanifest  Macht die Demo installierbar und trägt sie ins Teilen-Menü von Android ein
+sw.js                 Service Worker, nimmt Dateien aus dem Teilen-Menü entgegen
 src/crypto.js         Kryptokern mit seal, open, splitKey, combineKey, wipe
 src/app.js            Demo-Oberfläche mit Freigabe, Viewer, Wasserzeichen und Löschen
 src/style.css         Gestaltung
@@ -65,7 +73,7 @@ await open(box, [box.shares[0]], dateiId);   // wirft einen Fehler, ein Anteil a
 
 - **Geräteschlüssel.** Jeder Anteil muss verschlüsselt auf dem Gerät seines Besitzers liegen, zum Beispiel mit X25519 und der Secure Enclave oder dem Android Keystore. In der Demo sitzen alle im selben Browser.
 - **Server.** Ein Dienst soll nur Geheimtext und verschlüsselte Anteile vermitteln. Er soll in Deutschland laufen.
-- **Handy-Apps.** Nur Apps können Screenshots sperren, auf Android mit `FLAG_SECURE`, oder auf iOS erkennen. Eine Webseite kann das nicht.
+- **Handy-Apps.** Auf dem iPhone braucht Vitreo eine echte App, um im Teilen-Menü der Galerie zu erscheinen. Nur Apps können außerdem Screenshots sperren, auf Android mit `FLAG_SECURE`, oder auf iOS erkennen. Eine Webseite kann das nicht.
 - **Einladungen und Widerruf.** Dazu gehören Einladung per Code, Gerätewechsel und das Entziehen von Zugriff.
 - **Schwelle für Teams.** Teams brauchen eine Mindestzahl statt „alle“, zum Beispiel mit Shamir Secret Sharing.
 - **Audit.** Eine unabhängige Stelle muss Protokoll und Code prüfen.

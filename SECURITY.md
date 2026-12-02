@@ -17,6 +17,7 @@ Vitreo ist ein Prototyp, und es gab noch kein Sicherheitsaudit. Die Demo speiche
 - **Screenshots im Browser.** Eine Webseite kann Screenshots weder sperren noch zuverlässig erkennen. Das Verschwimmen bei Fokusverlust ist nur eine Hürde.
 - **Kompromittierte Geräte.** Schadsoftware auf einem Gerät, das gerade entschlüsselt, sieht den Klartext.
 - **Speicherreste.** JavaScript garantiert nicht, dass Kopien im Speicher verschwinden. `wipe()` überschreibt nur die Arrays, die Vitreo selbst verwaltet.
+- **Teilen aus der Galerie.** Was über das Teilen-Menü kommt, liegt kurz unverschlüsselt im Cache des Browsers. Die Seite verschlüsselt die Dateien beim nächsten Laden und löscht die Kopie sofort. Stürzt der Browser genau dazwischen ab, bleibt die Kopie bis zum nächsten Teilen liegen.
 - **Aufbau der Demo.** In der Demo liegen alle Anteile im selben Browser. Die Freigabe zu zweit ist dort nur gespielt.
 
 ## Selbst geprüft im Dezember 2026

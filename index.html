@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Keine Netzwerkzugriffe: Die Seite darf nichts nachladen und nichts senden. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Vitreo – Ansehen, ohne herzugeben</title>
 <meta name="description" content="Ende-zu-Ende verschlüsselter Tresor: Inhalte nur gemeinsam freigeben, jede Ansicht mit Namen, löschen kann jeder allein. Open-Source-Prototyp.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#ECEDEC">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
@@ -60,9 +63,12 @@
       <ol class="steps">
         <li>Tarek möchte „Gardasee, Abend“ sehen. Gib es als Lena frei.</li>
         <li>Wechsle zu Tarek und entsperre die Datei. Sein Name liegt als Wasserzeichen darüber. Verliert das Fenster den Fokus, verschwimmt die Datei.</li>
-        <li>Lege eine eigene Datei ab. Dein Browser verschlüsselt sie, und sie verlässt dein Gerät nicht.</li>
+        <li>Lege eine eigene Datei ab oder zieh sie in das Handy. Dein Browser verschlüsselt sie, und sie verlässt dein Gerät nicht.</li>
         <li>Lösche eine Datei oder den ganzen Tresor. Niemand muss zustimmen.</li>
       </ol>
+      <h3>Aus der Galerie teilen</h3>
+      <p class="share">Auf Android öffnest du diese Seite in Chrome und tippst im Menü auf „App installieren“. Danach steht Vitreo im Teilen-Menü der Galerie. Bild antippen, „Teilen“ wählen, Vitreo antippen, und das Bild landet verschlüsselt im Tresor.</p>
+      <p class="share">Auf dem iPhone geht das erst mit der echten App. Safari lässt Webseiten nicht ins Teilen-Menü.</p>
       <h3>Was im Tresor passiert</h3>
       <ul class="log" id="log" aria-live="polite"></ul>
     </div>

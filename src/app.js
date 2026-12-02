@@ -32,7 +32,7 @@ function paneState(){
   pane.classList.toggle("clear", both);
   $("#thL").setAttribute("aria-pressed", hold.L);
   $("#thT").setAttribute("aria-pressed", hold.T);
-  $("#frostText").textContent = hold.L || hold.T ? `${hold.L ? "Lena" : "Tarek"} hat bestätigt. Es fehlt noch ${hold.L ? "Tarek" : "Lena"}.` : "Milchglas. Erst wenn beide bestätigen, wird es klar.";
+  $("#frostText").textContent = hold.L || hold.T ? `${hold.L ? "Lena" : "Tarek"} hat bestätigt. Es fehlt noch ${hold.L ? "Tarek" : "Lena"}.` : "Das Glas wird erst klar, wenn beide bestätigen.";
   $("#markText").textContent = `Lena und Tarek, ${now().slice(0,5)} Uhr`;
 }
 $("#thL").addEventListener("click", () => { hold.L = !hold.L; paneState(); });
@@ -158,7 +158,7 @@ function render(){
     sheet = `<div class="shade" data-close></div><div class="sheet"><h3>Partner einladen</h3><div class="code">${S.code}</div><p>Der Code gilt 10 Minuten und für eine Person. Euer Tresor hat genau zwei Plätze, und beide sind belegt.</p><button type="button" data-close>Fertig</button></div>`;
   }
   if(S.sheet && S.sheet.type === "panic"){
-    sheet = `<div class="shade" data-close></div><div class="sheet"><h3>Ganzen Tresor löschen?</h3><p>Alle Dateien und Schlüsselanteile werden sofort gelöscht. In der echten App auch auf dem Gerät von ${NAMES[other(S.me)]}. Das lässt sich nicht rückgängig machen.</p><button type="button" class="danger" data-wipe>Alles löschen</button><button type="button" data-close>Abbrechen</button></div>`;
+    sheet = `<div class="shade" data-close></div><div class="sheet"><h3>Ganzen Tresor löschen?</h3><p>Vitreo löscht sofort alle Dateien und Schlüsselanteile. In der echten App geschieht das auch auf dem Gerät von ${NAMES[other(S.me)]}. Das lässt sich nicht rückgängig machen.</p><button type="button" class="danger" data-wipe>Alles löschen</button><button type="button" data-close>Abbrechen</button></div>`;
   }
   const live = S.items.filter(i => !i.dead).length;
   $("#screen").innerHTML = `
@@ -202,8 +202,8 @@ $("#screen").addEventListener("click", async e => {
   if(!d) return;
   const ds = d.dataset;
   if(ds.open){ S.sheet = {type:"item", id:ds.open}; }
-  else if(ds.ask){ if(!reqFor(ds.ask, S.me)) S.reqs.push({item:ds.ask, by:S.me, ok:false}); const it = S.items.find(i => i.id === ds.ask); S.sheet = null; log(`${NAMES[S.me]} fragt an, „${it.title}“ anzusehen`); }
-  else if(ds.approve){ const r = S.reqs.find(r => r.item === ds.approve && r.by !== S.me); if(!r) return; r.ok = true; const it = S.items.find(i => i.id === ds.approve); log(`${NAMES[S.me]} gibt „${it.title}“ frei. Beide Schlüsselhälften liegen bereit`); }
+  else if(ds.ask){ if(!reqFor(ds.ask, S.me)) S.reqs.push({item:ds.ask, by:S.me, ok:false}); const it = S.items.find(i => i.id === ds.ask); S.sheet = null; log(`${NAMES[S.me]} möchte „${it.title}“ ansehen`); }
+  else if(ds.approve){ const r = S.reqs.find(r => r.item === ds.approve && r.by !== S.me); if(!r) return; r.ok = true; const it = S.items.find(i => i.id === ds.approve); log(`${NAMES[S.me]} gibt „${it.title}“ frei. Beide Schlüsselhälften liegen jetzt bereit`); }
   else if(ds.deny){ S.reqs = S.reqs.filter(r => !(r.item === ds.deny && r.by !== S.me)); log(`${NAMES[S.me]} lehnt die Anfrage ab`); }
   else if(ds.view){
     if(S.viewer || busy) return;
@@ -220,13 +220,13 @@ $("#screen").addEventListener("click", async e => {
     S.viewer = {title:it.title, kind:it.kind, bytes, url, t:now(), blur:!document.hasFocus()};
     S.reqs = S.reqs.filter(r => !(r.item === it.id && r.by === S.me));
     S.sheet = null;
-    log(`${NAMES[S.me]} sieht „${it.title}“ an. Die Freigabe ist damit verbraucht`);
+    log(`${NAMES[S.me]} sieht „${it.title}“ an. Damit ist die Freigabe verbraucht`);
   }
   else if(ds.delask){ S.sheet.confirm = true; }
   else if(ds.kill){ const it = S.items.find(i => i.id === ds.kill); kill(it); S.sheet = null; log(`${NAMES[S.me]} hat „${it.title}“ allein gelöscht`); }
   else if("invite" in ds){ S.code = String(randomBelow(1000000)).padStart(6,"0").replace(/(\d{3})(\d{3})/,"$1 $2"); S.sheet = {type:"invite"}; }
   else if("panic" in ds){ S.sheet = {type:"panic"}; }
-  else if("wipe" in ds){ closeViewer(); S.items.forEach(kill); S.reqs = []; S.sheet = null; log(`${NAMES[S.me]} hat den ganzen Tresor gelöscht, ohne Zustimmung`); }
+  else if("wipe" in ds){ closeViewer(); S.items.forEach(kill); S.reqs = []; S.sheet = null; log(`${NAMES[S.me]} hat den ganzen Tresor ohne Zustimmung gelöscht`); }
   else if("closeview" in ds){ closeViewer(); }
   else if("close" in ds){ S.sheet = null; }
   render();
@@ -258,7 +258,7 @@ $("#asT").addEventListener("click", () => { closeViewer(); S.sheet = null; S.me 
   await addItem("Gardasee, Abend", "photo", "image/png", await sample("#1c1c1c", "#8f8f8c", "#d7f43e"), "L");
   await addItem("Hotelzimmer, Wien", "photo", "image/png", await sample("#3a3a38", "#dcdcd8", "#f6f6f4"), "T");
   S.reqs.push({item:S.items[1].id, by:"T", ok:false});
-  log("Tarek fragt an, „Gardasee, Abend“ anzusehen");
+  log("Tarek möchte „Gardasee, Abend“ ansehen");
   render();
 })();
 document.addEventListener("contextmenu", e => { if(e.target.closest(".viewer")) e.preventDefault(); });

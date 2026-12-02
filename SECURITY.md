@@ -2,7 +2,7 @@
 
 ## Status
 
-Schauglas ist ein Prototyp. Es gab kein Sicherheitsaudit. Die Demo speichert nichts dauerhaft und sendet nichts: Die Content-Security-Policy in `index.html` verbietet jeden Netzwerkzugriff.
+Vitreo ist ein Prototyp. Es gab kein Sicherheitsaudit. Die Demo speichert nichts dauerhaft und sendet nichts: Die Content-Security-Policy in `index.html` verbietet jeden Netzwerkzugriff.
 
 ## Was geschützt ist
 

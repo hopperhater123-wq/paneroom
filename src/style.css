@@ -1,4 +1,4 @@
-/* Schauglas – SPDX-License-Identifier: AGPL-3.0-only */
+/* Vitreo – SPDX-License-Identifier: AGPL-3.0-only */
 :root{color-scheme:light;--bg:#ecd3cb;--bg2:#f6e7e1;--ink:#3d0f1c;--ink2:#6b3a47;--act:#2438e8;--rose:#b0304f;--glass:rgba(255,255,255,.42);--edge:rgba(255,255,255,.75)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}

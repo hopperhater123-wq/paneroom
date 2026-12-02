@@ -1,8 +1,8 @@
-# Schauglas
+# Vitreo
 
 **Ansehen, ohne herzugeben.** Ein Ende-zu-Ende verschlüsselter Tresor für Fotos, Videos und Dokumente. Geöffnet wird nur, wenn alle Beteiligten zustimmen. Löschen kann jeder allein. Jede Ansicht trägt den Namen dessen, der schaut.
 
-Ein *Schauglas* ist das kleine Fenster in einer Rohrleitung oder einem Kessel: Man sieht hinein, ohne das System zu öffnen. Genau das soll die App mit Inhalten machen.
+Der Name kommt vom lateinischen *vitreus*, gläsern: Man sieht durch das Glas hindurch, aber man kann nicht hineingreifen. Genau das soll die App mit Inhalten machen.
 
 > **Status: Prototyp.** Die Verschlüsselung ist echt, alles andere ist eine Demo im Browser. Kein Sicherheitsaudit, kein Server. Bitte keine wirklich privaten Inhalte damit schützen.
 
@@ -11,8 +11,8 @@ Ein *Schauglas* ist das kleine Fenster in einer Rohrleitung oder einem Kessel: M
 Die Demo ist eine statische Seite ohne Abhängigkeiten. Weil sie ES-Module nutzt, muss sie über einen lokalen Server laufen:
 
 ```bash
-git clone https://github.com/hopperhater123-wq/schauglas.git
-cd schauglas
+git clone https://github.com/hopperhater123-wq/vitreo.git
+cd vitreo
 python3 -m http.server 8080   # oder: npx serve
 ```
 
@@ -84,4 +84,4 @@ Fehler, Ideen und Pull Requests sind willkommen. Sicherheitslücken bitte nicht 
 
 ## English
 
-**Schauglas** (German for *sight glass*) is an end-to-end encrypted vault where content can be viewed but not taken: every file needs the consent of all participants to open, anyone can delete on their own, and every view is watermarked with the viewer's name. This repository is an early prototype: real AES-256-GCM with n-of-n key splitting in the browser, a simulated two-person demo, no server and no audit yet. Run `python3 -m http.server` and open the page, or `npm test` for the crypto tests. Licensed under AGPL-3.0.
+**Vitreo** (from Latin *vitreus*, made of glass) is an end-to-end encrypted vault where content can be viewed but not taken: every file needs the consent of all participants to open, anyone can delete on their own, and every view is watermarked with the viewer's name. This repository is an early prototype: real AES-256-GCM with n-of-n key splitting in the browser, a simulated two-person demo, no server and no audit yet. Run `python3 -m http.server` and open the page, or `npm test` for the crypto tests. Licensed under AGPL-3.0.

@@ -1,8 +1,8 @@
-// Schauglas – Demo-Oberfläche
+// Vitreo – Demo-Oberfläche
 // SPDX-License-Identifier: AGPL-3.0-only
 import { seal, open, wipe } from "./crypto.js";
 
-const aadFor = id => new TextEncoder().encode(`schauglas:item:${id}`);
+const aadFor = id => new TextEncoder().encode(`vitreo:item:${id}`);
 const NAMES = {L:"Lena", T:"Tarek"};
 const COLOR = {L:"#2438e8", T:"#b0304f"};
 const S = {me:"L", items:[], reqs:[], log:[], sheet:null, viewer:null, code:null};
@@ -25,7 +25,7 @@ function paneState(){
   pane.classList.toggle("clear", both);
   $("#thL").setAttribute("aria-pressed", hold.L);
   $("#thT").setAttribute("aria-pressed", hold.T);
-  $("#frostText").textContent = hold.L || hold.T ? `${hold.L ? "Lena" : "Tarek"} hat bestätigt. Es fehlt noch ${hold.L ? "Tarek" : "Lena"}.` : "Schauglas. Erst wenn beide bestätigen, wird es klar.";
+  $("#frostText").textContent = hold.L || hold.T ? `${hold.L ? "Lena" : "Tarek"} hat bestätigt. Es fehlt noch ${hold.L ? "Tarek" : "Lena"}.` : "Milchglas. Erst wenn beide bestätigen, wird es klar.";
   $("#markText").textContent = `Lena und Tarek, ${now().slice(0,5)} Uhr`;
 }
 $("#thL").addEventListener("click", () => { hold.L = !hold.L; paneState(); });
@@ -161,7 +161,7 @@ function render(){
   }
   const live = S.items.filter(i => !i.dead).length;
   $("#screen").innerHTML = `
-    <div class="sbar"><span>${now().slice(0,5)}</span><span>Schauglas</span></div>
+    <div class="sbar"><span>${now().slice(0,5)}</span><span>Vitreo</span></div>
     <div class="ahead"><div><h3>Unser Tresor</h3><small>${live} ${live === 1 ? "Datei" : "Dateien"}, nur für euch zwei</small></div><div class="duo"><span class="av l">L</span><span class="av t">T</span></div></div>
     <div class="scroll">${approvalCards()}<div class="grid">${S.items.map(tile).join("")}<label class="tile add" for="up">Datei hinzufügen</label></div>
     <input type="file" id="up" accept="image/*,video/*,audio/*,text/plain" hidden></div>

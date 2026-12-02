@@ -1,0 +1,23 @@
+// Vitreo – Website-Konfiguration
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Die einzige Stelle, an der Domain, Kontakt und Pflichtangaben stehen.
+// Nach dem Domainkauf nur SITE_URL ändern und `npm run build` ausführen.
+
+export const SITE_URL = "https://hopperhater123-wq.github.io/vitreo"; // ohne Schrägstrich am Ende. Später: "https://vitreo.example"
+
+export const REPO_URL = "https://github.com/hopperhater123-wq/vitreo";
+
+// Kontakt. null = noch nicht eingerichtet. Dann zeigt die Seite einen Hinweis und den Weg über GitHub.
+export const CONTACT_EMAIL = null; // z. B. "hallo@vitreo.example"
+
+// Angaben für Impressum und Datenschutz. null = fehlt noch, die Seite markiert die Lücke sichtbar.
+export const LEGAL = {
+  name: null,          // vollständiger Name der verantwortlichen Person oder Firma
+  street: null,        // ladungsfähige Anschrift: Straße und Hausnummer
+  city: null,          // PLZ und Ort
+  country: "Deutschland",
+  email: null,         // E-Mail für das Impressum, darf CONTACT_EMAIL sein
+  vatId: null,         // Umsatzsteuer-ID, falls vorhanden
+  responsibleContent: null, // Verantwortlich für Inhalte, falls abweichend
+};

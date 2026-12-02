@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security at Vitreo: what is built and what is planned</title>
+<meta name="description" content="Encryption, access rights, deletion rights, server location and limits. Vitreo separates clearly between built, in progress and planned.">
+<link rel="canonical" href="https://hopperhater123-wq.github.io/vitreo/en/security/">
+<link rel="alternate" hreflang="de" href="https://hopperhater123-wq.github.io/vitreo/de/security/">
+<link rel="alternate" hreflang="en" href="https://hopperhater123-wq.github.io/vitreo/en/security/">
+<link rel="alternate" hreflang="x-default" href="https://hopperhater123-wq.github.io/vitreo/en/security/">
+<meta name="theme-color" content="#ECEDEC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vitreo">
+<meta property="og:title" content="Security at Vitreo: what is built and what is planned">
+<meta property="og:description" content="Encryption, access rights, deletion rights, server location and limits. Vitreo separates clearly between built, in progress and planned.">
+<meta property="og:url" content="https://hopperhater123-wq.github.io/vitreo/en/security/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://hopperhater123-wq.github.io/vitreo/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
+<link rel="preload" href="../../assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-inner">
+  <a class="brand" href="../../en/" aria-label="Vitreo home"><img src="../../assets/icon.svg" alt="" width="28" height="28">vitreo</a>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu" aria-expanded="false">Menu</button>
+    <ul id="menu" class="menu" popover><li><a href="../../en/film-media/">Film & Media</a></li><li><a href="../../en/agencies-teams/">Agencies & Teams</a></li><li><a href="../../en/how-it-works/">How it works</a></li><li><a href="../../en/security/" aria-current="page">Security</a></li><li><a href="../../en/faq/">FAQ</a></li>
+      <li class="lang"><a href="../../de/security/" hreflang="de" lang="de" aria-label="This page in German">Deutsch</a></li>
+      <li class="menu-cta"><a class="btn small" href="../../en/contact/">Request a pilot</a></li>
+    </ul>
+  </nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="page-head"><div class="wrap narrow">
+  <h1>Security, honestly explained</h1>
+  <p class="lead">Vitreo is not fully end-to-end encrypted yet, because the app with a server does not exist yet. This page separates what runs today, what is in progress and what is planned.</p>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2>Status at a glance</h2>
+  <div class="table-wrap"><table class="status"><thead><tr><th scope="col">Component</th><th scope="col">What it does</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Encryption in the browser</th><td>AES-256-GCM with its own key for every file. It runs in the public demo and is covered by 10 tests.</td><td><span class="badge done">Built</span></td></tr><tr><th scope="row">Keys split into shares</th><td>A file's key is split into as many shares as there are people who must agree. One share alone opens nothing.</td><td><span class="badge done">Built</span></td></tr><tr><th scope="row">Watermark with the viewer's name</th><td>In the demo, the viewer's name lies over every view.</td><td><span class="badge done">Built</span></td></tr><tr><th scope="row">Security design for the app</th><td>Keys per device, invitations by link, revoking access. The design is public and awaits review.</td><td><span class="badge dev">In progress</span></td></tr><tr><th scope="row">Accounts and servers in the EU</th><td>The server is meant to store encrypted files only. The plan is a data centre in Frankfurt am Main.</td><td><span class="badge plan">Planned</span></td></tr><tr><th scope="row">Access log</th><td>Who opened which file and when, without the server seeing any content.</td><td><span class="badge plan">Planned</span></td></tr><tr><th scope="row">Apps for iPhone and Android</th><td>Only apps can block or detect screenshots.</td><td><span class="badge plan">Planned</span></td></tr><tr><th scope="row">Independent review</th><td>An audit of the protocol and the code is still to come.</td><td><span class="badge plan">Planned</span></td></tr></tbody></table></div>
+</div></section>
+<section class="section alt"><div class="wrap narrow">
+  <h2>The core idea</h2>
+  <p>Content is meant to be decrypted only on the devices of the people involved. The server is meant to store encrypted files and encrypted keys, but never see content. Every person involved keeps their right to delete. Every view belongs to a named person.</p>
+  <h2>Data and location</h2>
+  <p>The demo has no server and sends nothing. A security rule in the browser forbids it any network access. For the app, servers in the EU are planned, in Frankfurt am Main. Even then, the server sees metadata such as file sizes and times, but no content and no file names.</p>
+  <h2>Limits that remain</h2>
+  <ul class="plain">
+    <li>Anyone who may see something can film it. The watermark shows the source but does not stop the recording.</li>
+    <li>A website cannot prevent screenshots. Apps can block them on Android and detect them on iPhone.</li>
+    <li>Revoked access takes effect from that moment. What someone saw before, they may have kept.</li>
+    <li>A watermark drawn in the browser can be bypassed with developer tools. A forensic watermark added by the server does not fit end-to-end encryption.</li>
+  </ul>
+  <h2>Check instead of trust</h2>
+  <p>All of the code is open. The security design for the app is public and open for review. Report vulnerabilities privately through GitHub.</p>
+  <div class="actions"><a class="btn ghost" href="https://github.com/hopperhater123-wq/vitreo/blob/main/docs/security-design.md">Read the security design</a><a class="btn ghost" href="https://github.com/hopperhater123-wq/vitreo/security">Report a vulnerability</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand"><a class="brand" href="../../en/"><img src="../../assets/icon.svg" alt="" width="24" height="24">vitreo</a><p>Vitreo is in development. The browser demo is public, the app comes next.</p></div>
+    <nav aria-label="Use cases"><h2>Use cases</h2><ul><li><a href="../../en/film-media/">Film & Media</a></li><li><a href="../../en/agencies-teams/">Agencies & Teams</a></li><li><a href="../../en/private-personal/">Private & Personal</a></li></ul></nav>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="../../en/how-it-works/">How it works</a></li><li><a href="../../en/security/">Security</a></li><li><a href="../../en/faq/">FAQ</a></li><li><a href="../../demo/">Browser demo</a></li></ul></nav>
+    <nav aria-label="Vitreo"><h2>Vitreo</h2><ul><li><a href="../../en/about/">About Vitreo</a></li><li><a href="../../en/contact/">Contact</a></li><li><a href="https://github.com/hopperhater123-wq/vitreo">Source code on GitHub</a></li></ul></nav>
+  </div>
+  <div class="foot-legal"><p>Open source under AGPL-3.0</p><ul><li><a href="../../en/imprint/">Legal notice</a></li><li><a href="../../en/privacy/">Privacy policy</a></li></ul></div>
+</div></footer>
+</body>
+</html>

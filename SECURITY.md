@@ -2,7 +2,7 @@
 
 ## Stand
 
-Vitreo ist ein Prototyp, und es gab noch kein Sicherheitsaudit. Die Demo speichert nichts dauerhaft und sendet nichts. Die Content-Security-Policy in `index.html` verbietet jeden Netzwerkzugriff.
+Vitreo ist ein Prototyp, und es gab noch kein Sicherheitsaudit. Die Demo speichert nichts dauerhaft und sendet nichts. Die Content-Security-Policy in `demo/index.html` verbietet jeden Netzwerkzugriff. Die Website nutzt dieselbe strenge Regel und lädt nichts von fremden Servern.
 
 ## Was geschützt ist
 

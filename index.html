@@ -1,93 +1,43 @@
-<!DOCTYPE html>
-<html lang="de">
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Keine Netzwerkzugriffe: Die Seite darf nichts nachladen und nichts senden. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
-<meta name="referrer" content="no-referrer">
-<title>Vitreo – Ansehen, ohne herzugeben</title>
-<meta name="description" content="Ende-zu-Ende verschlüsselter Tresor: Inhalte nur gemeinsam freigeben, jede Ansicht mit Namen, löschen kann jeder allein. Open-Source-Prototyp.">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>Vitreo: choose your language / Sprache wählen</title>
+<meta name="description" content="Vitreo is a space for sharing scripts, designs and private memories without handing over the file. Choose your language.">
+<link rel="canonical" href="https://hopperhater123-wq.github.io/vitreo/">
+<link rel="alternate" hreflang="de" href="https://hopperhater123-wq.github.io/vitreo/de/">
+<link rel="alternate" hreflang="en" href="https://hopperhater123-wq.github.io/vitreo/en/">
+<link rel="alternate" hreflang="x-default" href="https://hopperhater123-wq.github.io/vitreo/">
 <meta name="theme-color" content="#ECEDEC">
-<link rel="stylesheet" href="src/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vitreo">
+<meta property="og:title" content="Vitreo: choose your language / Sprache wählen">
+<meta property="og:description" content="Vitreo is a space for sharing scripts, designs and private memories without handing over the file. Choose your language.">
+<meta property="og:url" content="https://hopperhater123-wq.github.io/vitreo/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://hopperhater123-wq.github.io/vitreo/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="preload" href="./assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
+<script src="./assets/site.js" defer></script>
 </head>
-<body>
-<nav><div class="wrap">
-  <a class="logo" href="#top" aria-label="Vitreo Start"><img src="assets/icon.svg" alt="" width="28" height="28">vitreo</a>
-  <a class="btn" id="repo" href="https://github.com/hopperhater123-wq/vitreo">Quellcode</a>
-</div></nav>
-
-<main id="top">
-<section class="wrap hero">
-  <div class="top">
-    <h1>Ansehen, ohne herzugeben.</h1>
-    <p class="lead">Vitreo ist ein Tresor für Fotos, Videos und Dokumente. Eine Datei öffnet sich nur, wenn alle zustimmen. Löschen kann jeder allein. Jede Ansicht trägt einen Namen.</p>
-  </div>
-  <div class="pane" id="pane">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="mark" aria-hidden="true"><span id="markText">Lena und Tarek</span></div>
-    <div class="slab" id="slab"><p id="frostText">Das Glas wird erst klar, wenn beide bestätigen.</p></div>
-    <div class="thumbs">
-      <button type="button" class="thumb" id="thL" aria-pressed="false"><span class="ring"><svg viewBox="0 0 32 32" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round"><path d="M9 10a9 9 0 0114 0M7 15a9 9 0 0118 0M11 26c-2-3-2-6-2-9a7 7 0 0114 0v1M16 17v3c0 3 1 5 3 7M12.5 16a3.5 3.5 0 017 0v4c0 2 .5 4 1.5 5"/></svg></span>Lena bestätigt</button>
-      <button type="button" class="thumb" id="thT" aria-pressed="false"><span class="ring"><svg viewBox="0 0 32 32" fill="none" stroke="#6b6b6b" stroke-width="1.8" stroke-linecap="round"><path d="M9 10a9 9 0 0114 0M7 15a9 9 0 0118 0M11 26c-2-3-2-6-2-9a7 7 0 0114 0v1M16 17v3c0 3 1 5 3 7M12.5 16a3.5 3.5 0 017 0v4c0 2 .5 4 1.5 5"/></svg></span>Tarek bestätigt</button>
-    </div>
-  </div>
-  <p class="hint">Tippe beide Fingerabdrücke an. Eine Bestätigung allein reicht nicht.</p>
-  <p class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Diese Seite lädt nichts nach und sendet nichts. Alles passiert in deinem Browser.</p>
-</section>
-
-<section class="wrap band">
-  <h2>Drei Regeln</h2>
-  <div class="rules">
-    <div><h3>Ansehen nur gemeinsam</h3><p>Jede Datei hat einen eigenen Schlüssel. Vitreo teilt ihn in so viele Anteile, wie Personen beteiligt sind. Ein Anteil allein ist Zufallsrauschen.</p></div>
-    <div><h3>Löschen kann jeder allein</h3><p>Niemand muss um Erlaubnis fragen. Bei intimen Aufnahmen gibt der Bundesgerichtshof jedem einen Anspruch auf Löschung, VI ZR 271/14.</p></div>
-    <div><h3>Jede Ansicht trägt einen Namen</h3><p>Abfilmen lässt sich ein Bildschirm immer. Deshalb steht im Bild, wer schaut und wann.</p></div>
-  </div>
-</section>
-
-<section class="wrap band" id="demo">
-  <h2>Probier es aus</h2>
-  <div class="demo">
-    <div>
-      <div class="who" role="group" aria-label="Ansicht wechseln">
-        <button type="button" id="asL" aria-pressed="true">Als Lena</button>
-        <button type="button" id="asT" aria-pressed="false">Als Tarek</button>
-      </div>
-      <div class="phone"><div class="screen" id="screen"></div></div>
-    </div>
-    <div class="side">
-      <h3>So geht es</h3>
-      <ol class="steps">
-        <li>Tarek möchte „Gardasee, Abend“ sehen. Gib es als Lena frei.</li>
-        <li>Wechsle zu Tarek und entsperre die Datei. Sein Name liegt als Wasserzeichen darüber. Verliert das Fenster den Fokus, verschwimmt die Datei.</li>
-        <li>Lege eine eigene Datei ab oder zieh sie in das Handy. Dein Browser verschlüsselt sie, und sie verlässt dein Gerät nicht.</li>
-        <li>Lösche eine Datei oder den ganzen Tresor. Niemand muss zustimmen.</li>
-      </ol>
-      <h3>Aus der Galerie teilen</h3>
-      <p class="share">Auf Android öffnest du diese Seite in Chrome und tippst im Menü auf „App installieren“. Danach steht Vitreo im Teilen-Menü der Galerie. Bild antippen, „Teilen“ wählen, Vitreo antippen, und das Bild landet verschlüsselt im Tresor.</p>
-      <p class="share">Auf dem iPhone geht das erst mit der echten App. Safari lässt Webseiten nicht ins Teilen-Menü.</p>
-      <h3>Was im Tresor passiert</h3>
-      <ul class="log" id="log" aria-live="polite"></ul>
-    </div>
-  </div>
-</section>
-
-<section class="wrap band">
-  <h2>Was der Prototyp kann und was nicht</h2>
-  <div class="faq">
-    <div><h3>Echt</h3><p>Vitreo verschlüsselt mit AES-256-GCM über die Web-Crypto-Schnittstelle des Browsers. Jede Datei hat einen eigenen Schlüssel, geteilt in Anteile. Ohne alle Anteile öffnet sich nichts. Das zeigen die Tests im Repository.</p></div>
-    <div><h3>Gespielt</h3><p>Lena und Tarek sitzen im selben Browser. In einer echten App liegt jeder Anteil verschlüsselt auf dem Gerät seines Besitzers, und ein Server vermittelt nur Geheimtext.</p></div>
-    <div><h3>Screenshots</h3><p>Eine Webseite kann Screenshots nicht verhindern. Eine Handy-App sperrt sie auf Android und erkennt sie auf dem iPhone. Gegen Abfilmen hilft nur das Wasserzeichen.</p></div>
-    <div><h3>Für echte Inhalte?</h3><p>Noch nicht, denn es gibt kein Sicherheitsaudit und keinen Server. Lege hier nichts ab, das wirklich privat ist.</p></div>
-  </div>
-</section>
+<body class="chooser">
+<main id="main" class="wrap chooser-inner">
+  <img src="assets/icon.svg" alt="" width="56" height="56">
+  <h1>vitreo</h1>
+  <p lang="de">Zeigen, ohne herzugeben.</p>
+  <p>Show it without handing it over.</p>
+  <ul class="choose">
+    <li><a class="btn" href="de/" hreflang="de" lang="de">Deutsch</a></li>
+    <li><a class="btn ghost" href="en/" hreflang="en">English</a></li>
+  </ul>
 </main>
-
-<footer class="site"><div class="wrap"><span>Vitreo ist ein Open-Source-Prototyp unter AGPL-3.0, kein laufender Dienst.</span><span>Keine Cookies, keine Tracker, keine Netzwerkzugriffe.</span></div></footer>
-
-<script type="module" src="src/app.js"></script>
 </body>
 </html>

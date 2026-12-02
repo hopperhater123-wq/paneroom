@@ -16,13 +16,25 @@ cd vitreo
 python3 -m http.server 8080   # oder: npx serve
 ```
 
-Öffne danach `http://localhost:8080`. GitHub Pages kann die Seite direkt aus dem Zweig `main` veröffentlichen.
+Öffne danach `http://localhost:8080/de/` für die Website und `http://localhost:8080/demo/` für die Demo. GitHub Pages veröffentlicht beides direkt aus dem Zweig `main`.
 
 Die Tests brauchen Node.js ab Version 20 und keine Pakete.
 
 ```bash
 npm test
 ```
+
+## Website
+
+Die Website entsteht aus `site/` mit einem kleinen Generator ohne Pakete. Die gebauten Seiten liegen mit im Repo, damit GitHub Pages sie ohne Build-Schritt ausliefert.
+
+```bash
+npm run build   # schreibt index.html, 404.html, de/, en/, sitemap.xml, robots.txt
+npm run check   # prüft Links, Titel, Beschreibungen, hreflang und verbotene Aussagen
+npm run qa      # optional: Sichtprüfung in fünf Breiten, braucht Python-Playwright
+```
+
+Texte stehen in `site/content.mjs`, Domain, Kontakt und Pflichtangaben in `site/config.mjs`. Den Umzug auf eine eigene Domain beschreibt [docs/domain.md](docs/domain.md).
 
 ## Aus der Galerie teilen
 
@@ -45,9 +57,12 @@ Auf dem iPhone geht das erst mit einer echten App. Safari lässt Webseiten nicht
 ## Aufbau
 
 ```
-index.html            Demo-Seite mit strenger Content-Security-Policy, ohne Netzwerkzugriffe
-manifest.webmanifest  Macht die Demo installierbar und trägt sie ins Teilen-Menü von Android ein
-sw.js                 Service Worker, nimmt Dateien aus dem Teilen-Menü entgegen
+site/                 Generator, Inhalte (DE und EN), Konfiguration und Prüfskripte der Website
+de/, en/, index.html  Gebaute Website, nicht von Hand bearbeiten
+assets/               Schrift, Icons, Vorschaubilder, site.css und site.js der Website
+demo/index.html       Demo-Seite mit strenger Content-Security-Policy, ohne Netzwerkzugriffe
+demo/manifest.webmanifest  Macht die Demo installierbar und trägt sie ins Teilen-Menü von Android ein
+demo/sw.js            Service Worker, nimmt Dateien aus dem Teilen-Menü entgegen
 src/crypto.js         Kryptokern mit seal, open, splitKey, combineKey, wipe
 src/app.js            Demo-Oberfläche mit Freigabe, Viewer, Wasserzeichen und Löschen
 src/style.css         Gestaltung
@@ -96,4 +111,4 @@ Vitreo steht unter der [GNU AGPL-3.0](LICENSE). Du darfst den Code nutzen, ände
 
 Vitreo is an end-to-end encrypted vault for viewing content without handing it over. A file opens only when every participant agrees. Anyone can delete on their own. Every view carries the viewer's name as a watermark. The name comes from the Latin *vitreus*, meaning made of glass.
 
-This repository is an early prototype. The encryption is real AES-256-GCM with n-of-n key splitting in the browser. The two-person demo is simulated, and there is no server and no audit yet. Run `python3 -m http.server` and open the page, or run `npm test` for the crypto tests. Vitreo is licensed under the AGPL-3.0.
+This repository is an early prototype. The encryption is real AES-256-GCM with n-of-n key splitting in the browser. The two-person demo is simulated, and there is no server and no audit yet. Run `python3 -m http.server` and open `/en/` for the website or `/demo/` for the demo, or run `npm test` for the crypto tests. Vitreo is licensed under the AGPL-3.0.

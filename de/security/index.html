@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicherheit bei Vitreo: was gebaut ist und was geplant ist</title>
+<meta name="description" content="Verschlüsselung, Zugriffsrechte, Löschrechte, Serverstandort und Grenzen. Vitreo trennt klar zwischen umgesetzt, in Arbeit und geplant.">
+<link rel="canonical" href="https://hopperhater123-wq.github.io/vitreo/de/security/">
+<link rel="alternate" hreflang="de" href="https://hopperhater123-wq.github.io/vitreo/de/security/">
+<link rel="alternate" hreflang="en" href="https://hopperhater123-wq.github.io/vitreo/en/security/">
+<link rel="alternate" hreflang="x-default" href="https://hopperhater123-wq.github.io/vitreo/en/security/">
+<meta name="theme-color" content="#ECEDEC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vitreo">
+<meta property="og:title" content="Sicherheit bei Vitreo: was gebaut ist und was geplant ist">
+<meta property="og:description" content="Verschlüsselung, Zugriffsrechte, Löschrechte, Serverstandort und Grenzen. Vitreo trennt klar zwischen umgesetzt, in Arbeit und geplant.">
+<meta property="og:url" content="https://hopperhater123-wq.github.io/vitreo/de/security/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://hopperhater123-wq.github.io/vitreo/assets/og-de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
+<link rel="preload" href="../../assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top"><div class="wrap top-inner">
+  <a class="brand" href="../../de/" aria-label="Vitreo Startseite"><img src="../../assets/icon.svg" alt="" width="28" height="28">vitreo</a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu" aria-expanded="false">Menü</button>
+    <ul id="menu" class="menu" popover><li><a href="../../de/film-media/">Film & Media</a></li><li><a href="../../de/agencies-teams/">Agenturen & Teams</a></li><li><a href="../../de/how-it-works/">So funktioniert es</a></li><li><a href="../../de/security/" aria-current="page">Sicherheit</a></li><li><a href="../../de/faq/">FAQ</a></li>
+      <li class="lang"><a href="../../en/security/" hreflang="en" lang="en" aria-label="Diese Seite auf Englisch">English</a></li>
+      <li class="menu-cta"><a class="btn small" href="../../de/contact/">Pilot anfragen</a></li>
+    </ul>
+  </nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="page-head"><div class="wrap narrow">
+  <h1>Sicherheit, ehrlich erklärt</h1>
+  <p class="lead">Vitreo ist noch nicht vollständig Ende-zu-Ende verschlüsselt, weil es die App mit Server noch nicht gibt. Diese Seite trennt, was heute läuft, woran gearbeitet wird und was geplant ist.</p>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2>Der Stand im Überblick</h2>
+  <div class="table-wrap"><table class="status"><thead><tr><th scope="col">Baustein</th><th scope="col">Was er tut</th><th scope="col">Stand</th></tr></thead><tbody><tr><th scope="row">Verschlüsselung im Browser</th><td>AES-256-GCM, ein eigener Schlüssel pro Datei. Läuft in der öffentlichen Demo und ist mit 10 Tests geprüft.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Schlüssel in Anteilen</th><td>Der Schlüssel einer Datei wird in so viele Anteile zerlegt, wie Personen zustimmen müssen. Ein Anteil allein öffnet nichts.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Wasserzeichen mit Namen</th><td>In der Demo liegt der Name der Person über jeder Ansicht.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Sicherheitsentwurf für die App</th><td>Schlüssel pro Gerät, Einladung per Link, Zugriff entziehen. Der Entwurf ist öffentlich und wartet auf Prüfung.</td><td><span class="badge dev">In Arbeit</span></td></tr><tr><th scope="row">Konten und Server in der EU</th><td>Der Server soll nur verschlüsselte Dateien speichern. Vorgesehen ist ein Rechenzentrum in Frankfurt am Main.</td><td><span class="badge plan">Geplant</span></td></tr><tr><th scope="row">Zugriffsprotokoll</th><td>Wer wann welche Datei geöffnet hat, ohne dass der Server Inhalte sieht.</td><td><span class="badge plan">Geplant</span></td></tr><tr><th scope="row">Apps für iPhone und Android</th><td>Nur Apps können Screenshots sperren oder erkennen.</td><td><span class="badge plan">Geplant</span></td></tr><tr><th scope="row">Unabhängige Prüfung</th><td>Ein Audit von Protokoll und Code steht noch aus.</td><td><span class="badge plan">Geplant</span></td></tr></tbody></table></div>
+</div></section>
+<section class="section alt"><div class="wrap narrow">
+  <h2>Der Grundgedanke</h2>
+  <p>Inhalte sollen nur auf den Geräten der Beteiligten entschlüsselt werden. Der Server soll verschlüsselte Dateien und verschlüsselte Schlüssel speichern, aber keine Inhalte sehen. Jede beteiligte Person behält ihr Löschrecht. Jede Ansicht ist einer Person zugeordnet.</p>
+  <h2>Daten und Standort</h2>
+  <p>Die Demo hat keinen Server und sendet nichts. Eine Sicherheitsregel im Browser verbietet ihr jeden Netzwerkzugriff. Für die App sind Server in der EU geplant, vorgesehen ist Frankfurt am Main. Auch dann sieht der Server Metadaten, etwa Dateigrößen und Zeitpunkte, aber keine Inhalte und keine Dateinamen.</p>
+  <h2>Grenzen, die bleiben</h2>
+  <ul class="plain">
+    <li>Wer etwas sehen darf, kann es abfilmen. Das Wasserzeichen zeigt die Quelle, verhindert die Aufnahme aber nicht.</li>
+    <li>Eine Webseite kann Screenshots nicht verhindern. Apps können sie auf Android sperren und auf dem iPhone erkennen.</li>
+    <li>Ein entzogener Zugang wirkt ab diesem Moment. Was jemand vorher gesehen hat, kann er behalten haben.</li>
+    <li>Ein Wasserzeichen im Browser lässt sich mit Entwicklerwerkzeugen umgehen. Ein forensisches Wasserzeichen vom Server passt nicht zu Ende-zu-Ende-Verschlüsselung.</li>
+  </ul>
+  <h2>Prüfen statt glauben</h2>
+  <p>Der gesamte Code ist offen. Der Sicherheitsentwurf für die App liegt öffentlich zur Prüfung bereit. Sicherheitslücken meldest du vertraulich über GitHub.</p>
+  <div class="actions"><a class="btn ghost" href="https://github.com/hopperhater123-wq/vitreo/blob/main/docs/security-design.md">Sicherheitsentwurf lesen</a><a class="btn ghost" href="https://github.com/hopperhater123-wq/vitreo/security">Lücke melden</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand"><a class="brand" href="../../de/"><img src="../../assets/icon.svg" alt="" width="24" height="24">vitreo</a><p>Vitreo ist in Entwicklung. Die Demo im Browser ist öffentlich, die App folgt.</p></div>
+    <nav aria-label="Bereiche"><h2>Bereiche</h2><ul><li><a href="../../de/film-media/">Film & Media</a></li><li><a href="../../de/agencies-teams/">Agenturen & Teams</a></li><li><a href="../../de/private-personal/">Privat & Persönlich</a></li></ul></nav>
+    <nav aria-label="Produkt"><h2>Produkt</h2><ul><li><a href="../../de/how-it-works/">So funktioniert es</a></li><li><a href="../../de/security/">Sicherheit</a></li><li><a href="../../de/faq/">FAQ</a></li><li><a href="../../demo/">Demo im Browser</a></li></ul></nav>
+    <nav aria-label="Vitreo"><h2>Vitreo</h2><ul><li><a href="../../de/about/">Über Vitreo</a></li><li><a href="../../de/contact/">Kontakt</a></li><li><a href="https://github.com/hopperhater123-wq/vitreo">Quellcode auf GitHub</a></li></ul></nav>
+  </div>
+  <div class="foot-legal"><p>Open Source unter AGPL-3.0</p><ul><li><a href="../../de/imprint/">Impressum</a></li><li><a href="../../de/privacy/">Datenschutz</a></li></ul></div>
+</div></footer>
+</body>
+</html>

@@ -78,6 +78,8 @@ await open(box, [box.shares[0]], dateiId);   // wirft einen Fehler, ein Anteil a
 - **Schwelle für Teams.** Teams brauchen eine Mindestzahl statt „alle“, zum Beispiel mit Shamir Secret Sharing.
 - **Audit.** Eine unabhängige Stelle muss Protokoll und Code prüfen.
 
+Wie die erste echte Version Schlüssel, Einladungen und Wasserzeichen umsetzen soll, beschreibt der [Sicherheitsentwurf](docs/security-design.md). Er ist noch nicht umgesetzt.
+
 Eine Grenze bleibt. Wer etwas sehen darf, kann es abfilmen. Das Wasserzeichen macht das nachvollziehbar, aber nicht unmöglich. Mehr dazu steht in [SECURITY.md](SECURITY.md).
 
 ## Mitmachen

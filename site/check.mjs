@@ -6,6 +6,7 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, dirname, normalize, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import * as cfg from "./config.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const files = [];
@@ -20,6 +21,10 @@ for (const d of ["de", "en"]) await walk(join(ROOT, d));
 files.push(join(ROOT, "index.html"));
 
 const errors = [], titles = new Map(), descs = new Map();
+const SITE_URL = String(process.env.SITE_URL || cfg.SITE_URL).replace(/\/+$/, "");
+// Jede absolute Adresse in canonical, hreflang, og:url, og:image, Sitemap und robots.txt muss mit SITE_URL beginnen
+const ABS = /(?:rel="(?:canonical|alternate)"[^>]*href|property="og:(?:url|image)"[^>]*content)="([^"]+)"/g;
+const onDomain = (where, u) => { if (!u.startsWith(SITE_URL + "/")) errors.push(`${where}: Adresse passt nicht zu SITE_URL: ${u}`); };
 const exists = async p => { try { await stat(p); return true; } catch { return false; } };
 // Aussagen, die die Website nie machen darf (Auftrag, Abschnitt Texte)
 const FORBIDDEN = [/100\s?%\s?sicher/i, /screenshots? (sind )?unmöglich/i, /absolut geschützt/i, /vollständig anonym/i, /screenshots? impossible/i, /completely anonymous/i, /100\s?% secure/i, /ist bereits vollständig ende-zu-ende/i, /is (already )?fully end-to-end encrypted/i];
@@ -41,6 +46,7 @@ for (const f of files) {
   for (const img of html.match(/<img\b[^>]*>/g) || []) if (!/\balt=/.test(img)) errors.push(`${rel}: Bild ohne alt`);
   for (const re of FORBIDDEN) if (re.test(text)) errors.push(`${rel}: verbotene Aussage ${re}`);
   if (/—|–/.test(text.replace(/<title>.*?<\/title>/, ""))) errors.push(`${rel}: Gedankenstrich im Text`);
+  for (const [, u] of html.matchAll(ABS)) onDomain(rel, u);
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
   for (const [, href] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     if (/^(https?:|mailto:|data:)/.test(href)) continue;
@@ -52,5 +58,16 @@ for (const f of files) {
   }
 }
 
+const sm = await readFile(join(ROOT, "sitemap.xml"), "utf8");
+for (const [, u] of sm.matchAll(/(?:<loc>|href=")([^<"]+)/g)) onDomain("sitemap.xml", u);
+const robots = await readFile(join(ROOT, "robots.txt"), "utf8");
+onDomain("robots.txt", robots.match(/Sitemap: (\S+)/)?.[1] || "");
+const notFound = await readFile(join(ROOT, "404.html"), "utf8");
+const base = new URL(SITE_URL + "/").pathname;
+for (const [, h] of notFound.matchAll(/\s(?:href|src)="([^"]+)"/g)) if (!h.startsWith(base)) errors.push(`404.html: Pfad passt nicht zu SITE_URL: ${h}`);
+const host = new URL(SITE_URL).hostname;
+const cname = await readFile(join(ROOT, "CNAME"), "utf8").then(t => t.trim(), () => null);
+if (host.endsWith(".github.io") ? cname !== null : cname !== host) errors.push(`CNAME passt nicht zu SITE_URL (Datei: ${cname}, erwartet: ${host.endsWith(".github.io") ? "keine" : host})`);
+
 if (errors.length) { console.error(errors.join("\n")); console.error(`\n${errors.length} Fehler in ${files.length} Seiten.`); process.exit(1); }
-console.log(`OK: ${files.length} Seiten, alle internen Links, Titel, Beschreibungen, h1 und hreflang geprüft.`);
+console.log(`OK: ${files.length} Seiten für ${SITE_URL}/. Links, Titel, Beschreibungen, h1, hreflang, Sitemap, robots.txt, 404 und CNAME passen.`);

@@ -32,6 +32,7 @@ Die Website entsteht aus `site/` mit einem kleinen Generator ohne Pakete. Die ge
 npm run build   # schreibt index.html, 404.html, de/, en/, sitemap.xml, robots.txt
 npm run check   # prüft Links, Titel, Beschreibungen, hreflang und verbotene Aussagen
 npm run qa      # optional: Sichtprüfung in fünf Breiten, braucht Python-Playwright
+npm run check:domain   # Probeumzug auf eine Testdomain und zurück, ändert nichts im Repo
 ```
 
 Texte stehen in `site/content.mjs`, Domain, Kontakt und Pflichtangaben in `site/config.mjs`. Den Umzug auf eine eigene Domain beschreibt [docs/domain.md](docs/domain.md).

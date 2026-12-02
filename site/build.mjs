@@ -11,13 +11,20 @@ import * as cfg from "./config.mjs";
 import { PAGES, SLUGS, UI } from "./content.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// Domain: aus config.mjs, für Tests per Umgebungsvariable überschreibbar (SITE_URL=https://… node site/build.mjs)
+const SITE_URL = String(process.env.SITE_URL || cfg.SITE_URL).replace(/\/+$/, "");
+const site = new URL(SITE_URL + "/");
+if (site.protocol !== "https:" || site.search || site.hash) throw new Error(`SITE_URL muss mit https:// beginnen und darf keine ? oder # enthalten: ${SITE_URL}`);
+const onGithubIo = site.hostname.endsWith(".github.io");
+if (!onGithubIo && site.pathname !== "/") throw new Error(`Eine eigene Domain liegt bei GitHub Pages an der Wurzel. SITE_URL ohne Pfad angeben, z. B. https://${site.hostname}`);
 const LANGS = ["de", "en"];
 const BUILD = new Date().toISOString().slice(0, 10);
 const legalComplete = ["name", "street", "city", "email"].every(k => cfg.LEGAL[k]);
 
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; form-action 'none'; base-uri 'none'";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const url = (lang, slug) => `${cfg.SITE_URL}/${lang}/${slug ? slug + "/" : ""}`;
+const url = (lang, slug) => `${SITE_URL}/${lang}/${slug ? slug + "/" : ""}`;
 
 const LABELS = {
   de: { name: "Name", street: "Straße und Hausnummer", city: "PLZ und Ort", email: "E-Mail" },
@@ -115,7 +122,7 @@ for (const lang of LANGS) {
     const alternates = [["de", url("de", slug)], ["en", url("en", slug)], ["x-default", url("en", slug)]];
     const jsonLd = slug === "" ? `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Vitreo", url: url(lang, ""), inLanguage: lang })}</script>` : "";
     // JSON-LD steht als Datenblock im Body; CSP blockiert ihn nicht, weil er nicht ausgeführt wird.
-    const html = `${head({ lang, title: p.title, description: p.description, canonical: url(lang, slug), alternates, root: c.root, noindex: p.noindex, ogImage: `${cfg.SITE_URL}/assets/og-${lang}.png` })}
+    const html = `${head({ lang, title: p.title, description: p.description, canonical: url(lang, slug), alternates, root: c.root, noindex: p.noindex, ogImage: `${SITE_URL}/assets/og-${lang}.png` })}
 <body${slug === "" ? ' class="home"' : ""}>
 ${header(c, slug)}
 <main id="main" tabindex="-1">${p.body}
@@ -130,7 +137,7 @@ ${footer(c)}${jsonLd}
 }
 
 // Sprachwahl an der Wurzel: kein automatisches Umleiten per Skript, Suchmaschinen sehen beide Sprachen.
-await emit("index.html", `${head({ lang: "en", title: "Vitreo: choose your language / Sprache wählen", description: "Vitreo is a space for sharing scripts, designs and private memories without handing over the file. Choose your language.", canonical: `${cfg.SITE_URL}/`, alternates: [["de", url("de", "")], ["en", url("en", "")], ["x-default", `${cfg.SITE_URL}/`]], root: "./", ogImage: `${cfg.SITE_URL}/assets/og-en.png` })}
+await emit("index.html", `${head({ lang: "en", title: "Vitreo: choose your language / Sprache wählen", description: "Vitreo is a space for sharing scripts, designs and private memories without handing over the file. Choose your language.", canonical: `${SITE_URL}/`, alternates: [["de", url("de", "")], ["en", url("en", "")], ["x-default", `${SITE_URL}/`]], root: "./", ogImage: `${SITE_URL}/assets/og-en.png` })}
 <body class="chooser">
 <main id="main" class="wrap chooser-inner">
   <img src="assets/icon.svg" alt="" width="56" height="56">
@@ -147,7 +154,7 @@ await emit("index.html", `${head({ lang: "en", title: "Vitreo: choose your langu
 `);
 
 // 404 liegt an der Wurzel, wird aber unter beliebigen Pfaden ausgeliefert. Darum absolute Pfade aus SITE_URL.
-const base = new URL(cfg.SITE_URL + "/").pathname;
+const base = new URL(SITE_URL + "/").pathname;
 await emit("404.html", `<!doctype html>
 <html lang="de">
 <head>
@@ -186,10 +193,15 @@ ${sitemap.filter((s, i, a) => a.indexOf(s) === i).flatMap(slug => LANGS.map(lang
 </urlset>
 `);
 
+// CNAME folgt automatisch aus SITE_URL: eigene Domain → Datei schreiben, github.io → Datei entfernen
+if (onGithubIo) await rm(join(ROOT, "CNAME"), { force: true });
+else await emit("CNAME", site.hostname + "\n");
+
 await emit("robots.txt", `User-agent: *
 Allow: /
 
-Sitemap: ${cfg.SITE_URL}/sitemap.xml
+Sitemap: ${SITE_URL}/sitemap.xml
 `);
 
+console.log(`Adresse: ${SITE_URL}/ ${onGithubIo ? "(GitHub Pages, keine CNAME-Datei)" : "(eigene Domain, CNAME geschrieben)"}`);
 console.log(`Gebaut: ${out.length} Dateien. Pflichtangaben ${legalComplete ? "vollständig" : "unvollständig (Impressum und Datenschutz auf noindex)"}. Kontakt-E-Mail ${cfg.CONTACT_EMAIL ? "gesetzt" : "fehlt (Hinweis plus GitHub)"}.`);

@@ -3,6 +3,7 @@
 //
 // Die einzige Stelle, an der Domain, Kontakt und Pflichtangaben stehen.
 // Nach dem Domainkauf nur SITE_URL ändern und `npm run build` ausführen.
+// Der Build schreibt dann auch die CNAME-Datei für GitHub Pages. Zurück: alte Adresse eintragen, neu bauen.
 
 export const SITE_URL = "https://hopperhater123-wq.github.io/vitreo"; // ohne Schrägstrich am Ende. Später: "https://vitreo.example"
 
@@ -20,4 +21,5 @@ export const LEGAL = {
   email: null,         // E-Mail für das Impressum, darf CONTACT_EMAIL sein
   vatId: null,         // Umsatzsteuer-ID, falls vorhanden
   responsibleContent: null, // Verantwortlich für Inhalte, falls abweichend
+  reviewed: false,     // true erst, wenn Impressum und Datenschutz rechtlich geprüft sind. Bis dahin steht dort „Entwurf“.
 };

@@ -15,13 +15,16 @@ export const SITE_URL = "https://deine-domain.tld"; // ohne Schrägstrich am End
 export const CONTACT_EMAIL = "hallo@deine-domain.tld";
 ```
 
-Dann eine Datei `CNAME` im Wurzelordner des Repos anlegen. Sie enthält nur eine Zeile, die Domain ohne `https://`:
+Vorher einmal den Probeumzug laufen lassen. Er ändert nichts im Repo:
 
-```
-deine-domain.tld
+```bash
+node site/domain-test.mjs https://deine-domain.tld        # Build und Prüfung hin und zurück
+node site/domain-test.mjs https://deine-domain.tld --qa   # zusätzlich alle Seiten im Browser
 ```
 
-Danach `npm run build` und `npm run check` ausführen und alles pushen. Canonical-Links, hreflang, Sitemap, robots.txt, Vorschaubilder und die 404-Seite folgen automatisch der neuen Adresse.
+Danach `npm run check` ausführen und alles pushen. Der Build schreibt die Datei `CNAME` mit der Domain selbst. Canonical-Links, hreflang, Open-Graph-Adressen, Sitemap, robots.txt und die 404-Seite folgen automatisch der neuen Adresse. `npm run check` bricht ab, wenn irgendwo noch eine andere Adresse steht.
+
+Der Build lehnt eine Adresse ohne `https://` ab und eine eigene Domain mit Pfad, weil GitHub Pages eine eigene Domain immer an der Wurzel ausliefert.
 
 ## 3. DNS beim Registrar setzen
 
@@ -53,10 +56,19 @@ Prüfe die Adressen vor dem Eintragen in der GitHub-Dokumentation unter „Manag
 3. „Enforce HTTPS“ einschalten.
 4. In deinen GitHub-Profileinstellungen unter Pages die Domain verifizieren. Das verhindert, dass jemand anderes sie mit einem eigenen Repo übernimmt.
 
-## 5. Nach dem Umzug
+## 5. Rückweg, falls etwas schiefgeht
+
+1. In `site/config.mjs` die alte Adresse eintragen: `https://hopperhater123-wq.github.io/vitreo`
+2. `npm run check` ausführen. Der Build entfernt die Datei `CNAME` dabei selbst.
+3. Pushen.
+4. In GitHub unter Settings, Pages das Feld „Custom domain“ leeren.
+
+Danach ist die Seite wieder unter der github.io-Adresse erreichbar. Die DNS-Einträge beim Registrar können bleiben, sie stören nicht. Der Probeumzug oben prüft diesen Rückweg jedes Mal mit.
+
+## 6. Nach dem Umzug
 
 - Impressum und Datenschutz vollständig ausfüllen (`LEGAL` in `site/config.mjs`). Erst dann nimmt der Build die beiden Seiten aus dem noindex heraus.
-- Die Datenschutzerklärung rechtlich prüfen lassen.
+- Beide Texte rechtlich prüfen lassen und erst danach `reviewed: true` setzen. Bis dahin steht auf beiden Seiten sichtbar „Entwurf“.
 - robots.txt und Sitemap wirken erst unter einer eigenen Domain, weil Suchmaschinen robots.txt nur an der Wurzel einer Domain lesen.
 - Die Sitemap in der Google Search Console und den Bing Webmaster Tools einreichen.
 - Die alte Adresse unter github.io leitet GitHub automatisch auf die neue Domain um.

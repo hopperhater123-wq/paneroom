@@ -1,10 +1,11 @@
 # Vitreo – Sichtprüfung im Browser (optional, braucht Python-Playwright)
 # SPDX-License-Identifier: AGPL-3.0-only
 # Aufruf: python3 site/qa.py [--og]
-# Startet einen lokalen Server unter /vitreo/ wie bei GitHub Pages, prüft jede Seite in
+# Startet einen lokalen Server unter dem Pfad aus SITE_URL (heute /vitreo/, mit eigener Domain /), prüft jede Seite in
 # fünf Breiten auf waagrechtes Scrollen, Konsolenfehler und CSP-Verstöße, testet das Menü
 # und die Demo. Mit --og werden die Vorschaubilder assets/og-de.png und og-en.png erzeugt.
-import functools, http.server, os, pathlib, socketserver, sys, tempfile, threading
+import functools, http.server, os, pathlib, re, socketserver, sys, tempfile, threading
+from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -12,13 +13,18 @@ SHOTS = pathlib.Path(tempfile.gettempdir()) / "vitreo-shots"
 SHOTS.mkdir(exist_ok=True)
 WIDTHS = [360, 390, 768, 1280, 1440]
 
-srv_root = pathlib.Path(tempfile.mkdtemp())
-(srv_root / "vitreo").symlink_to(ROOT)
+site_url = os.environ.get("SITE_URL") or re.search(r'SITE_URL = "([^"]+)"', (ROOT / "site/config.mjs").read_text()).group(1)
+base_path = urlparse(site_url.rstrip("/") + "/").path  # "/vitreo/" oder "/"
+if base_path == "/":
+    srv_root = ROOT
+else:
+    srv_root = pathlib.Path(tempfile.mkdtemp())
+    (srv_root / base_path.strip("/")).symlink_to(ROOT)
 Handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(srv_root))
 http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
 httpd = socketserver.TCPServer(("127.0.0.1", 0), Handler)
 threading.Thread(target=httpd.serve_forever, daemon=True).start()
-BASE = f"http://127.0.0.1:{httpd.server_address[1]}/vitreo/"
+BASE = f"http://127.0.0.1:{httpd.server_address[1]}{base_path}"
 
 pages = sorted(str(p.relative_to(ROOT).parent).replace("\\", "/") for p in ROOT.glob("[de][en]/**/index.html"))
 pages = [p + "/" for p in pages] + [""]
@@ -97,11 +103,11 @@ with sync_playwright() as pw:
         inp.first.set_input_files(str(tmp)); pg.wait_for_timeout(600)
         if "probe.txt" not in pg.content(): problems.append("Demo: Datei taucht nach Auswahl nicht auf")
     sw = pg.evaluate("navigator.serviceWorker.getRegistration().then(r => r ? r.scope : null)")
-    if not sw or not sw.endswith("/vitreo/demo/"): problems.append(f"Demo: Service Worker Scope {sw}")
+    if not sw or not sw.endswith(base_path + "demo/"): problems.append(f"Demo: Service Worker Scope {sw}")
     problems += [f"Demo: {e}" for e in errs]
     pg.screenshot(path=str(SHOTS / "demo_390.png"))
     b.close()
 
 httpd.shutdown()
-print("\n".join(problems) if problems else f"OK: {len(pages)} Seiten in {len(WIDTHS)} Breiten, Menü und Demo geprüft. Bilder in {SHOTS}")
+print("\n".join(problems) if problems else f"OK unter {base_path}: {len(pages)} Seiten in {len(WIDTHS)} Breiten, Menü und Demo geprüft. Bilder in {SHOTS}")
 sys.exit(1 if problems else 0)

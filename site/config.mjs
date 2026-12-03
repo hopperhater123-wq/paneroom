@@ -1,16 +1,16 @@
-// Vitreo – Website-Konfiguration
+// Paneroom – Website-Konfiguration
 // SPDX-License-Identifier: AGPL-3.0-only
 //
 // Die einzige Stelle, an der Domain, Kontakt und Pflichtangaben stehen.
 // Nach dem Domainkauf nur SITE_URL ändern und `npm run build` ausführen.
 // Der Build schreibt dann auch die CNAME-Datei für GitHub Pages. Zurück: alte Adresse eintragen, neu bauen.
 
-export const SITE_URL = "https://hopperhater123-wq.github.io/vitreo"; // ohne Schrägstrich am Ende. Später: "https://vitreo.example"
+export const SITE_URL = "https://hopperhater123-wq.github.io/vitreo"; // ohne Schrägstrich am Ende. Später: "https://paneroom.com"
 
 export const REPO_URL = "https://github.com/hopperhater123-wq/vitreo";
 
 // Kontakt. null = noch nicht eingerichtet. Dann zeigt die Seite einen Hinweis und den Weg über GitHub.
-export const CONTACT_EMAIL = null; // z. B. "hallo@vitreo.example"
+export const CONTACT_EMAIL = null; // z. B. "hallo@paneroom.com"
 
 // Angaben für Impressum und Datenschutz. null = fehlt noch, die Seite markiert die Lücke sichtbar.
 export const LEGAL = {

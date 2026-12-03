@@ -1,4 +1,4 @@
-// Vitreo Website – Menü auf schmalen Bildschirmen
+// Paneroom Website – Menü auf schmalen Bildschirmen
 // SPDX-License-Identifier: AGPL-3.0-only
 // Das Menü ist ein natives Popover. Dieses Skript hält aria-expanded aktuell
 // und springt nur dort ein, wo der Browser kein Popover kennt.

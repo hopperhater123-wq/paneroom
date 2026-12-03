@@ -1,6 +1,6 @@
 {
-  "name": "Vitreo Demo",
-  "short_name": "Vitreo",
+  "name": "Paneroom Demo",
+  "short_name": "Paneroom",
   "description": "Ansehen, ohne herzugeben. Open-Source-Prototyp eines Ende-zu-Ende verschlüsselten Tresors.",
   "lang": "de",
   "start_url": "./",

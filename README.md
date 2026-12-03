@@ -1,10 +1,10 @@
-# Vitreo
+# Paneroom
 
-Vitreo ist ein Ende-zu-Ende verschlüsselter Tresor für Fotos, Videos und Dokumente. Eine Datei öffnet sich nur, wenn alle Beteiligten zustimmen. Löschen kann jeder allein. Jede Ansicht trägt den Namen der Person, die schaut.
+Paneroom ist ein Ende-zu-Ende verschlüsselter Tresor für Fotos, Videos und Dokumente. Eine Datei öffnet sich nur, wenn alle Beteiligten zustimmen. Löschen kann jeder allein. Jede Ansicht trägt den Namen der Person, die schaut.
 
-Der Name kommt vom lateinischen *vitreus*, gläsern. Man sieht durch Glas hindurch, kann aber nicht hineingreifen. So soll die App mit Inhalten umgehen.
+Der Name verbindet *pane*, die Glasscheibe, und *room*, den Raum. Paneroom ist ein Raum hinter Glas: Man sieht hinein, kann aber nichts mitnehmen. So soll die App mit Inhalten umgehen.
 
-> **Vitreo ist ein Prototyp.** Die Verschlüsselung ist echt, alles andere ist eine Demo im Browser. Es gibt kein Sicherheitsaudit und keinen Server. Schütze damit keine wirklich privaten Inhalte.
+> **Paneroom ist ein Prototyp.** Die Verschlüsselung ist echt, alles andere ist eine Demo im Browser. Es gibt kein Sicherheitsaudit und keinen Server. Schütze damit keine wirklich privaten Inhalte.
 
 ## Ausprobieren
 
@@ -39,13 +39,13 @@ Texte stehen in `site/content.mjs`, Domain, Kontakt und Pflichtangaben in `site/
 
 ## Aus der Galerie teilen
 
-Auf Android öffnest du die Demo in Chrome und tippst im Menü auf „App installieren“. Danach steht Vitreo im Teilen-Menü der Galerie, auch bei Samsung. Du tippst ein Bild an, wählst „Teilen“ und dann Vitreo. Das Bild landet verschlüsselt im Tresor. Am Computer ziehst du Dateien einfach in das Handy der Demo.
+Auf Android öffnest du die Demo in Chrome und tippst im Menü auf „App installieren“. Danach steht Paneroom im Teilen-Menü der Galerie, auch bei Samsung. Du tippst ein Bild an, wählst „Teilen“ und dann Paneroom. Das Bild landet verschlüsselt im Tresor. Am Computer ziehst du Dateien einfach in das Handy der Demo.
 
 Auf dem iPhone geht das erst mit einer echten App. Safari lässt Webseiten nicht ins Teilen-Menü.
 
 ## Die drei Regeln
 
-1. **Ansehen nur gemeinsam.** Jede Datei bekommt einen eigenen AES-256-GCM-Schlüssel. Vitreo speichert diesen Schlüssel nie. Es zerlegt ihn in so viele Anteile, wie Personen beteiligt sind. Erst alle Anteile zusammen ergeben den Schlüssel, und das nur für eine einzige Entschlüsselung.
+1. **Ansehen nur gemeinsam.** Jede Datei bekommt einen eigenen AES-256-GCM-Schlüssel. Paneroom speichert diesen Schlüssel nie. Es zerlegt ihn in so viele Anteile, wie Personen beteiligt sind. Erst alle Anteile zusammen ergeben den Schlüssel, und das nur für eine einzige Entschlüsselung.
 2. **Löschen kann jeder allein.** Wer eine Datei löscht, vernichtet den Geheimtext und alle Schlüsselanteile. Niemand muss zustimmen. Bei intimen Aufnahmen nach einer Trennung gibt der Bundesgerichtshof jedem Beteiligten einen Anspruch auf Löschung, Urteil vom 13. Oktober 2015, VI ZR 271/14.
 3. **Jede Ansicht trägt einen Namen.** Herunterladen und Kopieren geht nicht. Abfilmen lässt sich ein Bildschirm immer. Deshalb liegt beim Ansehen ein Wasserzeichen mit Name und Uhrzeit über dem Inhalt.
 
@@ -80,16 +80,16 @@ const klar = await open(box, box.shares, dateiId);
 await open(box, [box.shares[0]], dateiId);   // wirft einen Fehler, ein Anteil allein öffnet nichts
 ```
 
-- Vitreo verschlüsselt mit AES-256-GCM über die Web-Crypto-Schnittstelle des Browsers. Jede Datei bekommt einen zufälligen IV mit 96 Bit.
-- Den Schlüssel teilt Vitreo per XOR in n Anteile, von denen alle n nötig sind. Jeder einzelne Anteil ist gleichverteiltes Rauschen.
+- Paneroom verschlüsselt mit AES-256-GCM über die Web-Crypto-Schnittstelle des Browsers. Jede Datei bekommt einen zufälligen IV mit 96 Bit.
+- Den Schlüssel teilt Paneroom per XOR in n Anteile, von denen alle n nötig sind. Jeder einzelne Anteil ist gleichverteiltes Rauschen.
 - Die Datei-ID fließt als Zusatzdaten (AAD) in die Prüfung ein. So lassen sich Geheimtexte nicht zwischen Dateien vertauschen.
-- Nach Gebrauch überschreibt Vitreo das Schlüsselmaterial mit Nullen, soweit JavaScript das zulässt.
+- Nach Gebrauch überschreibt Paneroom das Schlüsselmaterial mit Nullen, soweit JavaScript das zulässt.
 
 ## Was bis zur echten App fehlt
 
 - **Geräteschlüssel.** Jeder Anteil muss verschlüsselt auf dem Gerät seines Besitzers liegen, zum Beispiel mit X25519 und der Secure Enclave oder dem Android Keystore. In der Demo sitzen alle im selben Browser.
 - **Server.** Ein Dienst soll nur Geheimtext und verschlüsselte Anteile vermitteln. Er soll in Deutschland laufen.
-- **Handy-Apps.** Auf dem iPhone braucht Vitreo eine echte App, um im Teilen-Menü der Galerie zu erscheinen. Nur Apps können außerdem Screenshots sperren, auf Android mit `FLAG_SECURE`, oder auf iOS erkennen. Eine Webseite kann das nicht.
+- **Handy-Apps.** Auf dem iPhone braucht Paneroom eine echte App, um im Teilen-Menü der Galerie zu erscheinen. Nur Apps können außerdem Screenshots sperren, auf Android mit `FLAG_SECURE`, oder auf iOS erkennen. Eine Webseite kann das nicht.
 - **Einladungen und Widerruf.** Dazu gehören Einladung per Code, Gerätewechsel und das Entziehen von Zugriff.
 - **Schwelle für Teams.** Teams brauchen eine Mindestzahl statt „alle“, zum Beispiel mit Shamir Secret Sharing.
 - **Audit.** Eine unabhängige Stelle muss Protokoll und Code prüfen.
@@ -104,12 +104,12 @@ Fehlerberichte, Ideen und Pull Requests sind willkommen. Für Beiträge gilt die
 
 ## Lizenz
 
-Vitreo steht unter der [GNU AGPL-3.0](LICENSE). Du darfst den Code nutzen, ändern und weitergeben. Wer eine geänderte Fassung als Online-Dienst betreibt, muss den Quellcode dieser Fassung offenlegen. Firmen, die das nicht können, bekommen auf Anfrage eine kommerzielle Lizenz.
+Paneroom steht unter der [GNU AGPL-3.0](LICENSE). Du darfst den Code nutzen, ändern und weitergeben. Wer eine geänderte Fassung als Online-Dienst betreibt, muss den Quellcode dieser Fassung offenlegen. Firmen, die das nicht können, bekommen auf Anfrage eine kommerzielle Lizenz.
 
 ---
 
 ## English
 
-Vitreo is an end-to-end encrypted vault for viewing content without handing it over. A file opens only when every participant agrees. Anyone can delete on their own. Every view carries the viewer's name as a watermark. The name comes from the Latin *vitreus*, meaning made of glass.
+Paneroom is an end-to-end encrypted vault for viewing content without handing it over. A file opens only when every participant agrees. Anyone can delete on their own. Every view carries the viewer's name as a watermark. The name joins a pane of glass and a room: you can look inside, but you cannot take anything with you.
 
-This repository is an early prototype. The encryption is real AES-256-GCM with n-of-n key splitting in the browser. The two-person demo is simulated, and there is no server and no audit yet. Run `python3 -m http.server` and open `/en/` for the website or `/demo/` for the demo, or run `npm test` for the crypto tests. Vitreo is licensed under the AGPL-3.0.
+This repository is an early prototype. The encryption is real AES-256-GCM with n-of-n key splitting in the browser. The two-person demo is simulated, and there is no server and no audit yet. Run `python3 -m http.server` and open `/en/` for the website or `/demo/` for the demo, or run `npm test` for the crypto tests. Paneroom is licensed under the AGPL-3.0.

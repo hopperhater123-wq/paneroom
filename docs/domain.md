@@ -1,4 +1,4 @@
-# Eigene Domain für Vitreo
+# Eigene Domain für Paneroom
 
 Die Website läuft heute unter https://hopperhater123-wq.github.io/vitreo/. Der Umzug auf eine eigene Domain kostet bei GitHub Pages nichts außer der Domain selbst. Diese Anleitung beschreibt die Schritte. Nichts davon ist schon erledigt.
 

@@ -1,4 +1,4 @@
-/* Vitreo – SPDX-License-Identifier: AGPL-3.0-only */
+/* Paneroom – SPDX-License-Identifier: AGPL-3.0-only */
 :root{color-scheme:light;--bg:#ecedec;--bg2:#f6f6f4;--ink:#141414;--ink2:#6b6b6b;--act:#141414;--acc:#d7f43e;--rose:#c4321f;--glass:rgba(255,255,255,.42);--edge:rgba(255,255,255,.75)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}

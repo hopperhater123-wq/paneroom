@@ -1,4 +1,4 @@
-# Vitreo – Sichtprüfung im Browser (optional, braucht Python-Playwright)
+# Paneroom – Sichtprüfung im Browser (optional, braucht Python-Playwright)
 # SPDX-License-Identifier: AGPL-3.0-only
 # Aufruf: python3 site/qa.py [--og]
 # Startet einen lokalen Server unter dem Pfad aus SITE_URL (heute /vitreo/, mit eigener Domain /), prüft jede Seite in
@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SHOTS = pathlib.Path(tempfile.gettempdir()) / "vitreo-shots"
+SHOTS = pathlib.Path(tempfile.gettempdir()) / "paneroom-shots"
 SHOTS.mkdir(exist_ok=True)
 WIDTHS = [360, 390, 768, 1280, 1440]
 
@@ -38,7 +38,7 @@ def og(pw):
         pg.evaluate("""line => {
           const pane = document.querySelector('.pane').outerHTML;
           document.body.innerHTML = `<div style="height:630px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:0 80px;background:#ECEDEC">
-            <div><div class="brand" style="font-size:34px;margin-bottom:28px"><img src="../assets/icon.svg" width="44" height="44" alt="">vitreo</div>
+            <div><div class="brand" style="font-size:34px;margin-bottom:28px"><img src="../assets/icon.svg" width="44" height="44" alt="">paneroom</div>
             <h1 style="font-size:76px;margin:0">${line}</h1></div>
             <div style="height:560px;display:grid;place-items:center">${pane}</div></div>`;
           document.querySelector('.pane').style.maxWidth = '460px';

@@ -1,4 +1,4 @@
-// Vitreo – Kryptokern
+// Paneroom – Kryptokern
 // SPDX-License-Identifier: AGPL-3.0-only
 //
 // Jede Datei bekommt einen eigenen, zufälligen AES-256-GCM-Schlüssel.

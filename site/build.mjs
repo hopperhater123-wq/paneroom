@@ -1,4 +1,4 @@
-// Vitreo – Generator für die Website. Ohne Abhängigkeiten: node site/build.mjs
+// Paneroom – Generator für die Website. Ohne Abhängigkeiten: node site/build.mjs
 // SPDX-License-Identifier: AGPL-3.0-only
 //
 // Schreibt /index.html (Sprachwahl), /404.html, /de/**, /en/**, /sitemap.xml, /robots.txt.
@@ -47,7 +47,7 @@ function header(c, slug) {
     `<li><a href="${c.href(s)}"${s === slug ? ' aria-current="page"' : ""}>${label}</a></li>`).join("");
   return `<a class="skip" href="#main">${ui.skip}</a>
 <header class="top"><div class="wrap top-inner">
-  <a class="brand" href="${c.href("")}" aria-label="${ui.home}"${slug === "" ? ' aria-current="page"' : ""}><img src="${c.root}assets/icon.svg" alt="" width="28" height="28">vitreo</a>
+  <a class="brand" href="${c.href("")}" aria-label="${ui.home}"${slug === "" ? ' aria-current="page"' : ""}><img src="${c.root}assets/icon.svg" alt="" width="28" height="28">paneroom</a>
   <nav class="nav" aria-label="${c.lang === "de" ? "Hauptnavigation" : "Main navigation"}">
     <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu" aria-expanded="false">${ui.menu}</button>
     <ul id="menu" class="menu" popover>${items}
@@ -63,7 +63,7 @@ function footer(c) {
   const link = s => `<li><a href="${c.href(s)}">${n[s]}</a></li>`;
   return `<footer class="foot"><div class="wrap">
   <div class="foot-grid">
-    <div class="foot-brand"><a class="brand" href="${c.href("")}"><img src="${c.root}assets/icon.svg" alt="" width="24" height="24">vitreo</a><p>${f.status}</p></div>
+    <div class="foot-brand"><a class="brand" href="${c.href("")}"><img src="${c.root}assets/icon.svg" alt="" width="24" height="24">paneroom</a><p>${f.status}</p></div>
     <nav aria-label="${f.areas}"><h2>${f.areas}</h2><ul>${["film-media", "agencies-teams", "private-personal"].map(link).join("")}</ul></nav>
     <nav aria-label="${f.product}"><h2>${f.product}</h2><ul>${["how-it-works", "security", "faq"].map(link).join("")}<li><a href="${c.root}demo/">${f.demo}</a></li></ul></nav>
     <nav aria-label="${f.company}"><h2>${f.company}</h2><ul>${["about", "contact"].map(link).join("")}<li><a href="${cfg.REPO_URL}">${f.source}</a></li></ul></nav>
@@ -87,7 +87,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical
 ${alternates.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${h}">`).join("\n")}
 <meta name="theme-color" content="#ECEDEC">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Vitreo">
+<meta property="og:site_name" content="Paneroom">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
@@ -120,7 +120,7 @@ for (const lang of LANGS) {
     const c = ctx(lang, slug);
     const p = PAGES[slug][lang](c);
     const alternates = [["de", url("de", slug)], ["en", url("en", slug)], ["x-default", url("en", slug)]];
-    const jsonLd = slug === "" ? `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Vitreo", url: url(lang, ""), inLanguage: lang })}</script>` : "";
+    const jsonLd = slug === "" ? `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Paneroom", url: url(lang, ""), inLanguage: lang })}</script>` : "";
     // JSON-LD steht als Datenblock im Body; CSP blockiert ihn nicht, weil er nicht ausgeführt wird.
     const html = `${head({ lang, title: p.title, description: p.description, canonical: url(lang, slug), alternates, root: c.root, noindex: p.noindex, ogImage: `${SITE_URL}/assets/og-${lang}.png` })}
 <body${slug === "" ? ' class="home"' : ""}>
@@ -137,11 +137,11 @@ ${footer(c)}${jsonLd}
 }
 
 // Sprachwahl an der Wurzel: kein automatisches Umleiten per Skript, Suchmaschinen sehen beide Sprachen.
-await emit("index.html", `${head({ lang: "en", title: "Vitreo: choose your language / Sprache wählen", description: "Vitreo is a space for sharing scripts, designs and private memories without handing over the file. Choose your language.", canonical: `${SITE_URL}/`, alternates: [["de", url("de", "")], ["en", url("en", "")], ["x-default", `${SITE_URL}/`]], root: "./", ogImage: `${SITE_URL}/assets/og-en.png` })}
+await emit("index.html", `${head({ lang: "en", title: "Paneroom: choose your language / Sprache wählen", description: "Paneroom is a space for sharing scripts, designs and private memories without handing over the file. Choose your language.", canonical: `${SITE_URL}/`, alternates: [["de", url("de", "")], ["en", url("en", "")], ["x-default", `${SITE_URL}/`]], root: "./", ogImage: `${SITE_URL}/assets/og-en.png` })}
 <body class="chooser">
 <main id="main" class="wrap chooser-inner">
   <img src="assets/icon.svg" alt="" width="56" height="56">
-  <h1>vitreo</h1>
+  <h1>paneroom</h1>
   <p lang="de">Zeigen, ohne herzugeben.</p>
   <p>Show it without handing it over.</p>
   <ul class="choose">
@@ -162,7 +162,7 @@ await emit("404.html", `<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${UI.de.notFound.title} | Vitreo</title>
+<title>${UI.de.notFound.title} | Paneroom</title>
 <link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${base}assets/site.css">
 </head>

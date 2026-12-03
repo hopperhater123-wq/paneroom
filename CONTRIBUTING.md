@@ -1,6 +1,6 @@
 # Mitmachen
 
-Danke, dass du Vitreo besser machen willst.
+Danke, dass du Paneroom besser machen willst.
 
 ## Bevor du einen Pull Request öffnest
 

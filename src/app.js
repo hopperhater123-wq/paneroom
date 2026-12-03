@@ -1,4 +1,4 @@
-// Vitreo – Demo-Oberfläche
+// Paneroom – Demo-Oberfläche
 // SPDX-License-Identifier: AGPL-3.0-only
 import { seal, open, wipe } from "./crypto.js";
 
@@ -9,7 +9,7 @@ const randomBelow = n => { const lim = Math.floor(0x100000000 / n) * n; let x; d
 // Nicht in fremde Seiten einbetten lassen (Schutz vor Clickjacking)
 if(window.top !== window.self){ document.documentElement.hidden = true; }
 
-const aadFor = id => new TextEncoder().encode(`vitreo:item:${id}`);
+const aadFor = id => new TextEncoder().encode(`paneroom:item:${id}`);
 const NAMES = {L:"Lena", T:"Tarek"};
 const COLOR = {L:"#141414", T:"#6b6b6b"};
 const S = {me:"L", items:[], reqs:[], log:[], sheet:null, viewer:null, code:null};
@@ -158,11 +158,11 @@ function render(){
     sheet = `<div class="shade" data-close></div><div class="sheet"><h3>Partner einladen</h3><div class="code">${S.code}</div><p>Der Code gilt 10 Minuten und für eine Person. Euer Tresor hat genau zwei Plätze, und beide sind belegt.</p><button type="button" data-close>Fertig</button></div>`;
   }
   if(S.sheet && S.sheet.type === "panic"){
-    sheet = `<div class="shade" data-close></div><div class="sheet"><h3>Ganzen Tresor löschen?</h3><p>Vitreo löscht sofort alle Dateien und Schlüsselanteile. In der echten App geschieht das auch auf dem Gerät von ${NAMES[other(S.me)]}. Das lässt sich nicht rückgängig machen.</p><button type="button" class="danger" data-wipe>Alles löschen</button><button type="button" data-close>Abbrechen</button></div>`;
+    sheet = `<div class="shade" data-close></div><div class="sheet"><h3>Ganzen Tresor löschen?</h3><p>Paneroom löscht sofort alle Dateien und Schlüsselanteile. In der echten App geschieht das auch auf dem Gerät von ${NAMES[other(S.me)]}. Das lässt sich nicht rückgängig machen.</p><button type="button" class="danger" data-wipe>Alles löschen</button><button type="button" data-close>Abbrechen</button></div>`;
   }
   const live = S.items.filter(i => !i.dead).length;
   $("#screen").innerHTML = `
-    <div class="sbar"><span>${now().slice(0,5)}</span><span>Vitreo</span></div>
+    <div class="sbar"><span>${now().slice(0,5)}</span><span>Paneroom</span></div>
     <div class="ahead"><div><h3>Unser Tresor</h3><small>${live} ${live === 1 ? "Datei" : "Dateien"}, nur für euch zwei</small></div><div class="duo"><span class="av l">L</span><span class="av t">T</span></div></div>
     <div class="scroll">${approvalCards()}<div class="grid">${S.items.map(tile).join("")}<label class="tile add" for="up">Datei hinzufügen</label></div>
     <input type="file" id="up" accept="image/*,video/*,audio/*,text/plain" hidden></div>
@@ -260,7 +260,7 @@ const scr = $("#screen");
 scr.addEventListener("drop", async e => { e.preventDefault(); const files = [...(e.dataTransfer?.files || [])]; if(files.length) await importFiles(files, "per Ziehen in den Tresor"); });
 
 // Teilen aus der Galerie: Der Service Worker legt geteilte Dateien kurz ab, die Seite holt sie, verschlüsselt sie und löscht die Kopie.
-const SHARE_CACHE = "vitreo-share";
+const SHARE_CACHE = "paneroom-share";
 async function takeShared(){
   const p = new URLSearchParams(location.search);
   if(!p.has("shared") || !("caches" in window)) return;

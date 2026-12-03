@@ -1,4 +1,4 @@
-// Vitreo – Probeumzug auf eine eigene Domain und zurück, in einer Kopie des Repos.
+// Paneroom – Probeumzug auf eine eigene Domain und zurück, in einer Kopie des Repos.
 // SPDX-License-Identifier: AGPL-3.0-only
 // Aufruf: node site/domain-test.mjs [https://deine-domain.tld] [--qa]
 // Ändert nichts im echten Repo. Baut die Seite in einem Temp-Ordner mit der Testdomain,
@@ -12,8 +12,8 @@ import { fileURLToPath } from "node:url";
 import { SITE_URL as OLD } from "./config.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const NEW = (process.argv.slice(2).find(a => a.startsWith("https://")) || "https://vitreo.example").replace(/\/+$/, "");
-const tmp = await mkdtemp(join(tmpdir(), "vitreo-domain-"));
+const NEW = (process.argv.slice(2).find(a => a.startsWith("https://")) || "https://paneroom.example").replace(/\/+$/, "");
+const tmp = await mkdtemp(join(tmpdir(), "paneroom-domain-"));
 await cp(ROOT, tmp, { recursive: true, filter: s => !/[\\/](\.git|node_modules)$/.test(s) });
 
 const run = (url, script) => execFileSync(process.execPath, [join(tmp, "site", script)], { env: { ...process.env, SITE_URL: url }, encoding: "utf8" }).trim();

@@ -1,12 +1,12 @@
-// Vitreo – Service Worker
+// Paneroom – Service Worker
 // SPDX-License-Identifier: AGPL-3.0-only
 //
 // Einzige Aufgabe: Dateien entgegennehmen, die jemand über das Teilen-Menü
-// des Handys an Vitreo schickt. Sie liegen nur so lange im Cache, bis die
+// des Handys an Paneroom schickt. Sie liegen nur so lange im Cache, bis die
 // Seite sie verschlüsselt hat. Danach löscht die Seite die Kopie.
 // Andere Anfragen fasst der Service Worker nicht an.
 
-const SHARE_CACHE = "vitreo-share";
+const SHARE_CACHE = "paneroom-share";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));

@@ -1,4 +1,4 @@
-// Vitreo – Prüfungen für die gebaute Website. Ohne Abhängigkeiten: node site/check.mjs
+// Paneroom – Prüfungen für die gebaute Website. Ohne Abhängigkeiten: node site/check.mjs
 // SPDX-License-Identifier: AGPL-3.0-only
 // Prüft interne Links, Anker, eindeutige Titel und Beschreibungen, hreflang-Paare,
 // eine h1 pro Seite, Bilder mit alt und verbotene Aussagen.

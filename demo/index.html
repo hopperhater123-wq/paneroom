@@ -6,7 +6,7 @@
 <!-- Keine Netzwerkzugriffe: Die Seite darf nichts nachladen und nichts senden. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Vitreo – Ansehen, ohne herzugeben</title>
+<title>Paneroom – Ansehen, ohne herzugeben</title>
 <meta name="description" content="Ende-zu-Ende verschlüsselter Tresor: Inhalte nur gemeinsam freigeben, jede Ansicht mit Namen, löschen kann jeder allein. Open-Source-Prototyp.">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,7 +16,7 @@
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="../" aria-label="Vitreo Website"><img src="../assets/icon.svg" alt="" width="28" height="28">vitreo</a>
+  <a class="logo" href="../" aria-label="Paneroom Website"><img src="../assets/icon.svg" alt="" width="28" height="28">paneroom</a>
   <a class="btn" id="repo" href="https://github.com/hopperhater123-wq/vitreo">Quellcode</a>
 </div></nav>
 
@@ -24,7 +24,7 @@
 <section class="wrap hero">
   <div class="top">
     <h1>Ansehen, ohne herzugeben.</h1>
-    <p class="lead">Vitreo ist ein Tresor für Fotos, Videos und Dokumente. Eine Datei öffnet sich nur, wenn alle zustimmen. Löschen kann jeder allein. Jede Ansicht trägt einen Namen.</p>
+    <p class="lead">Paneroom ist ein Tresor für Fotos, Videos und Dokumente. Eine Datei öffnet sich nur, wenn alle zustimmen. Löschen kann jeder allein. Jede Ansicht trägt einen Namen.</p>
   </div>
   <div class="pane" id="pane">
     <canvas id="gl" aria-hidden="true"></canvas>
@@ -42,7 +42,7 @@
 <section class="wrap band">
   <h2>Drei Regeln</h2>
   <div class="rules">
-    <div><h3>Ansehen nur gemeinsam</h3><p>Jede Datei hat einen eigenen Schlüssel. Vitreo teilt ihn in so viele Anteile, wie Personen beteiligt sind. Ein Anteil allein ist Zufallsrauschen.</p></div>
+    <div><h3>Ansehen nur gemeinsam</h3><p>Jede Datei hat einen eigenen Schlüssel. Paneroom teilt ihn in so viele Anteile, wie Personen beteiligt sind. Ein Anteil allein ist Zufallsrauschen.</p></div>
     <div><h3>Löschen kann jeder allein</h3><p>Niemand muss um Erlaubnis fragen. Bei intimen Aufnahmen gibt der Bundesgerichtshof jedem einen Anspruch auf Löschung, VI ZR 271/14.</p></div>
     <div><h3>Jede Ansicht trägt einen Namen</h3><p>Abfilmen lässt sich ein Bildschirm immer. Deshalb steht im Bild, wer schaut und wann.</p></div>
   </div>
@@ -67,7 +67,7 @@
         <li>Lösche eine Datei oder den ganzen Tresor. Niemand muss zustimmen.</li>
       </ol>
       <h3>Aus der Galerie teilen</h3>
-      <p class="share">Auf Android öffnest du diese Seite in Chrome und tippst im Menü auf „App installieren“. Danach steht Vitreo im Teilen-Menü der Galerie. Bild antippen, „Teilen“ wählen, Vitreo antippen, und das Bild landet verschlüsselt im Tresor.</p>
+      <p class="share">Auf Android öffnest du diese Seite in Chrome und tippst im Menü auf „App installieren“. Danach steht Paneroom im Teilen-Menü der Galerie. Bild antippen, „Teilen“ wählen, Paneroom antippen, und das Bild landet verschlüsselt im Tresor.</p>
       <p class="share">Auf dem iPhone geht das erst mit der echten App. Safari lässt Webseiten nicht ins Teilen-Menü.</p>
       <h3>Was im Tresor passiert</h3>
       <ul class="log" id="log" aria-live="polite"></ul>
@@ -78,7 +78,7 @@
 <section class="wrap band">
   <h2>Was der Prototyp kann und was nicht</h2>
   <div class="faq">
-    <div><h3>Echt</h3><p>Vitreo verschlüsselt mit AES-256-GCM über die Web-Crypto-Schnittstelle des Browsers. Jede Datei hat einen eigenen Schlüssel, geteilt in Anteile. Ohne alle Anteile öffnet sich nichts. Das zeigen die Tests im Repository.</p></div>
+    <div><h3>Echt</h3><p>Paneroom verschlüsselt mit AES-256-GCM über die Web-Crypto-Schnittstelle des Browsers. Jede Datei hat einen eigenen Schlüssel, geteilt in Anteile. Ohne alle Anteile öffnet sich nichts. Das zeigen die Tests im Repository.</p></div>
     <div><h3>Gespielt</h3><p>Lena und Tarek sitzen im selben Browser. In einer echten App liegt jeder Anteil verschlüsselt auf dem Gerät seines Besitzers, und ein Server vermittelt nur Geheimtext.</p></div>
     <div><h3>Screenshots</h3><p>Eine Webseite kann Screenshots nicht verhindern. Eine Handy-App sperrt sie auf Android und erkennt sie auf dem iPhone. Gegen Abfilmen hilft nur das Wasserzeichen.</p></div>
     <div><h3>Für echte Inhalte?</h3><p>Noch nicht, denn es gibt kein Sicherheitsaudit und keinen Server. Lege hier nichts ab, das wirklich privat ist.</p></div>
@@ -86,7 +86,7 @@
 </section>
 </main>
 
-<footer class="site"><div class="wrap"><span>Vitreo ist ein Open-Source-Prototyp unter AGPL-3.0, kein laufender Dienst.</span><span>Keine Cookies, keine Tracker, keine Netzwerkzugriffe.</span></div></footer>
+<footer class="site"><div class="wrap"><span>Paneroom ist ein Open-Source-Prototyp unter AGPL-3.0, kein laufender Dienst.</span><span>Keine Cookies, keine Tracker, keine Netzwerkzugriffe.</span></div></footer>
 
 <script type="module" src="../src/app.js"></script>
 </body>

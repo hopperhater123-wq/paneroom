@@ -2,7 +2,7 @@
 
 Stand: 2. Dezember 2026, Entwurf 0.1. Noch nicht umgesetzt und noch nicht geprüft. Kommentare und Einwände bitte als Issue.
 
-Dieser Entwurf prüft, ob sich die Anforderungen des MVP vertragen: echte Ende-zu-Ende-Verschlüsselung, PDF und Bilder im Browser, Wasserzeichen mit Namen, kostenlose Leser ohne Konto, Zugriff entziehen und Hosting in der EU. Das Ergebnis vorweg: Es geht, aber mit drei Grenzen, die Vitreo offen sagen muss. Sie stehen im Abschnitt „Grenzen“.
+Dieser Entwurf prüft, ob sich die Anforderungen des MVP vertragen: echte Ende-zu-Ende-Verschlüsselung, PDF und Bilder im Browser, Wasserzeichen mit Namen, kostenlose Leser ohne Konto, Zugriff entziehen und Hosting in der EU. Das Ergebnis vorweg: Es geht, aber mit drei Grenzen, die Paneroom offen sagen muss. Sie stehen im Abschnitt „Grenzen“.
 
 ## Ziele
 
@@ -51,7 +51,7 @@ Für den Bereich Private & Personal kommt eine Regel dazu: Der Dateischlüssel w
 4. **Der Link ist so geheim wie der Kanal.** Wer den Link vor dem Leser öffnet, bekommt den Zugang. Abhilfe: Der Eigentümer bestätigt jedes neue Gerät mit einem Klick, bevor es Schlüssel erhält. Für Film-Projekte sollte das die Voreinstellung sein.
 5. **Der Code kommt vom Server.** Eine Web-App lädt ihren Code bei jedem Besuch neu. Ein kompromittierter Server könnte veränderten Code ausliefern. Offener Code, Subresource Integrity und später die Apps aus den Stores mindern das Risiko, beseitigen es aber nicht.
 
-## Was Vitreo daraus sagen darf
+## Was Paneroom daraus sagen darf
 
 - Erlaubt: „Unser Server speichert nur verschlüsselte Dateien. Entschlüsselt wird auf den Geräten der Eingeladenen.“
 - Erlaubt: „Jede Ansicht zeigt Name und Uhrzeit des Lesers. Abgefilmtes Material verrät seine Quelle.“

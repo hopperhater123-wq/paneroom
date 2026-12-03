@@ -1,14 +1,14 @@
-# Vitreo Contributor License Agreement (CLA)
+# Paneroom Contributor License Agreement (CLA)
 
 *Version 1.0. Deutsche Zusammenfassung unten.*
 
-Thank you for contributing to Vitreo. This agreement makes clear what rights you grant when you submit a contribution, so that the project can stay open source and still be offered under other licenses to companies that cannot use the AGPL.
+Thank you for contributing to Paneroom. This agreement makes clear what rights you grant when you submit a contribution, so that the project can stay open source and still be offered under other licenses to companies that cannot use the AGPL.
 
 ## 1. Definitions
 
 - **"You"**: the person or legal entity submitting a Contribution.
-- **"Maintainer"**: the owner of the Vitreo project, currently the GitHub account `hopperhater123-wq`, and any legal successor.
-- **"Contribution"**: any code, documentation or other material that You submit to the Vitreo repositories, for example through a pull request, patch or issue.
+- **"Maintainer"**: the owner of the Paneroom project, currently the GitHub account `hopperhater123-wq`, and any legal successor.
+- **"Contribution"**: any code, documentation or other material that You submit to the Paneroom repositories, for example through a pull request, patch or issue.
 
 ## 2. Copyright license
 
@@ -18,7 +18,7 @@ You keep the copyright in Your Contribution. You may use it in any other way You
 
 ## 3. Patent license
 
-You grant the Maintainer and recipients of software distributed by the Maintainer a perpetual, worldwide, non-exclusive, free of charge, irrevocable patent license to make, use, sell, offer to sell, import and otherwise transfer Your Contribution, for patent claims that You can license and that are necessarily infringed by Your Contribution alone or combined with Vitreo.
+You grant the Maintainer and recipients of software distributed by the Maintainer a perpetual, worldwide, non-exclusive, free of charge, irrevocable patent license to make, use, sell, offer to sell, import and otherwise transfer Your Contribution, for patent claims that You can license and that are necessarily infringed by Your Contribution alone or combined with Paneroom.
 
 ## 4. Your promises
 
@@ -38,7 +38,7 @@ Every Contribution that is accepted into the public repository stays available t
 
 Add this sentence to the description of Your first pull request:
 
-> I have read the Vitreo CLA (version 1.0) and agree to it for this and all my future contributions.
+> I have read the Paneroom CLA (version 1.0) and agree to it for this and all my future contributions.
 
 ---
 
@@ -46,7 +46,7 @@ Add this sentence to the description of Your first pull request:
 
 Diese Zusammenfassung ist eine Lesehilfe. Verbindlich ist der englische Text.
 
-- **Rechte:** Du gibst dem Projektinhaber das Recht, deinen Beitrag unter jeder Lizenz zu nutzen und weiterzugeben, auch kommerziell. So kann Vitreo Open Source bleiben und trotzdem Firmenlizenzen verkaufen.
+- **Rechte:** Du gibst dem Projektinhaber das Recht, deinen Beitrag unter jeder Lizenz zu nutzen und weiterzugeben, auch kommerziell. So kann Paneroom Open Source bleiben und trotzdem Firmenlizenzen verkaufen.
 - **Urheberrecht:** Es bleibt bei dir. Du darfst deinen Beitrag weiter frei verwenden.
 - **Patente:** Für deinen Beitrag erhält der Projektinhaber auch eine Patentlizenz.
 - **Zusicherung:** Du sicherst zu, dass der Beitrag von dir stammt oder du ihn einbringen darfst.

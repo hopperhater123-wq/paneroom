@@ -5,7 +5,7 @@
 // Nach dem Domainkauf nur SITE_URL ändern und `npm run build` ausführen.
 // Der Build schreibt dann auch die CNAME-Datei für GitHub Pages. Zurück: alte Adresse eintragen, neu bauen.
 
-export const SITE_URL = "https://hopperhater123-wq.github.io/paneroom"; // ohne Schrägstrich am Ende. Später: "https://paneroom.com"
+export const SITE_URL = "https://paneroom.com"; // ohne Schrägstrich am Ende. Rückweg: "https://hopperhater123-wq.github.io/paneroom"
 
 export const REPO_URL = "https://github.com/hopperhater123-wq/paneroom";
 

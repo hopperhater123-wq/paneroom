@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hopperhater123-wq.github.io/paneroom/sitemap.xml
+Sitemap: https://paneroom.com/sitemap.xml

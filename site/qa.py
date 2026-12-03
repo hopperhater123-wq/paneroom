@@ -1,7 +1,7 @@
 # Paneroom – Sichtprüfung im Browser (optional, braucht Python-Playwright)
 # SPDX-License-Identifier: AGPL-3.0-only
 # Aufruf: python3 site/qa.py [--og]
-# Startet einen lokalen Server unter dem Pfad aus SITE_URL (heute /vitreo/, mit eigener Domain /), prüft jede Seite in
+# Startet einen lokalen Server unter dem Pfad aus SITE_URL (heute /paneroom/, mit eigener Domain /), prüft jede Seite in
 # fünf Breiten auf waagrechtes Scrollen, Konsolenfehler und CSP-Verstöße, testet das Menü
 # und die Demo. Mit --og werden die Vorschaubilder assets/og-de.png und og-en.png erzeugt.
 import functools, http.server, os, pathlib, re, socketserver, sys, tempfile, threading
@@ -14,7 +14,7 @@ SHOTS.mkdir(exist_ok=True)
 WIDTHS = [360, 390, 768, 1280, 1440]
 
 site_url = os.environ.get("SITE_URL") or re.search(r'SITE_URL = "([^"]+)"', (ROOT / "site/config.mjs").read_text()).group(1)
-base_path = urlparse(site_url.rstrip("/") + "/").path  # "/vitreo/" oder "/"
+base_path = urlparse(site_url.rstrip("/") + "/").path  # "/paneroom/" oder "/"
 if base_path == "/":
     srv_root = ROOT
 else:

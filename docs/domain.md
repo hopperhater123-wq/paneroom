@@ -1,6 +1,6 @@
 # Eigene Domain für Paneroom
 
-Die Website läuft heute unter https://hopperhater123-wq.github.io/vitreo/. Der Umzug auf eine eigene Domain kostet bei GitHub Pages nichts außer der Domain selbst. Diese Anleitung beschreibt die Schritte. Nichts davon ist schon erledigt.
+Die Website läuft heute unter https://hopperhater123-wq.github.io/paneroom/. Der Umzug auf eine eigene Domain kostet bei GitHub Pages nichts außer der Domain selbst. Diese Anleitung beschreibt die Schritte. Nichts davon ist schon erledigt.
 
 ## 1. Domain kaufen
 
@@ -58,7 +58,7 @@ Prüfe die Adressen vor dem Eintragen in der GitHub-Dokumentation unter „Manag
 
 ## 5. Rückweg, falls etwas schiefgeht
 
-1. In `site/config.mjs` die alte Adresse eintragen: `https://hopperhater123-wq.github.io/vitreo`
+1. In `site/config.mjs` die alte Adresse eintragen: `https://hopperhater123-wq.github.io/paneroom`
 2. `npm run check` ausführen. Der Build entfernt die Datei `CNAME` dabei selbst.
 3. Pushen.
 4. In GitHub unter Settings, Pages das Feld „Custom domain“ leeren.

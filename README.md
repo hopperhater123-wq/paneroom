@@ -11,8 +11,8 @@ Der Name verbindet *pane*, die Glasscheibe, und *room*, den Raum. Paneroom ist e
 Die Demo ist eine statische Seite ohne Abhängigkeiten. Sie nutzt ES-Module und muss deshalb über einen lokalen Server laufen.
 
 ```bash
-git clone https://github.com/hopperhater123-wq/vitreo.git
-cd vitreo
+git clone https://github.com/hopperhater123-wq/paneroom.git
+cd paneroom
 python3 -m http.server 8080   # oder: npx serve
 ```
 

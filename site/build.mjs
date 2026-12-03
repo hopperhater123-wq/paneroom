@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
 // Schreibt /index.html (Sprachwahl), /404.html, /de/**, /en/**, /sitemap.xml, /robots.txt.
-// Alle internen Links sind relativ, damit die Seite unter /vitreo/ und später unter einer eigenen Domain läuft.
+// Alle internen Links sind relativ, damit die Seite unter /paneroom/ und später unter einer eigenen Domain läuft.
 
 import { mkdir, writeFile, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";

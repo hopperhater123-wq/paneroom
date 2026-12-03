@@ -683,7 +683,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
       description: "Impressum von Paneroom.",
       noindex: !c.legalComplete,
       body: `
-<section class="page-head"><div class="wrap narrow"><h1>Impressum</h1>${c.cfg.LEGAL.reviewed && c.legalComplete ? "" : `<div class="notice warn"><p><strong>Entwurf.</strong> ${c.legalComplete ? "Die Angaben sind noch nicht rechtlich geprüft." : "Die markierten Angaben fehlen noch. Vor der Veröffentlichung ergänzen und rechtlich prüfen lassen."}</p></div>`}</div></section>
+<section class="page-head"><div class="wrap narrow"><h1>Impressum</h1>${c.legalComplete ? "" : `<div class="notice warn"><p><strong>Entwurf.</strong> Die markierten Angaben fehlen noch.</p></div>`}</div></section>
 <section class="section"><div class="wrap narrow legal">
   <h2>Angaben gemäß § 5 DDG</h2>
   <p>${c.v("name")}<br>${c.v("street")}<br>${c.v("city")}<br>${c.cfg.LEGAL.country}</p>
@@ -699,7 +699,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
       description: "Legal notice of Paneroom.",
       noindex: !c.legalComplete,
       body: `
-<section class="page-head"><div class="wrap narrow"><h1>Legal notice</h1>${c.cfg.LEGAL.reviewed && c.legalComplete ? "" : `<div class="notice warn"><p><strong>Draft.</strong> ${c.legalComplete ? "The details have not been legally reviewed yet." : "The marked details are still missing. Complete them and have them checked before publishing."}</p></div>`}<p class="lead">The German version is the binding one.</p></div></section>
+<section class="page-head"><div class="wrap narrow"><h1>Legal notice</h1>${c.legalComplete ? "" : `<div class="notice warn"><p><strong>Draft.</strong> The marked details are still missing.</p></div>`}<p class="lead">The German version is the binding one.</p></div></section>
 <section class="section"><div class="wrap narrow legal">
   <h2>Information according to § 5 DDG (German Digital Services Act)</h2>
   <p>${c.v("name")}<br>${c.v("street")}<br>${c.v("city")}<br>Germany</p>

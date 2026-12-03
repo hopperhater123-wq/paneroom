@@ -10,15 +10,15 @@ export const SITE_URL = "https://paneroom.com"; // ohne Schrägstrich am Ende. R
 export const REPO_URL = "https://github.com/hopperhater123-wq/paneroom";
 
 // Kontakt. null = noch nicht eingerichtet. Dann zeigt die Seite einen Hinweis und den Weg über GitHub.
-export const CONTACT_EMAIL = null; // z. B. "hallo@paneroom.com"
+export const CONTACT_EMAIL = "hallo@paneroom.com"; // Cloudflare Email Routing leitet weiter
 
 // Angaben für Impressum und Datenschutz. null = fehlt noch, die Seite markiert die Lücke sichtbar.
 export const LEGAL = {
-  name: null,          // vollständiger Name der verantwortlichen Person oder Firma
-  street: null,        // ladungsfähige Anschrift: Straße und Hausnummer
-  city: null,          // PLZ und Ort
+  name: "Kevin Schleibinger", // vollständiger Name der verantwortlichen Person oder Firma
+  street: "St.-Veit-Str. 22", // ladungsfähige Anschrift: Straße und Hausnummer
+  city: "81673 München", // PLZ und Ort
   country: "Deutschland",
-  email: null,         // E-Mail für das Impressum, darf CONTACT_EMAIL sein
+  email: "hallo@paneroom.com", // E-Mail für das Impressum, darf CONTACT_EMAIL sein
   vatId: null,         // Umsatzsteuer-ID, falls vorhanden
   responsibleContent: null, // Verantwortlich für Inhalte, falls abweichend
   reviewed: false,     // true erst, wenn Impressum und Datenschutz rechtlich geprüft sind. Bis dahin steht dort „Entwurf“.

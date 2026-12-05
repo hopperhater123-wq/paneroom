@@ -103,6 +103,16 @@ with sync_playwright() as pw:
         tmp = pathlib.Path(tempfile.gettempdir()) / "probe.txt"; tmp.write_text("Probe")
         inp.first.set_input_files(str(tmp)); pg.wait_for_timeout(600)
         if "probe.txt" not in pg.content(): problems.append("Demo: Datei taucht nach Auswahl nicht auf")
+    # Projektraum: Jonas öffnet das Drehbuch mit seinem Namen, nach dem Beenden öffnet sich nichts mehr
+    pg.click("#asJ"); pg.click("#screenP [data-view]:has-text('Drehbuch Folge 3')"); pg.wait_for_timeout(300)
+    if "Jonas Weber" not in pg.locator("#screenP .wm span").first.inner_text(): problems.append("Demo: Wasserzeichen im Projektraum ohne Namen")
+    pg.click("#screenP [data-closeview]"); pg.click("#asM")
+    if "geschlossen" not in pg.locator("#logP").inner_text(): problems.append("Demo: Protokoll ohne Dauer")
+    pg.click("#screenP [data-endask='J']"); pg.click("#screenP [data-end='J']"); pg.click("#asJ")
+    if not pg.locator("#screenP .gone").count() or pg.locator("#screenP [data-view]").count(): problems.append("Demo: Zugang beendet, aber Dateien noch offen")
+    # Privater Tresor: Reiter wechselt, Freigabe zu zweit bleibt erhalten
+    pg.click("#tab-privat"); pg.wait_for_timeout(200)
+    if not pg.locator("#screen [data-approve]").is_visible(): problems.append("Demo: Privater Tresor ohne Freigabe-Anfrage")
     sw = pg.evaluate("navigator.serviceWorker.getRegistration().then(r => r ? r.scope : null)")
     if not sw or not sw.endswith(base_path + "demo/"): problems.append(f"Demo: Service Worker Scope {sw}")
     problems += [f"Demo: {e}" for e in errs]

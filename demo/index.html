@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Keine Netzwerkzugriffe: Die Seite darf nichts nachladen und nichts senden. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<!-- Keine Netzwerkzugriffe: Die Seite darf nichts nachladen und nichts senden. Schrift und Skripte kommen nur von dieser Adresse. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; font-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Paneroom – Ansehen, ohne herzugeben</title>
-<meta name="description" content="Ende-zu-Ende verschlüsselter Tresor: Inhalte nur gemeinsam freigeben, jede Ansicht mit Namen, löschen kann jeder allein. Open-Source-Prototyp.">
+<title>Paneroom Demo: ansehen, ohne herzugeben</title>
+<meta name="description" content="Paneroom im Browser ausprobieren: Projektraum für Drehbücher und Entwürfe mit Namen in jeder Ansicht, privater Tresor mit Freigabe durch alle. Open-Source-Prototyp.">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
@@ -24,8 +24,79 @@
 <section class="wrap hero">
   <div class="top">
     <h1>Ansehen, ohne herzugeben.</h1>
-    <p class="lead">Paneroom ist ein Tresor für Fotos, Videos und Dokumente. Eine Datei öffnet sich nur, wenn alle zustimmen. Löschen kann jeder allein. Jede Ansicht trägt einen Namen.</p>
+    <p class="lead">Probier Paneroom im Browser aus. Im Projektraum gibst du ein Drehbuch an deinen Cast, und jede Ansicht trägt den Namen der Person. Im privaten Tresor öffnet sich eine Datei erst, wenn alle zustimmen.</p>
   </div>
+  <p class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Diese Seite lädt nichts nach und sendet nichts. Alles passiert in deinem Browser.</p>
+</section>
+
+<section class="wrap demo-band" id="demo" aria-labelledby="demo-h">
+  <h2 id="demo-h" class="sr">Demo</h2>
+  <div class="tabs" role="tablist" aria-label="Bereich der Demo">
+    <button type="button" role="tab" id="tab-projekt" aria-controls="projekt" aria-selected="true">Projektraum<span>Film, Agenturen, Teams</span></button>
+    <button type="button" role="tab" id="tab-privat" aria-controls="privat" aria-selected="false" tabindex="-1">Privater Tresor<span>Paare, Familie, Freunde</span></button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="projekt" aria-labelledby="tab-projekt">
+    <div class="demo">
+      <div>
+        <div class="who" role="group" aria-label="Ansicht wechseln">
+          <button type="button" id="asM" aria-pressed="true">Als Produktion</button>
+          <button type="button" id="asJ" aria-pressed="false">Als Jonas</button>
+        </div>
+        <div class="phone"><div class="screen" id="screenP"></div></div>
+      </div>
+      <div class="side">
+        <h3>So geht es</h3>
+        <ol class="steps">
+          <li>Wechsle zu Jonas und öffne das Drehbuch. Sein Name und die Uhrzeit liegen über der Seite. Wechsle kurz das Fenster: Die Ansicht verschwindet.</li>
+          <li>Schließe das Drehbuch und wechsle zurück zur Produktion. Im Protokoll steht, wer was wann geöffnet hat und wie lange.</li>
+          <li>Beende den Zugang von Jonas. Paneroom löscht seine Schlüsselanteile, und bei ihm öffnet sich nichts mehr.</li>
+          <li>Lege eine eigene Datei ab oder zieh sie in das Handy. Dein Browser verschlüsselt sie, und sie verlässt dein Gerät nicht.</li>
+        </ol>
+        <h3>Protokoll</h3>
+        <ul class="log" id="logP" aria-live="polite"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="privat" aria-labelledby="tab-privat" hidden>
+    <div class="demo">
+      <div>
+        <div class="who" role="group" aria-label="Ansicht wechseln">
+          <button type="button" id="asL" aria-pressed="true">Als Lena</button>
+          <button type="button" id="asT" aria-pressed="false">Als Tarek</button>
+        </div>
+        <div class="phone"><div class="screen" id="screen"></div></div>
+      </div>
+      <div class="side">
+        <h3>So geht es</h3>
+        <ol class="steps">
+          <li>Tarek möchte „Gardasee, Abend“ sehen. Gib es als Lena frei.</li>
+          <li>Wechsle zu Tarek und entsperre die Datei. Sein Name liegt als Wasserzeichen darüber. Verliert das Fenster den Fokus, verschwimmt die Datei.</li>
+          <li>Lege eine eigene Datei ab oder zieh sie in das Handy. Dein Browser verschlüsselt sie, und sie verlässt dein Gerät nicht.</li>
+          <li>Lösche eine Datei oder den ganzen Tresor. Niemand muss zustimmen.</li>
+        </ol>
+        <h3>Aus der Galerie teilen</h3>
+        <p class="share">Auf Android öffnest du diese Seite in Chrome und tippst im Menü auf „App installieren“. Danach steht Paneroom im Teilen-Menü der Galerie. Bild antippen, „Teilen“ wählen, Paneroom antippen, und das Bild landet verschlüsselt im Tresor.</p>
+        <p class="share">Auf dem iPhone geht das erst mit der echten App. Safari lässt Webseiten nicht ins Teilen-Menü.</p>
+        <h3>Was im Tresor passiert</h3>
+        <ul class="log" id="log" aria-live="polite"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band">
+  <h2>Drei Regeln</h2>
+  <div class="rules">
+    <div><h3>Jede Ansicht trägt einen Namen</h3><p>Abfilmen lässt sich ein Bildschirm immer. Deshalb steht im Bild, wer schaut und wann. Das gilt im Projektraum und im privaten Tresor.</p></div>
+    <div><h3>Zugang endet mit einem Klick</h3><p>Jede Datei hat einen eigenen Schlüssel, und jede eingeladene Person bekommt eigene Anteile davon. Beendest du ihren Zugang, löscht Paneroom genau diese Anteile.</p></div>
+    <div><h3>Privat nur gemeinsam</h3><p>Im privaten Tresor braucht es die Anteile aller Beteiligten. Löschen kann jeder allein. Bei intimen Aufnahmen gibt der Bundesgerichtshof jedem einen Anspruch auf Löschung, VI ZR 271/14.</p></div>
+  </div>
+</section>
+
+<section class="wrap band glass-band">
+  <h2>Privat: Das Glas wird erst klar, wenn beide bestätigen</h2>
   <div class="pane" id="pane">
     <canvas id="gl" aria-hidden="true"></canvas>
     <div class="mark" aria-hidden="true"><span id="markText">Lena und Tarek</span></div>
@@ -36,58 +107,22 @@
     </div>
   </div>
   <p class="hint">Tippe beide Fingerabdrücke an. Eine Bestätigung allein reicht nicht.</p>
-  <p class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Diese Seite lädt nichts nach und sendet nichts. Alles passiert in deinem Browser.</p>
-</section>
-
-<section class="wrap band">
-  <h2>Drei Regeln</h2>
-  <div class="rules">
-    <div><h3>Ansehen nur gemeinsam</h3><p>Jede Datei hat einen eigenen Schlüssel. Paneroom teilt ihn in so viele Anteile, wie Personen beteiligt sind. Ein Anteil allein ist Zufallsrauschen.</p></div>
-    <div><h3>Löschen kann jeder allein</h3><p>Niemand muss um Erlaubnis fragen. Bei intimen Aufnahmen gibt der Bundesgerichtshof jedem einen Anspruch auf Löschung, VI ZR 271/14.</p></div>
-    <div><h3>Jede Ansicht trägt einen Namen</h3><p>Abfilmen lässt sich ein Bildschirm immer. Deshalb steht im Bild, wer schaut und wann.</p></div>
-  </div>
-</section>
-
-<section class="wrap band" id="demo">
-  <h2>Probier es aus</h2>
-  <div class="demo">
-    <div>
-      <div class="who" role="group" aria-label="Ansicht wechseln">
-        <button type="button" id="asL" aria-pressed="true">Als Lena</button>
-        <button type="button" id="asT" aria-pressed="false">Als Tarek</button>
-      </div>
-      <div class="phone"><div class="screen" id="screen"></div></div>
-    </div>
-    <div class="side">
-      <h3>So geht es</h3>
-      <ol class="steps">
-        <li>Tarek möchte „Gardasee, Abend“ sehen. Gib es als Lena frei.</li>
-        <li>Wechsle zu Tarek und entsperre die Datei. Sein Name liegt als Wasserzeichen darüber. Verliert das Fenster den Fokus, verschwimmt die Datei.</li>
-        <li>Lege eine eigene Datei ab oder zieh sie in das Handy. Dein Browser verschlüsselt sie, und sie verlässt dein Gerät nicht.</li>
-        <li>Lösche eine Datei oder den ganzen Tresor. Niemand muss zustimmen.</li>
-      </ol>
-      <h3>Aus der Galerie teilen</h3>
-      <p class="share">Auf Android öffnest du diese Seite in Chrome und tippst im Menü auf „App installieren“. Danach steht Paneroom im Teilen-Menü der Galerie. Bild antippen, „Teilen“ wählen, Paneroom antippen, und das Bild landet verschlüsselt im Tresor.</p>
-      <p class="share">Auf dem iPhone geht das erst mit der echten App. Safari lässt Webseiten nicht ins Teilen-Menü.</p>
-      <h3>Was im Tresor passiert</h3>
-      <ul class="log" id="log" aria-live="polite"></ul>
-    </div>
-  </div>
 </section>
 
 <section class="wrap band">
   <h2>Was der Prototyp kann und was nicht</h2>
   <div class="faq">
-    <div><h3>Echt</h3><p>Paneroom verschlüsselt mit AES-256-GCM über die Web-Crypto-Schnittstelle des Browsers. Jede Datei hat einen eigenen Schlüssel, geteilt in Anteile. Ohne alle Anteile öffnet sich nichts. Das zeigen die Tests im Repository.</p></div>
-    <div><h3>Gespielt</h3><p>Lena und Tarek sitzen im selben Browser. In einer echten App liegt jeder Anteil verschlüsselt auf dem Gerät seines Besitzers, und ein Server vermittelt nur Geheimtext.</p></div>
+    <div><h3>Echt</h3><p>Paneroom verschlüsselt mit AES-256-GCM über die Web-Crypto-Schnittstelle des Browsers. Jede Datei hat einen eigenen Schlüssel, geteilt in Anteile. Ohne die passenden Anteile öffnet sich nichts. Das zeigen die Tests im Repository.</p></div>
+    <div><h3>Gespielt</h3><p>Alle Personen sitzen im selben Browser. In einer echten App liegen die Anteile verschlüsselt auf den Geräten ihrer Besitzer, und ein Server vermittelt nur Geheimtext. Auch das Protokoll entsteht hier nur in deinem Browser.</p></div>
     <div><h3>Screenshots</h3><p>Eine Webseite kann Screenshots nicht verhindern. Eine Handy-App sperrt sie auf Android und erkennt sie auf dem iPhone. Gegen Abfilmen hilft nur das Wasserzeichen.</p></div>
-    <div><h3>Für echte Inhalte?</h3><p>Noch nicht, denn es gibt kein Sicherheitsaudit und keinen Server. Lege hier nichts ab, das wirklich privat ist.</p></div>
+    <div><h3>Für echte Inhalte?</h3><p>Noch nicht, denn es gibt kein Sicherheitsaudit und keinen Server. Lege hier nichts ab, das wirklich vertraulich oder privat ist.</p></div>
   </div>
 </section>
 </main>
 
 <footer class="site"><div class="wrap"><span>Paneroom ist ein Open-Source-Prototyp unter AGPL-3.0, kein laufender Dienst.</span><span>Keine Cookies, keine Tracker, keine Netzwerkzugriffe.</span></div></footer>
 
+<script type="module" src="../src/project.js"></script>
 <script type="module" src="../src/app.js"></script>
 </body>
 </html>

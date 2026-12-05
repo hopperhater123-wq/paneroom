@@ -39,7 +39,7 @@ Texte stehen in `site/content.mjs`, Domain, Kontakt und Pflichtangaben in `site/
 
 ## Aus der Galerie teilen
 
-Auf Android öffnest du die Demo in Chrome und tippst im Menü auf „App installieren“. Danach steht Paneroom im Teilen-Menü der Galerie, auch bei Samsung. Du tippst ein Bild an, wählst „Teilen“ und dann Paneroom. Das Bild landet verschlüsselt im Tresor. Am Computer ziehst du Dateien einfach in das Handy der Demo.
+Auf Android öffnest du die Demo in Chrome und tippst im Menü auf „App installieren“. Danach steht Paneroom im Teilen-Menü der Galerie, auch bei Samsung. Du tippst ein Bild an, wählst „Teilen“ und dann Paneroom. Das Bild landet verschlüsselt im privaten Tresor. Am Computer ziehst du Dateien einfach in das Handy der Demo.
 
 Auf dem iPhone geht das erst mit einer echten App. Safari lässt Webseiten nicht ins Teilen-Menü.
 
@@ -64,8 +64,9 @@ assets/               Schrift, Icons, Vorschaubilder, site.css und site.js der W
 demo/index.html       Demo-Seite mit strenger Content-Security-Policy, ohne Netzwerkzugriffe
 demo/manifest.webmanifest  Macht die Demo installierbar und trägt sie ins Teilen-Menü von Android ein
 demo/sw.js            Service Worker, nimmt Dateien aus dem Teilen-Menü entgegen
-src/crypto.js         Kryptokern mit seal, open, splitKey, combineKey, wipe
-src/app.js            Demo-Oberfläche mit Freigabe, Viewer, Wasserzeichen und Löschen
+src/crypto.js         Kryptokern mit seal, open, splitKey, combineKey, reshare, wipe
+src/project.js        Demo, Projektraum: Dateien an benannte Personen, Wasserzeichen, Protokoll, Zugang beenden
+src/app.js            Demo, privater Tresor: Freigabe durch beide, Viewer, Wasserzeichen und Löschen
 src/style.css         Gestaltung
 test/crypto.test.js   Tests für den Kryptokern, Aufruf mit node --test
 ```
@@ -112,4 +113,4 @@ Paneroom steht unter der [GNU AGPL-3.0](LICENSE). Du darfst den Code nutzen, än
 
 Paneroom is an end-to-end encrypted vault for viewing content without handing it over. A file opens only when every participant agrees. Anyone can delete on their own. Every view carries the viewer's name as a watermark. The name joins a pane of glass and a room: you can look inside, but you cannot take anything with you.
 
-This repository is an early prototype. The encryption is real AES-256-GCM with n-of-n key splitting in the browser. The two-person demo is simulated, and there is no server and no audit yet. Run `python3 -m http.server` and open `/en/` for the website or `/demo/` for the demo, or run `npm test` for the crypto tests. Paneroom is licensed under the AGPL-3.0.
+This repository is an early prototype. The encryption is real AES-256-GCM with n-of-n key splitting in the browser. The demo has a project space, where every invited person gets their own key shares that can be deleted, and a private two-person vault. Both are simulated in one browser, and there is no server and no audit yet. Run `python3 -m http.server` and open `/en/` for the website or `/demo/` for the demo, or run `npm test` for the crypto tests. Paneroom is licensed under the AGPL-3.0.

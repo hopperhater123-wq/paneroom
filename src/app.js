@@ -174,11 +174,11 @@ function viewerHtml(){
   const v = S.viewer;
   const stamp = `${NAMES[S.me]}, ${v.t}`;
   return `<div class="viewer"><header><span>${esc(v.title)}</span><button type="button" data-closeview>Schließen</button></header>
-    <div class="media" id="media"><div class="wm" aria-hidden="true">${Array(40).fill(`<span>${esc(stamp)}</span>`).join("")}</div><div class="veil"${v.blur ? "" : " hidden"}><div><p class="veil-t">Ansicht verborgen</p><p class="veil-s">Das Fenster war nicht im Vordergrund.</p></div></div></div>
+    <div class="media"><div class="wm" aria-hidden="true">${Array(40).fill(`<span>${esc(stamp)}</span>`).join("")}</div><div class="veil"${v.blur ? "" : " hidden"}><div><p class="veil-t">Ansicht verborgen</p><p class="veil-s">Das Fenster war nicht im Vordergrund.</p></div></div></div>
     <footer>Nur auf diesem Gerät entschlüsselt. Kein Download.</footer></div>`;
 }
 function mountViewer(){
-  const v = S.viewer, m = $("#media");
+  const v = S.viewer, m = $("#screen .media");
   let el;
   if(v.kind === "note"){ el = document.createElement("pre"); el.textContent = new TextDecoder().decode(v.bytes); }
   else if(v.kind === "audio"){ el = document.createElement("audio"); el.controls = true; el.setAttribute("controlslist","nodownload"); el.src = v.url; }
@@ -276,7 +276,7 @@ async function takeShared(){
       await cache.delete(k);
     }
     await caches.delete(SHARE_CACHE);
-    if(files.length){ await importFiles(files, "aus der Galerie, geteilt über das Teilen-Menü"); document.getElementById("demo").scrollIntoView(); }
+    if(files.length){ await importFiles(files, "aus der Galerie, geteilt über das Teilen-Menü"); document.getElementById("tab-privat")?.click(); document.getElementById("demo").scrollIntoView(); }
   } catch(_) { log("Die geteilten Dateien ließen sich nicht übernehmen. Versuche es noch einmal"); }
 }
 if("serviceWorker" in navigator && window.isSecureContext){
@@ -284,7 +284,7 @@ if("serviceWorker" in navigator && window.isSecureContext){
 }
 
 // Nur den Schleier umschalten, nicht neu zeichnen: sonst startet ein laufendes Video neu.
-const setVeil = on => { if(!S.viewer) return; S.viewer.blur = on; const v = document.querySelector(".viewer .veil"); if(v) v.hidden = !on; };
+const setVeil = on => { if(!S.viewer) return; S.viewer.blur = on; const v = document.querySelector("#screen .viewer .veil"); if(v) v.hidden = !on; };
 const blurOn = () => setVeil(true);
 const blurOff = () => { if(!document.hidden) setVeil(false); };
 window.addEventListener("blur", blurOn);

@@ -56,6 +56,22 @@ export function combineKey(shares) {
 }
 
 /**
+ * Teilt einen Schlüssel neu auf: Aus vorhandenen Anteilen entstehen n neue, unabhängige Anteile.
+ * So bekommt jede eingeladene Person eigene Anteile, die sich einzeln löschen lassen.
+ * Der zusammengesetzte Schlüssel existiert nur für die Dauer dieses Aufrufs.
+ * @param {Uint8Array[]} shares  alle bisherigen Anteile
+ * @param {number} n  mindestens 2
+ */
+export function reshare(shares, n) {
+  const key = combineKey(shares);
+  try {
+    return splitKey(key, n);
+  } finally {
+    wipe(key);
+  }
+}
+
+/**
  * Verschlüsselt Daten und teilt den Schlüssel in n Anteile.
  * @param {Uint8Array} plaintext
  * @param {number} n  Zahl der Beteiligten

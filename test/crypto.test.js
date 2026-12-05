@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { seal, open, splitKey, combineKey, wipe } from "../src/crypto.js";
+import { seal, open, splitKey, combineKey, reshare, wipe } from "../src/crypto.js";
 
 const enc = (s) => new TextEncoder().encode(s);
 const dec = (b) => new TextDecoder().decode(b);
@@ -63,4 +63,18 @@ test("wipe überschreibt mit Nullen", () => {
 
 test("seal lehnt weniger als zwei Beteiligte ab, bevor verschlüsselt wird", async () => {
   await assert.rejects(seal(enc("x"), 1), RangeError);
+});
+
+test("Neuaufteilung: eigene Anteile je Person öffnen dieselbe Datei, gelöscht öffnen sie nichts mehr", async () => {
+  const box = await seal(enc("Drehbuch Folge 3"), 2);
+  const jonas = reshare(box.shares, 2);
+  const lea = reshare(box.shares, 2);
+  assert.notDeepEqual(jonas[0], box.shares[0]);
+  assert.notDeepEqual(jonas[0], lea[0]);
+  assert.equal(dec(await open(box, jonas)), "Drehbuch Folge 3");
+  assert.equal(dec(await open(box, lea)), "Drehbuch Folge 3");
+  wipe(...jonas);
+  await assert.rejects(open(box, jonas));
+  assert.equal(dec(await open(box, lea)), "Drehbuch Folge 3");
+  await assert.rejects(open(box, [jonas[0], lea[1]]));
 });

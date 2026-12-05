@@ -102,7 +102,7 @@ const STATE = {
 
 const securityRows = {
   de: [
-    ["Verschlüsselung im Browser", "AES-256-GCM, ein eigener Schlüssel pro Datei. Läuft in der öffentlichen Demo und ist mit 10 Tests geprüft.", STATE.de.done],
+    ["Verschlüsselung im Browser", "AES-256-GCM, ein eigener Schlüssel pro Datei. Läuft in der öffentlichen Demo und ist mit 11 Tests geprüft.", STATE.de.done],
     ["Schlüssel in Anteilen", "Der Schlüssel einer Datei wird in so viele Anteile zerlegt, wie Personen zustimmen müssen. Ein Anteil allein öffnet nichts.", STATE.de.done],
     ["Wasserzeichen mit Namen", "In der Demo liegt der Name der Person über jeder Ansicht.", STATE.de.done],
     ["Sicherheitsentwurf für die App", "Schlüssel pro Gerät, Einladung per Link, Zugriff entziehen. Der Entwurf ist öffentlich und wartet auf Prüfung.", STATE.de.dev],
@@ -112,7 +112,7 @@ const securityRows = {
     ["Unabhängige Prüfung", "Ein Audit von Protokoll und Code steht noch aus.", STATE.de.plan],
   ],
   en: [
-    ["Encryption in the browser", "AES-256-GCM with its own key for every file. It runs in the public demo and is covered by 10 tests.", STATE.en.done],
+    ["Encryption in the browser", "AES-256-GCM with its own key for every file. It runs in the public demo and is covered by 11 tests.", STATE.en.done],
     ["Keys split into shares", "A file's key is split into as many shares as there are people who must agree. One share alone opens nothing.", STATE.en.done],
     ["Watermark with the viewer's name", "In the demo, the viewer's name lies over every view.", STATE.en.done],
     ["Security design for the app", "Keys per device, invitations by link, revoking access. The design is public and awaits review.", STATE.en.dev],
@@ -136,7 +136,7 @@ const faqItems = {
     ["Wo werden Daten gespeichert?", "Heute nirgends außer in deinem Browser, denn die Demo hat keinen Server. Für die App sind Server in der EU geplant, vorgesehen ist Frankfurt am Main."],
     ["Ist Paneroom schon verfügbar?", "Noch nicht als App. Öffentlich sind die Demo im Browser und der Quellcode. Wer auf der Warteliste steht, kann die erste Version als Erstes testen."],
     ["Was kostet Paneroom?", "Die Preise stehen noch nicht fest. Geplant sind ein kostenloser Tarif und ein Pro-Tarif mit Wasserzeichen. Wer auf der Warteliste steht, erfährt die Preise zuerst."],
-    ["Wie kann ich Paneroom testen?", "Öffne die Demo im Browser. Dort spielst du eine Freigabe zwischen zwei Personen durch und legst eigene Dateien ab, die dein Gerät nicht verlassen."],
+    ["Wie kann ich Paneroom testen?", "Öffne die Demo im Browser. Im Projektraum gibst du ein Drehbuch an eine Person, öffnest es mit ihrem Namen als Wasserzeichen und beendest danach ihren Zugang. Im privaten Tresor spielst du eine Freigabe zwischen zwei Personen durch. Eigene Dateien verlassen dein Gerät nicht."],
     ["Wie nehme ich Kontakt auf?", "Über die Kontaktseite. Dort kommst du auf die Warteliste oder stellst eine Frage."],
   ],
   en: [
@@ -151,7 +151,7 @@ const faqItems = {
     ["Where is data stored?", "Today nowhere except in your browser, because the demo has no server. For the app, servers in the EU are planned, in Frankfurt am Main."],
     ["Is Paneroom available yet?", "Not as an app. The browser demo and the source code are public. People on the waitlist can test the first version first."],
     ["What does Paneroom cost?", "Prices are not set yet. A free plan and a Pro plan with watermarks are planned. People on the waitlist hear about prices first."],
-    ["How can I try Paneroom?", "Open the browser demo. There you play through a shared approval between two people and add your own files, which never leave your device."],
+    ["How can I try Paneroom?", "Open the browser demo. In the project space, you give a script to one person, open it with their name as a watermark and then end their access. In the private vault, you play through a shared approval between two people. Your own files never leave your device."],
     ["How do I get in touch?", "Through the contact page. There you can join the waitlist or ask a question."],
   ],
 };
@@ -180,7 +180,7 @@ export const PAGES = {
     ["mark", "Wasserzeichen mit Namen", "Name und Uhrzeit liegen auf jeder Seite. Taucht ein Foto davon auf, ist klar, aus wessen Ansicht es stammt."],
     ["eye", "Zugriff ist sichtbar", "Du siehst, wer welche Datei wann geöffnet hat und wie lange."],
   ])}
-  <p class="note">So soll die erste Version arbeiten. Wasserzeichen und Unschärfe laufen schon in der Demo.</p>
+  <p class="note">So soll die erste Version arbeiten. Wasserzeichen, Unschärfe, Protokoll und das Beenden von Zugängen laufen schon in der Demo.</p>
 </div></section>
 
 <section class="section"><div class="wrap narrow">
@@ -258,7 +258,7 @@ ${ctaBand(c, "Du produzierst Film oder Serie?", "Trag dich auf die Warteliste ei
     ["mark", "Watermark with the viewer's name", "Name and time lie on every page. If a photo of it turns up, it is clear whose view it came from."],
     ["eye", "Access is visible", "You see who opened which file, when and for how long."],
   ])}
-  <p class="note">This is how the first version is meant to work. Watermark and blur already run in the demo.</p>
+  <p class="note">This is how the first version is meant to work. Watermark, blur, access log and ending access already run in the demo.</p>
 </div></section>
 
 <section class="section"><div class="wrap narrow">
@@ -341,6 +341,7 @@ ${ctaBand(c, "Do you produce film or series?", "Join the waitlist. The first pro
 <section class="section"><div class="wrap narrow">
   <h2>Stand</h2>
   <p>Paneroom ist in Entwicklung. Heute gibt es eine öffentliche Demo im Browser und den offenen Quellcode. Für die erste App suchen wir drei Produktionen, die Paneroom in einem Projekt kostenlos testen.</p>
+  <a class="btn ghost" href="${c.root}demo/#projekt">Projektraum in der Demo ausprobieren</a>
 </div></section>
 ${ctaBand(c, "Auf die Warteliste für Produktionen", "Die ersten Produktionen testen die erste Version kostenlos, mit direktem Draht zum Entwickler. Wir wollen wissen, was im Alltag einer Produktion wirklich gebraucht wird.", "Auf die Warteliste")}`,
     }),
@@ -368,6 +369,7 @@ ${ctaBand(c, "Auf die Warteliste für Produktionen", "Die ersten Produktionen te
 <section class="section"><div class="wrap narrow">
   <h2>Status</h2>
   <p>Paneroom is in development. Today there is a public browser demo and open source code. For the first app, we are looking for three productions to test Paneroom free of charge on one project.</p>
+  <a class="btn ghost" href="${c.root}demo/#projekt">Try the project space in the demo</a>
 </div></section>
 ${ctaBand(c, "Join the waitlist for productions", "The first productions test the first version free of charge, with a direct line to the developer. We want to learn what a production really needs day to day.", "Join the waitlist")}`,
     }),
@@ -446,8 +448,8 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
 </div></section>
 <section class="section"><div class="wrap narrow">
   <h2>Ausprobieren</h2>
-  <p>In der Demo spielst du eine Freigabe zwischen zwei Personen durch. Alles bleibt in deinem Browser.</p>
-  <a class="btn ghost" href="${c.root}demo/">Demo ansehen</a>
+  <p>Im privaten Tresor der Demo spielst du eine Freigabe zwischen zwei Personen durch. Alles bleibt in deinem Browser.</p>
+  <a class="btn ghost" href="${c.root}demo/#privat">Privaten Tresor ausprobieren</a>
 </div></section>`,
     }),
     en: (c) => ({
@@ -473,8 +475,8 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
 </div></section>
 <section class="section"><div class="wrap narrow">
   <h2>Try it</h2>
-  <p>In the demo, you play through a shared approval between two people. Everything stays in your browser. The demo is in German.</p>
-  <a class="btn ghost" href="${c.root}demo/">View the demo</a>
+  <p>In the private vault of the demo, you play through a shared approval between two people. Everything stays in your browser. The demo is in German.</p>
+  <a class="btn ghost" href="${c.root}demo/#privat">Try the private vault</a>
 </div></section>`,
     }),
   },
@@ -491,16 +493,16 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
 <section class="section"><div class="wrap">
   <h2 class="sr">Die fünf Schritte</h2>
   ${steps([
-    ["Raum anlegen", "Du legst einen Raum für ein Projekt oder einen Anlass an. Heute: In der Demo gibt es einen fertigen Beispielraum. Geplant: eigene Räume mit Konto."],
+    ["Raum anlegen", "Du legst einen Raum für ein Projekt oder einen Anlass an. Heute: In der Demo gibt es zwei fertige Beispielräume, einen Projektraum und einen privaten Tresor. Geplant: eigene Räume mit Konto."],
     ["Dateien hinzufügen", "Dein Browser verschlüsselt jede Datei mit einem eigenen Schlüssel, bevor sie gespeichert wird. Heute: läuft in der Demo, auch per Ziehen und auf Android aus der Galerie. Geplant: Upload auf einen Server in der EU, der nur verschlüsselte Daten sieht."],
-    ["Personen einladen", "Du lädst Personen per Link ein und gibst ihren Namen an. Heute: In der Demo sind zwei Personen vorgegeben. Geplant: Einladung per Link, ohne Konto für Lesende."],
+    ["Personen einladen", "Du lädst Personen per Link ein und gibst ihren Namen an. Heute: In der Demo sind die Personen vorgegeben. Geplant: Einladung per Link, ohne Konto für Lesende."],
     ["Ansehen", "Eingeladene sehen die Inhalte im Browser, mit ihrem Namen und der Uhrzeit als Wasserzeichen. Verliert das Fenster den Fokus, verschwimmt die Ansicht. Heute: läuft in der Demo."],
-    ["Zugriff verwalten", "Du siehst, wer was geöffnet hat, und beendest Zugänge. Jede beteiligte Person kann löschen. Heute: Löschen läuft in der Demo. Geplant: Zugriffsprotokoll und Widerruf über echte Geräte."],
+    ["Zugriff verwalten", "Du siehst, wer was geöffnet hat, und beendest Zugänge. Jede beteiligte Person kann löschen. Heute: Protokoll, Zugang beenden und Löschen laufen in der Demo, alles in deinem Browser. Geplant: dasselbe über echte Geräte und einen Server, der keine Inhalte sieht."],
   ])}
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>Selbst ausprobieren</h2>
-  <p>Die Demo zeigt die Freigabe zwischen Lena und Tarek. Du gibst als Lena frei, wechselst zu Tarek und siehst die Datei mit seinem Namen als Wasserzeichen.</p>
+  <p>Im Projektraum der Demo gibst du als Produktion ein Drehbuch an Jonas, öffnest es als Jonas mit seinem Namen als Wasserzeichen und beendest danach seinen Zugang. Im privaten Tresor gibst du als Lena eine Datei für Tarek frei.</p>
   <a class="btn" href="${c.root}demo/">Demo öffnen</a>
 </div></section>`,
     }),
@@ -515,16 +517,16 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
 <section class="section"><div class="wrap">
   <h2 class="sr">The five steps</h2>
   ${steps([
-    ["Create a space", "You create a space for a project or an occasion. Today: the demo has a ready-made sample space. Planned: your own spaces with an account."],
+    ["Create a space", "You create a space for a project or an occasion. Today: the demo has two ready-made sample spaces, a project space and a private vault. Planned: your own spaces with an account."],
     ["Add files", "Your browser encrypts every file with its own key before it is stored. Today: runs in the demo, including drag and drop and sharing from the Android gallery. Planned: upload to a server in the EU that only sees encrypted data."],
-    ["Invite people", "You invite people by link and enter their name. Today: the demo has two fixed people. Planned: invitations by link, with no account needed for readers."],
+    ["Invite people", "You invite people by link and enter their name. Today: the people in the demo are fixed. Planned: invitations by link, with no account needed for readers."],
     ["View", "Invited people see the content in the browser, with their name and the time as a watermark. When the window loses focus, the view blurs. Today: runs in the demo."],
-    ["Manage access", "You see who opened what, and you end access. Every person involved can delete. Today: deleting runs in the demo. Planned: access log and revoking across real devices."],
+    ["Manage access", "You see who opened what, and you end access. Every person involved can delete. Today: access log, ending access and deleting run in the demo, all in your browser. Planned: the same across real devices and a server that sees no content."],
   ])}
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>Try it yourself</h2>
-  <p>The demo shows a shared approval between Lena and Tarek. You approve as Lena, switch to Tarek and see the file with his name as a watermark. The demo is in German.</p>
+  <p>In the project space of the demo, you give a script to Jonas as the production, open it as Jonas with his name as a watermark and then end his access. In the private vault, you approve a file for Tarek as Lena. The demo is in German.</p>
   <a class="btn" href="${c.root}demo/">Open the demo</a>
 </div></section>`,
     }),

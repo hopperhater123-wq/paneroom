@@ -89,6 +89,9 @@ const milestones = (items) => `<ol class="milestones">${items.map(([h, p, st]) =
 const faqList = (items) => `<div class="faq">${items.map(([q, a]) => `<div class="qa"><h3>${q}</h3><p>${a}</p></div>`).join("")}</div>`;
 const status = (rows, head) => `<div class="table-wrap"><table class="status"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([a, b, s]) => `<tr><th scope="row">${a}</th><td>${b}</td><td><span class="badge ${s[0]}">${s[1]}</span></td></tr>`).join("")}</tbody></table></div>`;
 
+// Sicherheitslücken gehen per E-Mail ein; ohne Adresse bleibt nur die Sicherheitsrichtlinie auf GitHub
+const reportHref = (c, subject) => c.cfg.CONTACT_EMAIL ? `mailto:${c.cfg.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}` : `${c.cfg.REPO_URL}/security`;
+
 const ctaBand = (c, h, p, btn) => `<section class="band dark"><div class="wrap band-inner"><div><h2>${h}</h2><p>${p}</p></div><a class="btn lime" href="${c.href("contact")}">${btn}</a></div></section>`;
 
 // Gemeinsame Fakten zum Stand, damit beide Sprachen dasselbe sagen
@@ -187,7 +190,7 @@ export const PAGES = {
 <section class="section alt" id="use-cases"><div class="wrap">
   <h2>Wofür Paneroom gedacht ist</h2>
   <div class="areas">
-    <article class="area feature">
+    <article class="area main">
       <h3>Film & Media</h3>
       <p>Drehbücher, Pitch-Decks und Produktionsunterlagen gehen an Cast, Crew und Geldgeber. Jede Seite zeigt den Namen der Person, die sie liest. Taucht etwas online auf, ist klar, aus wessen Ansicht es stammt.</p>
       <a class="more" href="${c.href("film-media")}">Mehr zu Film & Media</a>
@@ -264,7 +267,7 @@ ${ctaBand(c, "Du produzierst Film oder Serie?", "Trag dich auf die Warteliste ei
 <section class="section alt" id="use-cases"><div class="wrap">
   <h2>What Paneroom is for</h2>
   <div class="areas">
-    <article class="area feature">
+    <article class="area main">
       <h3>Film & Media</h3>
       <p>Scripts, pitch decks and production documents go to cast, crew and financiers. Every page shows the name of the person reading it. If something turns up online, it is clear whose view it came from.</p>
       <a class="more" href="${c.href("film-media")}">More on Film & Media</a>
@@ -484,6 +487,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
   <p class="lead">Fünf Schritte vom Raum bis zum beendeten Zugang. Zu jedem Schritt steht, ob er heute in der Demo läuft oder für die App geplant ist.</p>
 </div></section>
 <section class="section"><div class="wrap">
+  <h2 class="sr">Die fünf Schritte</h2>
   ${steps([
     ["Raum anlegen", "Du legst einen Raum für ein Projekt oder einen Anlass an. Heute: In der Demo gibt es einen fertigen Beispielraum. Geplant: eigene Räume mit Konto."],
     ["Dateien hinzufügen", "Dein Browser verschlüsselt jede Datei mit einem eigenen Schlüssel, bevor sie gespeichert wird. Heute: läuft in der Demo, auch per Ziehen und auf Android aus der Galerie. Geplant: Upload auf einen Server in der EU, der nur verschlüsselte Daten sieht."],
@@ -507,6 +511,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
   <p class="lead">Five steps from creating a space to ending access. Each step says whether it runs in the demo today or is planned for the app.</p>
 </div></section>
 <section class="section"><div class="wrap">
+  <h2 class="sr">The five steps</h2>
   ${steps([
     ["Create a space", "You create a space for a project or an occasion. Today: the demo has a ready-made sample space. Planned: your own spaces with an account."],
     ["Add files", "Your browser encrypts every file with its own key before it is stored. Today: runs in the demo, including drag and drop and sharing from the Android gallery. Planned: upload to a server in the EU that only sees encrypted data."],
@@ -549,8 +554,8 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
     <li>Ein Wasserzeichen im Browser lässt sich mit Entwicklerwerkzeugen umgehen. Ein forensisches Wasserzeichen vom Server passt nicht zu Ende-zu-Ende-Verschlüsselung.</li>
   </ul>
   <h2>Prüfen statt glauben</h2>
-  <p>Der gesamte Code ist offen. Der Sicherheitsentwurf für die App liegt öffentlich zur Prüfung bereit. Sicherheitslücken meldest du vertraulich über GitHub.</p>
-  <div class="actions"><a class="btn ghost" href="${c.cfg.REPO_URL}/blob/main/docs/security-design.md">Sicherheitsentwurf lesen</a><a class="btn ghost" href="${c.cfg.REPO_URL}/security">Lücke melden</a></div>
+  <p>Der gesamte Code ist offen. Der Sicherheitsentwurf für die App liegt öffentlich zur Prüfung bereit. Sicherheitslücken meldest du bitte per E-Mail und nicht in öffentlichen Issues.</p>
+  <div class="actions"><a class="btn ghost" href="${c.cfg.REPO_URL}/blob/main/docs/security-design.md">Sicherheitsentwurf lesen</a><a class="btn ghost" href="${reportHref(c, "Paneroom: Sicherheitslücke")}">Lücke melden</a></div>
 </div></section>`,
     }),
     en: (c) => ({
@@ -578,8 +583,8 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
     <li>A watermark drawn in the browser can be bypassed with developer tools. A forensic watermark added by the server does not fit end-to-end encryption.</li>
   </ul>
   <h2>Check instead of trust</h2>
-  <p>All of the code is open. The security design for the app is public and open for review. Report vulnerabilities privately through GitHub.</p>
-  <div class="actions"><a class="btn ghost" href="${c.cfg.REPO_URL}/blob/main/docs/security-design.md">Read the security design</a><a class="btn ghost" href="${c.cfg.REPO_URL}/security">Report a vulnerability</a></div>
+  <p>All of the code is open. The security design for the app is public and open for review. Please report vulnerabilities by email and not in public issues.</p>
+  <div class="actions"><a class="btn ghost" href="${c.cfg.REPO_URL}/blob/main/docs/security-design.md">Read the security design</a><a class="btn ghost" href="${reportHref(c, "Paneroom: vulnerability")}">Report a vulnerability</a></div>
 </div></section>`,
     }),
   },
@@ -590,14 +595,14 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
       description: "Antworten zu Paneroom: für wen, wie das Teilen funktioniert, Verschlüsselung, Screenshots, Datenspeicherung, Verfügbarkeit und Kontakt.",
       body: `
 <section class="page-head"><div class="wrap narrow"><h1>Häufige Fragen</h1><p class="lead">Kurze Antworten, passend zum heutigen Stand.</p></div></section>
-<section class="section"><div class="wrap narrow">${faqList(faqItems.de)}</div></section>`,
+<section class="section"><div class="wrap narrow"><h2 class="sr">Fragen und Antworten</h2>${faqList(faqItems.de)}</div></section>`,
     }),
     en: () => ({
       title: "Frequently asked questions about Paneroom",
       description: "Answers about Paneroom: who it is for, how sharing works, encryption, screenshots, data storage, availability and contact.",
       body: `
 <section class="page-head"><div class="wrap narrow"><h1>Frequently asked questions</h1><p class="lead">Short answers that match where Paneroom stands today.</p></div></section>
-<section class="section"><div class="wrap narrow">${faqList(faqItems.en)}</div></section>`,
+<section class="section"><div class="wrap narrow"><h2 class="sr">Questions and answers</h2>${faqList(faqItems.en)}</div></section>`,
     }),
   },
 
@@ -721,11 +726,14 @@ ${ctaBand(c, "Want to have a say?", "People on the waitlist test the first versi
     ["Warteliste für Produktionen", "Schreib uns kurz, was ihr produziert und welche Unterlagen ihr teilt. Wir melden uns innerhalb von drei Werktagen.", `<a class="btn" href="${mail("Paneroom Warteliste: Produktion", form)}">Auf die Warteliste</a>`],
     ["Agenturen und Teams", "Sag uns, welches Material ihr an wen zeigt.", `<a class="btn ghost" href="${mail("Paneroom: Agentur oder Team")}">E-Mail schreiben</a>`],
     ["Alle anderen Fragen", "Presse, Partnerschaften oder Privates.", `<a class="btn ghost" href="${mail("Paneroom: Frage")}">E-Mail schreiben</a>`],
+    ["Sicherheitslücken", "Bitte per E-Mail melden und nicht öffentlich, damit eine Lücke erst bekannt wird, wenn sie behoben ist.", `<a class="btn ghost" href="${reportHref(c, "Paneroom: Sicherheitslücke")}">Lücke melden</a>`],
   ])}
   <p class="note">Kein Mailprogramm zur Hand? Schreib einfach an <a href="mailto:${m}">${m}</a>. Deine E-Mail nutzen wir nur, um dir zu antworten. Mehr dazu in der <a href="${c.href("privacy")}">Datenschutzerklärung</a>.</p>` : `
   <div class="notice"><p><strong>Die Kontakt-E-Mail wird gerade eingerichtet.</strong> Bis dahin erreichst du uns über GitHub. Dafür brauchst du ein kostenloses GitHub-Konto.</p></div>
   <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Warteliste")}">Anfrage auf GitHub stellen</a></div>
-  <p class="note">Anfragen auf GitHub sind öffentlich. Schreib dort keine vertraulichen Details.</p>`;
+  <p class="note">Anfragen auf GitHub sind öffentlich. Schreib dort keine vertraulichen Details.</p>
+  <h2>Sicherheitslücken</h2>
+  <p>Melde Sicherheitslücken bitte nicht in öffentlichen Issues. Wie du sie meldest, steht in der <a href="${c.cfg.REPO_URL}/security">Sicherheitsrichtlinie auf GitHub</a>.</p>`;
       return {
         title: "Kontakt und Warteliste | Paneroom",
         description: "Auf die Warteliste für Paneroom oder Fragen stellen. Die ersten Produktionen testen die erste Version kostenlos.",
@@ -734,9 +742,7 @@ ${ctaBand(c, "Want to have a say?", "People on the waitlist test the first versi
   <h1>Kontakt</h1>
   <p class="lead">Die erste Version von Paneroom ist im Bau. Auf der Warteliste erfährst du als Erstes, wann sie startet, und Produktionen können sie vorher kostenlos testen.</p>
 </div></section>
-<section class="section"><div class="wrap narrow">${ways}
-  <h2>Sicherheitslücken</h2>
-  <p>Melde Sicherheitslücken bitte vertraulich über die Funktion „Report a vulnerability“ auf <a href="${c.cfg.REPO_URL}/security">GitHub</a>.</p>
+<section class="section"><div class="wrap narrow"><h2 class="sr">So erreichst du uns</h2>${ways}
 </div></section>`,
       };
     },
@@ -749,11 +755,14 @@ ${ctaBand(c, "Want to have a say?", "People on the waitlist test the first versi
     ["Waitlist for productions", "Tell us briefly what you produce and which documents you share. We reply within three working days.", `<a class="btn" href="${mail("Paneroom waitlist: production", form)}">Join the waitlist</a>`],
     ["Agencies and teams", "Tell us what material you show and to whom.", `<a class="btn ghost" href="${mail("Paneroom: agency or team")}">Write an email</a>`],
     ["All other questions", "Press, partnerships or private use.", `<a class="btn ghost" href="${mail("Paneroom: question")}">Write an email</a>`],
+    ["Security vulnerabilities", "Please report them by email and not in public, so a gap only becomes known once it is fixed.", `<a class="btn ghost" href="${reportHref(c, "Paneroom: vulnerability")}">Report a vulnerability</a>`],
   ])}
   <p class="note">No mail app at hand? Just write to <a href="mailto:${m}">${m}</a>. We use your email only to reply. Read more in the <a href="${c.href("privacy")}">privacy policy</a>.</p>` : `
   <div class="notice"><p><strong>The contact email is being set up.</strong> Until then, you can reach us through GitHub. You need a free GitHub account for this.</p></div>
   <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Waitlist")}">Send a request on GitHub</a></div>
-  <p class="note">Requests on GitHub are public. Do not share confidential details there.</p>`;
+  <p class="note">Requests on GitHub are public. Do not share confidential details there.</p>
+  <h2>Vulnerabilities</h2>
+  <p>Please do not report vulnerabilities in public issues. The <a href="${c.cfg.REPO_URL}/security">security policy on GitHub</a> explains how to report them.</p>`;
       return {
         title: "Contact and waitlist | Paneroom",
         description: "Join the Paneroom waitlist or ask a question. The first productions test the first version free of charge.",
@@ -762,9 +771,7 @@ ${ctaBand(c, "Want to have a say?", "People on the waitlist test the first versi
   <h1>Contact</h1>
   <p class="lead">The first version of Paneroom is being built. On the waitlist, you hear first when it launches, and productions can test it free of charge beforehand.</p>
 </div></section>
-<section class="section"><div class="wrap narrow">${ways}
-  <h2>Vulnerabilities</h2>
-  <p>Please report vulnerabilities privately through “Report a vulnerability” on <a href="${c.cfg.REPO_URL}/security">GitHub</a>.</p>
+<section class="section"><div class="wrap narrow"><h2 class="sr">How to reach us</h2>${ways}
 </div></section>`,
       };
     },

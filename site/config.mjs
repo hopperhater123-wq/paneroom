@@ -12,6 +12,9 @@ export const REPO_URL = "https://github.com/hopperhater123-wq/paneroom";
 // Kontakt. null = noch nicht eingerichtet. Dann zeigt die Seite einen Hinweis und den Weg über GitHub.
 export const CONTACT_EMAIL = "hallo@paneroom.com"; // Cloudflare Email Routing leitet weiter
 
+// security.txt (RFC 9116) verfällt an diesem Tag. Vorher um höchstens ein Jahr verlängern, sonst schlägt `npm run check` 30 Tage vorher an.
+export const SECURITY_TXT_EXPIRES = "2027-11-30T23:00:00.000Z";
+
 // Angaben für Impressum und Datenschutz. null = fehlt noch, die Seite markiert die Lücke sichtbar.
 export const LEGAL = {
   name: "Kevin Schleibinger", // vollständiger Name der verantwortlichen Person oder Firma

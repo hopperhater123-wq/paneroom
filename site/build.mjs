@@ -1,7 +1,7 @@
 // Paneroom – Generator für die Website. Ohne Abhängigkeiten: node site/build.mjs
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// Schreibt /index.html (Sprachwahl), /404.html, /de/**, /en/**, /sitemap.xml, /robots.txt.
+// Schreibt /index.html (Sprachwahl), /404.html, /de/**, /en/**, /sitemap.xml, /robots.txt, /.well-known/security.txt.
 // Alle internen Links sind relativ, damit die Seite unter /paneroom/ und später unter einer eigenen Domain läuft.
 
 import { mkdir, writeFile, rm } from "node:fs/promises";
@@ -197,6 +197,16 @@ ${sitemap.filter((s, i, a) => a.indexOf(s) === i).flatMap(slug => LANGS.map(lang
 // CNAME folgt automatisch aus SITE_URL: eigene Domain → Datei schreiben, github.io → Datei entfernen
 if (onGithubIo) await rm(join(ROOT, "CNAME"), { force: true });
 else await emit("CNAME", site.hostname + "\n");
+
+// security.txt nach RFC 9116: wohin Sicherheitslücken gehen. Nur mit Kontakt-E-Mail.
+const secTxt = ".well-known/security.txt";
+if (cfg.CONTACT_EMAIL) await emit(secTxt, `Contact: mailto:${cfg.CONTACT_EMAIL}
+Expires: ${cfg.SECURITY_TXT_EXPIRES}
+Preferred-Languages: de, en
+Canonical: ${SITE_URL}/${secTxt}
+Policy: ${cfg.REPO_URL}/blob/main/SECURITY.md
+`);
+else await rm(join(ROOT, secTxt), { force: true });
 
 await emit("robots.txt", `User-agent: *
 Allow: /

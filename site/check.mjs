@@ -69,5 +69,18 @@ const host = new URL(SITE_URL).hostname;
 const cname = await readFile(join(ROOT, "CNAME"), "utf8").then(t => t.trim(), () => null);
 if (host.endsWith(".github.io") ? cname !== null : cname !== host) errors.push(`CNAME passt nicht zu SITE_URL (Datei: ${cname}, erwartet: ${host.endsWith(".github.io") ? "keine" : host})`);
 
+// security.txt: Kontakt wie in config.mjs, Canonical auf SITE_URL, Ablaufdatum mehr als 30 Tage und höchstens ein gutes Jahr entfernt
+const sec = await readFile(join(ROOT, ".well-known/security.txt"), "utf8").catch(() => null);
+if (cfg.CONTACT_EMAIL) {
+  if (!sec) errors.push("security.txt fehlt, obwohl eine Kontakt-E-Mail gesetzt ist");
+  else {
+    if (!sec.includes(`Contact: mailto:${cfg.CONTACT_EMAIL}\n`)) errors.push("security.txt: Contact passt nicht zu CONTACT_EMAIL");
+    onDomain("security.txt", sec.match(/Canonical: (\S+)/)?.[1] || "");
+    const days = (Date.parse(sec.match(/Expires: (\S+)/)?.[1]) - Date.now()) / 864e5;
+    if (!(days > 30)) errors.push(`security.txt läuft in ${Math.floor(days)} Tagen ab. SECURITY_TXT_EXPIRES in config.mjs verlängern.`);
+    if (days > 400) errors.push("security.txt: Ablaufdatum liegt mehr als ein Jahr in der Zukunft");
+  }
+}
+
 if (errors.length) { console.error(errors.join("\n")); console.error(`\n${errors.length} Fehler in ${files.length} Seiten.`); process.exit(1); }
-console.log(`OK: ${files.length} Seiten für ${SITE_URL}/. Links, Titel, Beschreibungen, h1, hreflang, Sitemap, robots.txt, 404 und CNAME passen.`);
+console.log(`OK: ${files.length} Seiten für ${SITE_URL}/. Links, Titel, Beschreibungen, h1, hreflang, Sitemap, robots.txt, security.txt, 404 und CNAME passen.`);

@@ -30,4 +30,4 @@ Paneroom ist ein Prototyp, und es gab noch kein Sicherheitsaudit. Die Demo speic
 
 ## Lücke melden
 
-Melde Sicherheitslücken bitte nicht in öffentlichen Issues. Nutze stattdessen die Funktion „Report a vulnerability“ im Reiter *Security* dieses GitHub-Repositorys. Wir antworten so schnell wie möglich und nennen dich auf Wunsch im Changelog.
+Melde Sicherheitslücken bitte nicht in öffentlichen Issues. Schreib stattdessen eine E-Mail an hallo@paneroom.com mit dem Betreff „Sicherheitslücke“. Beschreib, was du gefunden hast und wie es sich nachstellen lässt. Wir antworten innerhalb von drei Werktagen und nennen dich auf Wunsch im Changelog. Dieselbe Adresse steht maschinenlesbar in https://paneroom.com/.well-known/security.txt.

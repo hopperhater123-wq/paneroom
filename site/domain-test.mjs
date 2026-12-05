@@ -31,7 +31,8 @@ try {
   console.log(`Hin:    ${NEW}`);
   console.log("  " + run(NEW, "build.mjs").split("\n")[0]);
   console.log("  " + run(NEW, "check.mjs"));
-  const left = await scan(OLD.replace(/^https:\/\//, ""));
+  // Gesucht wird die volle Adresse mit https://, damit eine E-Mail wie hallo@domain nicht als Rest zählt
+  const left = await scan(OLD + "/");
   if (left.length) throw new Error(`Alte Adresse steht noch in: ${left.join(", ")}`);
   console.log("  Keine Reste der alten Adresse.");
   if (process.argv.includes("--qa")) {
@@ -42,7 +43,7 @@ try {
   console.log(`Zurück: ${OLD}`);
   console.log("  " + run(OLD, "build.mjs").split("\n")[0]);
   console.log("  " + run(OLD, "check.mjs"));
-  const back = await scan(new URL(NEW).hostname);
+  const back = await scan(NEW + "/");
   if (back.length) throw new Error(`Testdomain steht noch in: ${back.join(", ")}`);
   console.log("  Keine Reste der Testdomain. Umzug und Rückweg funktionieren.");
 } catch (e) {

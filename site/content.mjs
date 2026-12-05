@@ -13,8 +13,8 @@ export const UI = {
   de: {
     lang: "de", locale: "de_DE", other: "en", otherName: "English", switchLabel: "Diese Seite auf Englisch",
     skip: "Zum Inhalt springen", menu: "Menü", home: "Paneroom Startseite",
-    nav: { "film-media": "Film & Media", "agencies-teams": "Agenturen & Teams", "how-it-works": "So funktioniert es", security: "Sicherheit", faq: "FAQ" },
-    cta: "Pilot anfragen",
+    nav: { "how-it-works": "Produkt", "#use-cases": "Lösungen", security: "Sicherheit", faq: "FAQ" },
+    cta: "Auf die Warteliste",
     footer: {
       status: "Paneroom ist in Entwicklung. Die Demo im Browser ist öffentlich, die App folgt.",
       product: "Produkt", areas: "Bereiche", company: "Paneroom", legal: "Rechtliches",
@@ -29,8 +29,8 @@ export const UI = {
   en: {
     lang: "en", locale: "en_GB", other: "de", otherName: "Deutsch", switchLabel: "This page in German",
     skip: "Skip to content", menu: "Menu", home: "Paneroom home",
-    nav: { "film-media": "Film & Media", "agencies-teams": "Agencies & Teams", "how-it-works": "How it works", security: "Security", faq: "FAQ" },
-    cta: "Request a pilot",
+    nav: { "how-it-works": "Product", "#use-cases": "Use cases", security: "Security", faq: "FAQ" },
+    cta: "Join the waitlist",
     footer: {
       status: "Paneroom is in development. The browser demo is public, the app comes next.",
       product: "Product", areas: "Use cases", company: "Paneroom", legal: "Legal",
@@ -44,21 +44,44 @@ export const UI = {
   },
 };
 
-// Bild im Kopf der Startseite: ein Drehbuch hinter Glas, mit dem Namen der Person, die es ansieht.
+// Bild im Kopf der Startseite: ein Drehbuch im geschützten Viewer, mit dem Namen der Person, die es liest.
+// Verliert das Fenster den Fokus, verschwimmt die Seite (site.js setzt dann html.away). Das ist die echte Funktion.
 export const pane = (lang) => {
   const de = lang === "de";
-  const stamp = de ? "Ansicht J. Weber, 21:14" : "Viewed by J. Weber, 21:14";
-  const rows = ["w90", "w70", "w85", "gap", "w40 c", "w60 c", "gap", "w95", "w80", "w88", "w55", "gap", "w40 c", "w66 c", "gap", "w92", "w74"];
-  return `<figure class="pane">
-  <div class="sheet" aria-hidden="true">
-    <p class="slug">${de ? "INT. SCHNITTRAUM. NACHT" : "INT. EDIT SUITE. NIGHT"}</p>
-    ${rows.map(r => r === "gap" ? '<span class="gap"></span>' : `<span class="line ${r}"></span>`).join("")}
-    <div class="wm">${Array(12).fill(`<span>${stamp}</span>`).join("")}</div>
+  const t = de ? {
+    file: "Drehbuch_Staffel2_Folge03.pdf", head: "INT. SCHNITTRAUM. NACHT.",
+    action: "Ein enger Raum. Bildschirme flackern. Auf dem Tisch liegen ausgedruckte Fassungen.",
+    lines: [["ANNA", "Zeig mir die letzte Einstellung noch mal."], ["SCHNITTASSISTENT", "Die Zeitcodes springen. Wir verlieren Bilder."], ["ANNA", "Dann suchen wir sie. Bild für Bild."]],
+    wm: "Ansicht: J. Weber, 21:14", status: ["Wasserzeichen aktiv", "Unschärfe ohne Fokus", "Download deaktiviert"],
+    cap: "Beispiel: eine Drehbuchseite im Viewer von Paneroom. Über der Seite stehen Name und Uhrzeit der Person, die sie liest.",
+  } : {
+    file: "Script_Season2_Ep03.pdf", head: "INT. EDIT SUITE. NIGHT.",
+    action: "A cramped room. Monitors flicker. Printed drafts cover the desk.",
+    lines: [["ANNA", "Show me the last shot again."], ["ASSISTANT EDITOR", "The timecodes jump. We are losing frames."], ["ANNA", "Then we find them. Frame by frame."]],
+    wm: "Viewed by J. Weber, 21:14", status: ["Watermark on", "Blur when out of focus", "Download disabled"],
+    cap: "Example: a script page in the Paneroom viewer. The name and time of the person reading it lie over the page.",
+  };
+  return `<figure class="viewer">
+  <div class="viewer-bar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 3h7l5 5v13H7z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="viewer-file">${t.file}</span><span class="viewer-pages">1 / 48</span></div>
+  <div class="viewer-page" aria-hidden="true">
+    <p class="sp-head">${t.head}</p>
+    <p class="sp-action">${t.action}</p>
+    ${t.lines.map(([who, line]) => `<p class="sp-char">${who}</p><p class="sp-line">${line}</p>`).join("")}
+    <p class="viewer-wm">${t.wm}</p>
   </div>
-  <div class="tag" aria-hidden="true"><span class="dot"></span>${de ? "Freigegeben für 3 Personen" : "Shared with 3 people"}</div>
-  <figcaption class="sr">${de ? "Beispiel: Eine Drehbuchseite, über der Name und Uhrzeit der Person liegen, die sie gerade ansieht." : "Example: a script page overlaid with the name and time of the person viewing it."}</figcaption>
+  <ul class="viewer-status" aria-hidden="true">${t.status.map(x => `<li>${x}</li>`).join("")}</ul>
+  <figcaption class="sr">${t.cap}</figcaption>
 </figure>`;
 };
+
+// Symbole für die Funktionskarten, Linien in currentColor
+const ICON = {
+  people: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.2 4.4 1.7 5 4.8"/></svg>',
+  mark: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><path d="M7.5 17.5l9-3.5"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+};
+const features = (items) => `<ul class="features">${items.map(([icon, h, p]) => `<li class="feature"><span class="feature-icon">${ICON[icon]}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join("")}</ul>`;
+const play = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>';
 
 const steps = (items) => `<ol class="steps">${items.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("")}</ol>`;
 const cards = (items) => `<ul class="cards">${items.map(([h, p, link]) => `<li class="card"><h3>${h}</h3><p>${p}</p>${link || ""}</li>`).join("")}</ul>`;
@@ -107,9 +130,9 @@ const faqItems = {
     ["Was bedeutet Ende-zu-Ende-Verschlüsselung?", "Nur die Geräte der Beteiligten können Inhalte entschlüsseln. Der Server speichert verschlüsselte Daten und kann sie nicht lesen. Paneroom ist noch nicht vollständig so gebaut, der Sicherheitsentwurf beschreibt den Weg dorthin."],
     ["Kann Paneroom Screenshots verhindern?", "Nein, nicht vollständig. Eine Webseite kann Screenshots nicht verhindern. Apps können sie auf Android sperren und auf dem iPhone erkennen. Gegen das Abfilmen mit einem zweiten Gerät hilft nur das Wasserzeichen, das die Quelle zeigt."],
     ["Wo werden Daten gespeichert?", "Heute nirgends außer in deinem Browser, denn die Demo hat keinen Server. Für die App sind Server in der EU geplant, vorgesehen ist Frankfurt am Main."],
-    ["Ist Paneroom schon verfügbar?", "Noch nicht als App. Öffentlich sind die Demo im Browser und der Quellcode. Für Filmproduktionen und Agenturen suchen wir Pilotprojekte."],
+    ["Ist Paneroom schon verfügbar?", "Noch nicht als App. Öffentlich sind die Demo im Browser und der Quellcode. Wer auf der Warteliste steht, kann die erste Version als Erstes testen."],
     ["Wie kann ich Paneroom testen?", "Öffne die Demo im Browser. Dort spielst du eine Freigabe zwischen zwei Personen durch und legst eigene Dateien ab, die dein Gerät nicht verlassen."],
-    ["Wie nehme ich Kontakt auf?", "Über die Kontaktseite. Dort steht, wie du einen Pilot anfragst oder eine Frage stellst."],
+    ["Wie nehme ich Kontakt auf?", "Über die Kontaktseite. Dort kommst du auf die Warteliste oder stellst eine Frage."],
   ],
   en: [
     ["What is Paneroom?", "Paneroom is a space for sharing confidential files. Invited people view scripts, designs or photos, but they never receive a file they could forward."],
@@ -121,9 +144,9 @@ const faqItems = {
     ["What does end-to-end encryption mean?", "Only the devices of the people involved can decrypt content. The server stores encrypted data and cannot read it. Paneroom is not fully built this way yet. The security design describes how it will be."],
     ["Can Paneroom prevent screenshots?", "No, not completely. A website cannot prevent screenshots. Apps can block them on Android and detect them on iPhone. Against filming with a second device, only the watermark helps, because it shows the source."],
     ["Where is data stored?", "Today nowhere except in your browser, because the demo has no server. For the app, servers in the EU are planned, in Frankfurt am Main."],
-    ["Is Paneroom available yet?", "Not as an app. The browser demo and the source code are public. We are looking for pilot projects with film productions and agencies."],
+    ["Is Paneroom available yet?", "Not as an app. The browser demo and the source code are public. People on the waitlist can test the first version first."],
     ["How can I try Paneroom?", "Open the browser demo. There you play through a shared approval between two people and add your own files, which never leave your device."],
-    ["How do I get in touch?", "Through the contact page. It explains how to request a pilot or ask a question."],
+    ["How do I get in touch?", "Through the contact page. There you can join the waitlist or ask a question."],
   ],
 };
 
@@ -136,11 +159,21 @@ export const PAGES = {
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
     <h1>Zeigen, ohne herzugeben.</h1>
-    <p class="lead">Paneroom ist ein Raum für Drehbücher, Entwürfe und private Erinnerungen. Wer eingeladen ist, sieht die Inhalte. Eine Datei zum Weiterleiten bekommt niemand.</p>
-    <div class="actions"><a class="btn" href="${c.href("contact")}">Pilot anfragen</a><a class="btn ghost" href="${c.root}demo/">Demo ansehen</a></div>
-    <p class="note">Paneroom ist in Entwicklung. Die Demo läuft im Browser und sendet keine Daten.</p>
+    <p class="lead">Drehbücher, Pitch-Decks und Entwürfe zeigen, ohne die Datei herauszugeben. Jede Ansicht trägt den Namen der Person, die liest.</p>
+    <div class="actions"><a class="btn" href="${c.href("contact")}">Auf die Warteliste</a><a class="btn ghost" href="${c.root}demo/">${play}Demo ansehen</a></div>
+    <p class="note">Paneroom ist in Entwicklung. Die Demo läuft im Browser und sendet keine Daten. Wechsle kurz das Fenster: Die Beispielseite verschwimmt.</p>
   </div>
   ${pane("de")}
+</div></section>
+
+<section class="section features-section"><div class="wrap">
+  <h2 class="sr">So soll Paneroom arbeiten</h2>
+  ${features([
+    ["people", "Eigener Zugang je Person", "Jede eingeladene Person bekommt ihren eigenen Link. Du beendest ihn mit einem Klick, die anderen merken nichts davon."],
+    ["mark", "Wasserzeichen mit Namen", "Name und Uhrzeit liegen auf jeder Seite. Taucht ein Foto davon auf, ist klar, aus wessen Ansicht es stammt."],
+    ["eye", "Zugriff ist sichtbar", "Du siehst, wer welche Datei wann geöffnet hat und wie lange."],
+  ])}
+  <p class="note">So soll die erste Version arbeiten. Wasserzeichen und Unschärfe laufen schon in der Demo.</p>
 </div></section>
 
 <section class="section"><div class="wrap narrow">
@@ -148,16 +181,7 @@ export const PAGES = {
   <p class="lead">Wer ein Drehbuch per Mail oder Cloud-Link verschickt, gibt die Kontrolle ab. Die Datei lässt sich kopieren, weiterleiten und nicht mehr zurückholen. Paneroom dreht das um. Inhalte bleiben im Raum, und jede Ansicht ist einer Person zugeordnet.</p>
 </div></section>
 
-<section class="section"><div class="wrap">
-  <h2>Drei Grundsätze</h2>
-  ${cards([
-    ["Gemeinsam ansehen", "Inhalte öffnen sich für die Personen, die du einlädst. In privaten Räumen erst, wenn alle Beteiligten zustimmen."],
-    ["Jeder löscht selbst", "Jede beteiligte Person behält ihr eigenes Löschrecht und muss niemanden fragen."],
-    ["Zugriff ist sichtbar", "Jede Ansicht trägt Name und Uhrzeit. Du siehst, wer welchen Inhalt geöffnet hat."],
-  ])}
-</div></section>
-
-<section class="section alt"><div class="wrap">
+<section class="section alt" id="use-cases"><div class="wrap">
   <h2>Wofür Paneroom gedacht ist</h2>
   <div class="areas">
     <article class="area feature">
@@ -203,7 +227,7 @@ export const PAGES = {
   <a class="more" href="${c.href("faq")}">Alle Fragen</a>
 </div></section>
 
-${ctaBand(c, "Du produzierst Film oder Serie?", "Wir suchen drei Produktionen, die Paneroom in einem Projekt kostenlos testen. Im Gegenzug wünschen wir uns ehrliches Feedback.", "Pilot anfragen")}`,
+${ctaBand(c, "Du produzierst Film oder Serie?", "Trag dich auf die Warteliste ein. Die ersten Produktionen testen die erste Version kostenlos und bestimmen mit, was sie können muss.", "Auf die Warteliste")}`,
     }),
     en: (c) => ({
       title: "Paneroom: Show confidential files without handing them over",
@@ -212,11 +236,21 @@ ${ctaBand(c, "Du produzierst Film oder Serie?", "Wir suchen drei Produktionen, d
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
     <h1>Show it without handing it over.</h1>
-    <p class="lead">Paneroom is a space for scripts, designs and private memories. Invited people can see the content. Nobody receives a file they could forward.</p>
-    <div class="actions"><a class="btn" href="${c.href("contact")}">Request a pilot</a><a class="btn ghost" href="${c.root}demo/">View the demo</a></div>
-    <p class="note">Paneroom is in development. The demo runs in your browser and sends no data. The demo is in German.</p>
+    <p class="lead">Show scripts, pitch decks and designs without handing over the file. Every view carries the name of the person reading.</p>
+    <div class="actions"><a class="btn" href="${c.href("contact")}">Join the waitlist</a><a class="btn ghost" href="${c.root}demo/">${play}View the demo</a></div>
+    <p class="note">Paneroom is in development. The demo runs in your browser and sends no data. The demo is in German. Switch to another window for a moment: the sample page blurs.</p>
   </div>
   ${pane("en")}
+</div></section>
+
+<section class="section features-section"><div class="wrap">
+  <h2 class="sr">How Paneroom is meant to work</h2>
+  ${features([
+    ["people", "Access per person", "Every invited person gets their own link. You end it with one click, and nobody else notices."],
+    ["mark", "Watermark with the viewer's name", "Name and time lie on every page. If a photo of it turns up, it is clear whose view it came from."],
+    ["eye", "Access is visible", "You see who opened which file, when and for how long."],
+  ])}
+  <p class="note">This is how the first version is meant to work. Watermark and blur already run in the demo.</p>
 </div></section>
 
 <section class="section"><div class="wrap narrow">
@@ -224,16 +258,7 @@ ${ctaBand(c, "Du produzierst Film oder Serie?", "Wir suchen drei Produktionen, d
   <p class="lead">Send a script by email or cloud link, and you give up control. The file can be copied and forwarded, and you cannot get it back. Paneroom turns this around. Content stays in the space, and every view belongs to a named person.</p>
 </div></section>
 
-<section class="section"><div class="wrap">
-  <h2>Three principles</h2>
-  ${cards([
-    ["Shared viewing", "Content opens for the people you invite. In private spaces, only once everyone involved agrees."],
-    ["Everyone can delete", "Every person involved keeps their own right to delete, without asking anyone."],
-    ["Access is visible", "Every view carries a name and a time. You see who opened which content."],
-  ])}
-</div></section>
-
-<section class="section alt"><div class="wrap">
+<section class="section alt" id="use-cases"><div class="wrap">
   <h2>What Paneroom is for</h2>
   <div class="areas">
     <article class="area feature">
@@ -279,14 +304,14 @@ ${ctaBand(c, "Du produzierst Film oder Serie?", "Wir suchen drei Produktionen, d
   <a class="more" href="${c.href("faq")}">All questions</a>
 </div></section>
 
-${ctaBand(c, "Do you produce film or series?", "We are looking for three productions to test Paneroom free of charge on one project. In return, we ask for honest feedback.", "Request a pilot")}`,
+${ctaBand(c, "Do you produce film or series?", "Join the waitlist. The first productions test the first version free of charge and help decide what it must do.", "Join the waitlist")}`,
     }),
   },
 
   "film-media": {
     de: (c) => ({
       title: "Drehbuch sicher teilen: Paneroom für Film & Media",
-      description: "Drehbücher, Pitch-Decks und Produktionsunterlagen an Cast und Crew geben, ohne Download und mit Namen in jeder Ansicht. Paneroom sucht Pilotproduktionen.",
+      description: "Drehbücher, Pitch-Decks und Produktionsunterlagen an Cast und Crew geben, ohne Download und mit Namen in jeder Ansicht. Warteliste für Produktionen offen.",
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>Das Drehbuch geht raus. Die Datei bleibt bei dir.</h1>
@@ -309,11 +334,11 @@ ${ctaBand(c, "Do you produce film or series?", "We are looking for three product
   <h2>Stand</h2>
   <p>Paneroom ist in Entwicklung. Heute gibt es eine öffentliche Demo im Browser und den offenen Quellcode. Für die erste App suchen wir drei Produktionen, die Paneroom in einem Projekt kostenlos testen.</p>
 </div></section>
-${ctaBand(c, "Pilot für deine Produktion", "Ein Projekt, kostenlos, mit direktem Draht zum Entwickler. Wir wollen wissen, was im Alltag einer Produktion wirklich gebraucht wird.", "Pilot anfragen")}`,
+${ctaBand(c, "Auf die Warteliste für Produktionen", "Die ersten Produktionen testen die erste Version kostenlos, mit direktem Draht zum Entwickler. Wir wollen wissen, was im Alltag einer Produktion wirklich gebraucht wird.", "Auf die Warteliste")}`,
     }),
     en: (c) => ({
       title: "Share scripts securely: Paneroom for Film & Media",
-      description: "Give scripts, pitch decks and production documents to cast and crew without downloads and with a name on every view. Paneroom is looking for pilot productions.",
+      description: "Give scripts, pitch decks and production documents to cast and crew without downloads and with a name on every view. Waitlist for productions open.",
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>The script goes out. The file stays with you.</h1>
@@ -336,7 +361,7 @@ ${ctaBand(c, "Pilot für deine Produktion", "Ein Projekt, kostenlos, mit direkte
   <h2>Status</h2>
   <p>Paneroom is in development. Today there is a public browser demo and open source code. For the first app, we are looking for three productions to test Paneroom free of charge on one project.</p>
 </div></section>
-${ctaBand(c, "A pilot for your production", "One project, free of charge, with a direct line to the developer. We want to learn what a production really needs day to day.", "Request a pilot")}`,
+${ctaBand(c, "Join the waitlist for productions", "The first productions test the first version free of charge, with a direct line to the developer. We want to learn what a production really needs day to day.", "Join the waitlist")}`,
     }),
   },
 
@@ -362,7 +387,7 @@ ${ctaBand(c, "A pilot for your production", "One project, free of charge, with a
   <h2>Was Paneroom nicht ersetzt</h2>
   <p>Paneroom ist kein Werkzeug für Kommentare und Freigabeschleifen. Es schützt, was du zeigst. Kommentare und Versionen bleiben vorerst in den Werkzeugen, die dein Team schon nutzt.</p>
 </div></section>
-${ctaBand(c, "Interesse für dein Team?", "Schreib uns, welche Art Material ihr zeigt und an wen. Agenturen kommen nach den ersten Filmpiloten dran.", "Kontakt aufnehmen")}`,
+${ctaBand(c, "Interesse für dein Team?", "Schreib uns, welche Art Material ihr zeigt und an wen. Agenturen kommen nach den ersten Filmproduktionen dran.", "Kontakt aufnehmen")}`,
     }),
     en: (c) => ({
       title: "Share designs securely: Paneroom for Agencies & Teams",
@@ -385,7 +410,7 @@ ${ctaBand(c, "Interesse für dein Team?", "Schreib uns, welche Art Material ihr 
   <h2>What Paneroom does not replace</h2>
   <p>Paneroom is not a tool for comments and approval rounds. It protects what you show. For now, comments and versions stay in the tools your team already uses.</p>
 </div></section>
-${ctaBand(c, "Interested for your team?", "Tell us what kind of material you show and to whom. Agencies are next after the first film pilots.", "Get in touch")}`,
+${ctaBand(c, "Interested for your team?", "Tell us what kind of material you show and to whom. Agencies are next after the first film productions.", "Get in touch")}`,
     }),
   },
 
@@ -576,7 +601,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
   about: {
     de: (c) => ({
       title: "Über Paneroom",
-      description: "Warum es Paneroom gibt, welche Grundsätze gelten und wie das Projekt gebaut wird: offen, in kleinen Schritten, mit echten Pilotprojekten.",
+      description: "Warum es Paneroom gibt, welche Grundsätze gelten und wie das Projekt gebaut wird: offen, in kleinen Schritten, mit einem geschlossenen Test vor dem Start.",
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>Über Paneroom</h1>
@@ -586,7 +611,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
   <h2>Warum es Paneroom gibt</h2>
   <p>Wer heute etwas Vertrauliches zeigen will, muss es meistens herausgeben. Eine Datei per Mail oder Link lässt sich nicht zurückholen. Paneroom soll Zeigen und Herausgeben trennen.</p>
   <h2>Wie Paneroom gebaut wird</h2>
-  <p>Paneroom ist ein junges, unabhängiges Projekt aus Deutschland. Der Code ist offen unter der AGPL-3.0, damit jede Person prüfen kann, was er tut. Gebaut wird in kleinen Schritten: zuerst die Demo, dann der geprüfte Sicherheitsentwurf, dann die App mit Pilotprojekten aus Film und Agenturen.</p>
+  <p>Paneroom ist ein junges, unabhängiges Projekt aus Deutschland. Der Code ist offen unter der AGPL-3.0, damit jede Person prüfen kann, was er tut. Gebaut wird in kleinen Schritten: zuerst die Demo, dann der geprüfte Sicherheitsentwurf, dann die App, zuerst im geschlossenen Test mit Produktionen von der Warteliste.</p>
   <h2>Woran wir uns halten</h2>
   <ul class="plain">
     <li>Wir versprechen nur, was gebaut und geprüft ist.</li>
@@ -598,7 +623,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
     }),
     en: (c) => ({
       title: "About Paneroom",
-      description: "Why Paneroom exists, which principles apply and how the project is built: in the open, in small steps, with real pilot projects.",
+      description: "Why Paneroom exists, which principles apply and how the project is built: in the open, in small steps, with a closed test before launch.",
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>About Paneroom</h1>
@@ -608,7 +633,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
   <h2>Why Paneroom exists</h2>
   <p>Today, showing something confidential usually means handing it over. A file sent by email or link cannot be called back. Paneroom is meant to separate showing from handing over.</p>
   <h2>How Paneroom is built</h2>
-  <p>Paneroom is a young, independent project from Germany. The code is open under the AGPL-3.0, so anyone can check what it does. It is built in small steps: first the demo, then a reviewed security design, then the app with pilot projects from film and agencies.</p>
+  <p>Paneroom is a young, independent project from Germany. The code is open under the AGPL-3.0, so anyone can check what it does. It is built in small steps: first the demo, then a reviewed security design, then the app, first in a closed test with productions from the waitlist.</p>
   <h2>What we hold to</h2>
   <ul class="plain">
     <li>We only promise what is built and checked.</li>
@@ -626,21 +651,21 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
       const mail = (s) => `mailto:${m}?subject=${encodeURIComponent(s)}`;
       const ways = m ? `
   ${cards([
-    ["Pilot für eine Produktion", "Schreib uns kurz, was ihr produziert und welche Unterlagen ihr teilt. Wir melden uns innerhalb von drei Werktagen.", `<a class="btn" href="${mail("Paneroom Pilot: Produktion")}">E-Mail schreiben</a>`],
+    ["Warteliste für Produktionen", "Schreib uns kurz, was ihr produziert und welche Unterlagen ihr teilt. Wir melden uns innerhalb von drei Werktagen.", `<a class="btn" href="${mail("Paneroom Warteliste: Produktion")}">Auf die Warteliste</a>`],
     ["Agenturen und Teams", "Sag uns, welches Material ihr an wen zeigt.", `<a class="btn ghost" href="${mail("Paneroom: Agentur oder Team")}">E-Mail schreiben</a>`],
     ["Alle anderen Fragen", "Presse, Partnerschaften oder Privates.", `<a class="btn ghost" href="${mail("Paneroom: Frage")}">E-Mail schreiben</a>`],
   ])}
   <p class="note">Deine E-Mail nutzen wir nur, um dir zu antworten. Mehr dazu in der <a href="${c.href("privacy")}">Datenschutzerklärung</a>.</p>` : `
   <div class="notice"><p><strong>Die Kontakt-E-Mail wird gerade eingerichtet.</strong> Bis dahin erreichst du uns über GitHub. Dafür brauchst du ein kostenloses GitHub-Konto.</p></div>
-  <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Pilot-Anfrage")}">Anfrage auf GitHub stellen</a></div>
+  <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Warteliste")}">Anfrage auf GitHub stellen</a></div>
   <p class="note">Anfragen auf GitHub sind öffentlich. Schreib dort keine vertraulichen Details.</p>`;
       return {
-        title: "Kontakt: Pilot anfragen | Paneroom",
-        description: "Pilotprojekt für Filmproduktionen anfragen oder Fragen zu Paneroom stellen.",
+        title: "Kontakt und Warteliste | Paneroom",
+        description: "Auf die Warteliste für Paneroom oder Fragen stellen. Die ersten Produktionen testen die erste Version kostenlos.",
         body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>Kontakt</h1>
-  <p class="lead">Wir suchen drei Film- und Serienproduktionen für einen kostenlosen Pilot. Auch Agenturen und alle anderen Fragen sind willkommen.</p>
+  <p class="lead">Die erste Version von Paneroom ist im Bau. Auf der Warteliste erfährst du als Erstes, wann sie startet, und Produktionen können sie vorher kostenlos testen.</p>
 </div></section>
 <section class="section"><div class="wrap narrow">${ways}
   <h2>Sicherheitslücken</h2>
@@ -653,21 +678,21 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
       const mail = (s) => `mailto:${m}?subject=${encodeURIComponent(s)}`;
       const ways = m ? `
   ${cards([
-    ["A pilot for a production", "Tell us briefly what you produce and which documents you share. We reply within three working days.", `<a class="btn" href="${mail("Paneroom pilot: production")}">Write an email</a>`],
+    ["Waitlist for productions", "Tell us briefly what you produce and which documents you share. We reply within three working days.", `<a class="btn" href="${mail("Paneroom waitlist: production")}">Join the waitlist</a>`],
     ["Agencies and teams", "Tell us what material you show and to whom.", `<a class="btn ghost" href="${mail("Paneroom: agency or team")}">Write an email</a>`],
     ["All other questions", "Press, partnerships or private use.", `<a class="btn ghost" href="${mail("Paneroom: question")}">Write an email</a>`],
   ])}
   <p class="note">We use your email only to reply. Read more in the <a href="${c.href("privacy")}">privacy policy</a>.</p>` : `
   <div class="notice"><p><strong>The contact email is being set up.</strong> Until then, you can reach us through GitHub. You need a free GitHub account for this.</p></div>
-  <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Pilot request")}">Send a request on GitHub</a></div>
+  <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Waitlist")}">Send a request on GitHub</a></div>
   <p class="note">Requests on GitHub are public. Do not share confidential details there.</p>`;
       return {
-        title: "Contact: request a pilot | Paneroom",
-        description: "Request a pilot project for film productions or ask questions about Paneroom.",
+        title: "Contact and waitlist | Paneroom",
+        description: "Join the Paneroom waitlist or ask a question. The first productions test the first version free of charge.",
         body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>Contact</h1>
-  <p class="lead">We are looking for three film and series productions for a free pilot. Agencies and all other questions are welcome too.</p>
+  <p class="lead">The first version of Paneroom is being built. On the waitlist, you hear first when it launches, and productions can test it free of charge beforehand.</p>
 </div></section>
 <section class="section"><div class="wrap narrow">${ways}
   <h2>Vulnerabilities</h2>

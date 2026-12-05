@@ -43,8 +43,9 @@ function ctx(lang, slug) {
 function header(c, slug) {
   const ui = UI[c.lang];
   const other = `${c.root}${ui.other}/${slug ? slug + "/" : ""}`;
+  // Ein Eintrag mit # zeigt auf einen Abschnitt der Startseite (Lösungen), alle anderen auf eigene Seiten
   const items = Object.entries(ui.nav).map(([s, label]) =>
-    `<li><a href="${c.href(s)}"${s === slug ? ' aria-current="page"' : ""}>${label}</a></li>`).join("");
+    `<li><a href="${s.startsWith("#") ? c.href("") + s : c.href(s)}"${s === slug ? ' aria-current="page"' : ""}>${label}</a></li>`).join("");
   return `<a class="skip" href="#main">${ui.skip}</a>
 <header class="top"><div class="wrap top-inner">
   <a class="brand" href="${c.href("")}" aria-label="${ui.home}"${slug === "" ? ' aria-current="page"' : ""}><img src="${c.root}assets/icon.svg" alt="" width="28" height="28">paneroom</a>

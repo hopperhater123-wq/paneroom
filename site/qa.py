@@ -36,12 +36,12 @@ def og(pw):
         pg = b.new_page(viewport={"width": 1200, "height": 630}, bypass_csp=True)
         pg.goto(BASE + f"{lang}/")
         pg.evaluate("""line => {
-          const pane = document.querySelector('.pane').outerHTML;
+          const pane = document.querySelector('.viewer').outerHTML;
           document.body.innerHTML = `<div style="height:630px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:0 80px;background:#ECEDEC">
             <div><div class="brand" style="font-size:34px;margin-bottom:28px"><img src="../assets/icon.svg" width="44" height="44" alt="">paneroom</div>
             <h1 style="font-size:76px;margin:0">${line}</h1></div>
             <div style="height:560px;display:grid;place-items:center">${pane}</div></div>`;
-          document.querySelector('.pane').style.maxWidth = '460px';
+          document.querySelector('.viewer').style.maxWidth = '520px';
         }""", line)
         pg.wait_for_timeout(300)
         pg.screenshot(path=str(ROOT / f"assets/og-{lang}.png"))
@@ -78,7 +78,8 @@ with sync_playwright() as pw:
     btn.click(); assert pg.locator("#menu").is_visible(), "Menü öffnet nicht"
     pg.wait_for_function("document.querySelector('.menu-btn').getAttribute('aria-expanded') === 'true'", timeout=2000)
     pg.screenshot(path=str(SHOTS / "menu_open_390.png"))
-    pg.keyboard.press("Escape"); assert not pg.locator("#menu").is_visible(), "Escape schließt nicht"
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
+    assert not pg.locator("#menu").is_visible(), "Escape schließt nicht"
     pg.reload(); pg.keyboard.press("Tab")
     assert pg.evaluate("document.activeElement.className") == "skip", "Sprunglink nicht zuerst"
     pg.close()

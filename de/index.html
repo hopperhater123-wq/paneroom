@@ -34,9 +34,9 @@
   <a class="brand" href="../de/" aria-label="Paneroom Startseite" aria-current="page"><img src="../assets/icon.svg" alt="" width="28" height="28">paneroom</a>
   <nav class="nav" aria-label="Hauptnavigation">
     <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu" aria-expanded="false">Menü</button>
-    <ul id="menu" class="menu" popover><li><a href="../de/film-media/">Film & Media</a></li><li><a href="../de/agencies-teams/">Agenturen & Teams</a></li><li><a href="../de/how-it-works/">So funktioniert es</a></li><li><a href="../de/security/">Sicherheit</a></li><li><a href="../de/faq/">FAQ</a></li>
+    <ul id="menu" class="menu" popover><li><a href="../de/how-it-works/">Produkt</a></li><li><a href="../de/#use-cases">Lösungen</a></li><li><a href="../de/security/">Sicherheit</a></li><li><a href="../de/faq/">FAQ</a></li>
       <li class="lang"><a href="../en/" hreflang="en" lang="en" aria-label="Diese Seite auf Englisch">English</a></li>
-      <li class="menu-cta"><a class="btn small" href="../de/contact/">Pilot anfragen</a></li>
+      <li class="menu-cta"><a class="btn small" href="../de/contact/">Auf die Warteliste</a></li>
     </ul>
   </nav>
 </div></header>
@@ -44,19 +44,27 @@
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
     <h1>Zeigen, ohne herzugeben.</h1>
-    <p class="lead">Paneroom ist ein Raum für Drehbücher, Entwürfe und private Erinnerungen. Wer eingeladen ist, sieht die Inhalte. Eine Datei zum Weiterleiten bekommt niemand.</p>
-    <div class="actions"><a class="btn" href="../de/contact/">Pilot anfragen</a><a class="btn ghost" href="../demo/">Demo ansehen</a></div>
-    <p class="note">Paneroom ist in Entwicklung. Die Demo läuft im Browser und sendet keine Daten.</p>
+    <p class="lead">Drehbücher, Pitch-Decks und Entwürfe zeigen, ohne die Datei herauszugeben. Jede Ansicht trägt den Namen der Person, die liest.</p>
+    <div class="actions"><a class="btn" href="../de/contact/">Auf die Warteliste</a><a class="btn ghost" href="../demo/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Demo ansehen</a></div>
+    <p class="note">Paneroom ist in Entwicklung. Die Demo läuft im Browser und sendet keine Daten. Wechsle kurz das Fenster: Die Beispielseite verschwimmt.</p>
   </div>
-  <figure class="pane">
-  <div class="sheet" aria-hidden="true">
-    <p class="slug">INT. SCHNITTRAUM. NACHT</p>
-    <span class="line w90"></span><span class="line w70"></span><span class="line w85"></span><span class="gap"></span><span class="line w40 c"></span><span class="line w60 c"></span><span class="gap"></span><span class="line w95"></span><span class="line w80"></span><span class="line w88"></span><span class="line w55"></span><span class="gap"></span><span class="line w40 c"></span><span class="line w66 c"></span><span class="gap"></span><span class="line w92"></span><span class="line w74"></span>
-    <div class="wm"><span>Ansicht J. Weber, 21:14</span><span>Ansicht J. Weber, 21:14</span><span>Ansicht J. Weber, 21:14</span><span>Ansicht J. Weber, 21:14</span><span>Ansicht J. Weber, 21:14</span><span>Ansicht J. Weber, 21:14</span><span>Ansicht J. Weber, 21:14</span><span>Ansicht J. Weber, 21:14</span><span>Ansicht J. Weber, 21:14</span><span>Ansicht J. Weber, 21:14</span><span>Ansicht J. Weber, 21:14</span><span>Ansicht J. Weber, 21:14</span></div>
+  <figure class="viewer">
+  <div class="viewer-bar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 3h7l5 5v13H7z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="viewer-file">Drehbuch_Staffel2_Folge03.pdf</span><span class="viewer-pages">1 / 48</span></div>
+  <div class="viewer-page" aria-hidden="true">
+    <p class="sp-head">INT. SCHNITTRAUM. NACHT.</p>
+    <p class="sp-action">Ein enger Raum. Bildschirme flackern. Auf dem Tisch liegen ausgedruckte Fassungen.</p>
+    <p class="sp-char">ANNA</p><p class="sp-line">Zeig mir die letzte Einstellung noch mal.</p><p class="sp-char">SCHNITTASSISTENT</p><p class="sp-line">Die Zeitcodes springen. Wir verlieren Bilder.</p><p class="sp-char">ANNA</p><p class="sp-line">Dann suchen wir sie. Bild für Bild.</p>
+    <p class="viewer-wm">Ansicht: J. Weber, 21:14</p>
   </div>
-  <div class="tag" aria-hidden="true"><span class="dot"></span>Freigegeben für 3 Personen</div>
-  <figcaption class="sr">Beispiel: Eine Drehbuchseite, über der Name und Uhrzeit der Person liegen, die sie gerade ansieht.</figcaption>
+  <ul class="viewer-status" aria-hidden="true"><li>Wasserzeichen aktiv</li><li>Unschärfe ohne Fokus</li><li>Download deaktiviert</li></ul>
+  <figcaption class="sr">Beispiel: eine Drehbuchseite im Viewer von Paneroom. Über der Seite stehen Name und Uhrzeit der Person, die sie liest.</figcaption>
 </figure>
+</div></section>
+
+<section class="section features-section"><div class="wrap">
+  <h2 class="sr">So soll Paneroom arbeiten</h2>
+  <ul class="features"><li class="feature"><span class="feature-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.2 4.4 1.7 5 4.8"/></svg></span><div><h3>Eigener Zugang je Person</h3><p>Jede eingeladene Person bekommt ihren eigenen Link. Du beendest ihn mit einem Klick, die anderen merken nichts davon.</p></div></li><li class="feature"><span class="feature-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><path d="M7.5 17.5l9-3.5"/></svg></span><div><h3>Wasserzeichen mit Namen</h3><p>Name und Uhrzeit liegen auf jeder Seite. Taucht ein Foto davon auf, ist klar, aus wessen Ansicht es stammt.</p></div></li><li class="feature"><span class="feature-icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>Zugriff ist sichtbar</h3><p>Du siehst, wer welche Datei wann geöffnet hat und wie lange.</p></div></li></ul>
+  <p class="note">So soll die erste Version arbeiten. Wasserzeichen und Unschärfe laufen schon in der Demo.</p>
 </div></section>
 
 <section class="section"><div class="wrap narrow">
@@ -64,12 +72,7 @@
   <p class="lead">Wer ein Drehbuch per Mail oder Cloud-Link verschickt, gibt die Kontrolle ab. Die Datei lässt sich kopieren, weiterleiten und nicht mehr zurückholen. Paneroom dreht das um. Inhalte bleiben im Raum, und jede Ansicht ist einer Person zugeordnet.</p>
 </div></section>
 
-<section class="section"><div class="wrap">
-  <h2>Drei Grundsätze</h2>
-  <ul class="cards"><li class="card"><h3>Gemeinsam ansehen</h3><p>Inhalte öffnen sich für die Personen, die du einlädst. In privaten Räumen erst, wenn alle Beteiligten zustimmen.</p></li><li class="card"><h3>Jeder löscht selbst</h3><p>Jede beteiligte Person behält ihr eigenes Löschrecht und muss niemanden fragen.</p></li><li class="card"><h3>Zugriff ist sichtbar</h3><p>Jede Ansicht trägt Name und Uhrzeit. Du siehst, wer welchen Inhalt geöffnet hat.</p></li></ul>
-</div></section>
-
-<section class="section alt"><div class="wrap">
+<section class="section alt" id="use-cases"><div class="wrap">
   <h2>Wofür Paneroom gedacht ist</h2>
   <div class="areas">
     <article class="area feature">
@@ -105,11 +108,11 @@
 
 <section class="section"><div class="wrap">
   <h2>Häufige Fragen</h2>
-  <div class="faq"><div class="qa"><h3>Was ist Paneroom?</h3><p>Paneroom ist ein Raum zum Teilen vertraulicher Dateien. Eingeladene Personen sehen Drehbücher, Entwürfe oder Fotos an, bekommen aber keine Datei, die sie weiterleiten könnten.</p></div><div class="qa"><h3>Kann Paneroom Screenshots verhindern?</h3><p>Nein, nicht vollständig. Eine Webseite kann Screenshots nicht verhindern. Apps können sie auf Android sperren und auf dem iPhone erkennen. Gegen das Abfilmen mit einem zweiten Gerät hilft nur das Wasserzeichen, das die Quelle zeigt.</p></div><div class="qa"><h3>Wo werden Daten gespeichert?</h3><p>Heute nirgends außer in deinem Browser, denn die Demo hat keinen Server. Für die App sind Server in der EU geplant, vorgesehen ist Frankfurt am Main.</p></div><div class="qa"><h3>Ist Paneroom schon verfügbar?</h3><p>Noch nicht als App. Öffentlich sind die Demo im Browser und der Quellcode. Für Filmproduktionen und Agenturen suchen wir Pilotprojekte.</p></div></div>
+  <div class="faq"><div class="qa"><h3>Was ist Paneroom?</h3><p>Paneroom ist ein Raum zum Teilen vertraulicher Dateien. Eingeladene Personen sehen Drehbücher, Entwürfe oder Fotos an, bekommen aber keine Datei, die sie weiterleiten könnten.</p></div><div class="qa"><h3>Kann Paneroom Screenshots verhindern?</h3><p>Nein, nicht vollständig. Eine Webseite kann Screenshots nicht verhindern. Apps können sie auf Android sperren und auf dem iPhone erkennen. Gegen das Abfilmen mit einem zweiten Gerät hilft nur das Wasserzeichen, das die Quelle zeigt.</p></div><div class="qa"><h3>Wo werden Daten gespeichert?</h3><p>Heute nirgends außer in deinem Browser, denn die Demo hat keinen Server. Für die App sind Server in der EU geplant, vorgesehen ist Frankfurt am Main.</p></div><div class="qa"><h3>Ist Paneroom schon verfügbar?</h3><p>Noch nicht als App. Öffentlich sind die Demo im Browser und der Quellcode. Wer auf der Warteliste steht, kann die erste Version als Erstes testen.</p></div></div>
   <a class="more" href="../de/faq/">Alle Fragen</a>
 </div></section>
 
-<section class="band dark"><div class="wrap band-inner"><div><h2>Du produzierst Film oder Serie?</h2><p>Wir suchen drei Produktionen, die Paneroom in einem Projekt kostenlos testen. Im Gegenzug wünschen wir uns ehrliches Feedback.</p></div><a class="btn lime" href="../de/contact/">Pilot anfragen</a></div></section>
+<section class="band dark"><div class="wrap band-inner"><div><h2>Du produzierst Film oder Serie?</h2><p>Trag dich auf die Warteliste ein. Die ersten Produktionen testen die erste Version kostenlos und bestimmen mit, was sie können muss.</p></div><a class="btn lime" href="../de/contact/">Auf die Warteliste</a></div></section>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">

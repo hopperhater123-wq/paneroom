@@ -8,5 +8,6 @@ Projekt `paneroom`, Region `eu-central-1`. Alles hier ist so auf dem Server eing
 - `functions/delete-account` löscht Dateien, Räume und das Konto.
 - `tests/rls.sql` 29 Gegenproben der Zeilenregeln mit drei Testpersonen. Läuft in einer Transaktion und hinterlässt nichts.
 
-Offen: Die Erweiterung `pg_net` aus dem Rauchtest und drei Einträge in `signup_attempts` warten auf das Aufräumen
-(`drop extension pg_net; delete from public.signup_attempts;`). Die Einträge verschwinden ohnehin nach zwei Tagen.
+Rauchtest am 5. Dezember 2026: Registrierung, Anmeldung, Upload, Einladung, Freigabe, Öffnen mit Protokoll, Zugang beenden und Konto löschen liefen gegen den echten Server. Danach wurden die Hilfserweiterung `pg_net` und alle Testspuren entfernt.
+
+Hinweise des Supabase-Linters, die so gewollt sind: `accept_invite` ist für angemeldete Personen aufrufbar, denn darüber nimmt man Einladungen an. `signup_attempts` hat keine Regeln für Nutzer, weil nur die Funktion `signup` mit dem Dienstschlüssel darauf zugreift.

@@ -66,7 +66,7 @@ function footer(c) {
   <div class="foot-grid">
     <div class="foot-brand"><a class="brand" href="${c.href("")}"><img src="${c.root}assets/icon.svg" alt="" width="24" height="24">paneroom</a><p>${f.status}</p></div>
     <nav aria-label="${f.areas}"><h2>${f.areas}</h2><ul>${["film-media", "agencies-teams", "private-personal"].map(link).join("")}</ul></nav>
-    <nav aria-label="${f.product}"><h2>${f.product}</h2><ul>${["how-it-works", "security", "faq"].map(link).join("")}<li><a href="${c.root}demo/">${f.demo}</a></li></ul></nav>
+    <nav aria-label="${f.product}"><h2>${f.product}</h2><ul>${["how-it-works", "security", "faq", "roadmap"].map(link).join("")}<li><a href="${c.root}demo/">${f.demo}</a></li></ul></nav>
     <nav aria-label="${f.company}"><h2>${f.company}</h2><ul>${["about", "contact"].map(link).join("")}<li><a href="${cfg.REPO_URL}">${f.source}</a></li></ul></nav>
   </div>
   <div class="foot-legal"><p>${f.license}</p><ul><li><a href="${c.href("imprint")}">${f.imprint}</a></li><li><a href="${c.href("privacy")}">${f.privacy}</a></li></ul></div>

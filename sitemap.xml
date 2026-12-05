@@ -99,6 +99,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://paneroom.com/en/faq/"/>
   </url>
   <url>
+    <loc>https://paneroom.com/de/roadmap/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://paneroom.com/de/roadmap/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paneroom.com/en/roadmap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paneroom.com/en/roadmap/"/>
+  </url>
+  <url>
+    <loc>https://paneroom.com/en/roadmap/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://paneroom.com/de/roadmap/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paneroom.com/en/roadmap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paneroom.com/en/roadmap/"/>
+  </url>
+  <url>
     <loc>https://paneroom.com/de/about/</loc>
     <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://paneroom.com/de/about/"/>

@@ -129,6 +129,7 @@ main:focus{outline:none}
 .alt{background:var(--surface);border-block:1px solid var(--line)}
 .alt + .section:not(.alt){padding-top:clamp(56px,8vw,96px)}
 .page-head{padding:clamp(48px,7vw,88px) 0 clamp(32px,5vw,56px)}
+.page-head + .section{padding-top:clamp(8px,2vw,24px)}
 .page-head h1{font-size:clamp(36px,5.2vw,64px);max-width:18ch}
 
 /* Inhalte in Spalten, ohne Karten-Optik */
@@ -158,6 +159,15 @@ main:focus{outline:none}
   .home .steps li{grid-template-columns:1fr;border-top:2px solid var(--ink);padding-top:18px}
   .home .steps li::before{grid-row:auto;margin-bottom:12px}
 }
+
+/* Roadmap: Meilensteine in fester Reihenfolge, Stand rechts */
+.milestones{list-style:none;margin:24px 0 8px;padding:0;counter-reset:m}
+.milestones li{counter-increment:m;display:grid;grid-template-columns:40px 1fr auto;gap:4px 16px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
+.milestones li::before{content:counter(m);width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:15px}
+.milestones h3{margin:4px 0 4px;font-size:19px}
+.milestones p{margin:0;color:var(--ink-2)}
+.milestones .badge{margin-top:4px;white-space:nowrap}
+@media (max-width:559.98px){.milestones li{grid-template-columns:40px 1fr}.milestones .badge{grid-column:2;justify-self:start}}
 
 /* Fragen */
 .faq{display:grid;gap:0;margin-top:12px}

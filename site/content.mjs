@@ -7,7 +7,7 @@
 //   c.cfg         Inhalte aus config.mjs
 // Regeln für alle Texte: ganze Sätze, aktiv, keine Versprechen, die der Stand nicht hergibt.
 
-export const SLUGS = ["", "film-media", "agencies-teams", "private-personal", "how-it-works", "security", "faq", "about", "contact", "imprint", "privacy"];
+export const SLUGS = ["", "film-media", "agencies-teams", "private-personal", "how-it-works", "security", "faq", "roadmap", "about", "contact", "imprint", "privacy"];
 
 export const UI = {
   de: {
@@ -22,7 +22,7 @@ export const UI = {
       imprint: "Impressum", privacy: "Datenschutz",
       license: "Open Source unter AGPL-3.0",
     },
-    names: { "": "Start", "film-media": "Film & Media", "agencies-teams": "Agenturen & Teams", "private-personal": "Privat & Persönlich", "how-it-works": "So funktioniert es", security: "Sicherheit", faq: "FAQ", about: "Über Paneroom", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz" },
+    names: { "": "Start", "film-media": "Film & Media", "agencies-teams": "Agenturen & Teams", "private-personal": "Privat & Persönlich", "how-it-works": "So funktioniert es", security: "Sicherheit", faq: "FAQ", roadmap: "Roadmap", about: "Über Paneroom", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz" },
     missing: "Angabe fehlt",
     notFound: { title: "Seite nicht gefunden", text: "Diese Adresse gibt es nicht oder nicht mehr.", back: "Zur Startseite" },
   },
@@ -38,7 +38,7 @@ export const UI = {
       imprint: "Legal notice", privacy: "Privacy policy",
       license: "Open source under AGPL-3.0",
     },
-    names: { "": "Home", "film-media": "Film & Media", "agencies-teams": "Agencies & Teams", "private-personal": "Private & Personal", "how-it-works": "How it works", security: "Security", faq: "FAQ", about: "About Paneroom", contact: "Contact", imprint: "Legal notice", privacy: "Privacy policy" },
+    names: { "": "Home", "film-media": "Film & Media", "agencies-teams": "Agencies & Teams", "private-personal": "Private & Personal", "how-it-works": "How it works", security: "Security", faq: "FAQ", roadmap: "Roadmap", about: "About Paneroom", contact: "Contact", imprint: "Legal notice", privacy: "Privacy policy" },
     missing: "Missing",
     notFound: { title: "Page not found", text: "This address does not exist or no longer exists.", back: "Go to the home page" },
   },
@@ -85,6 +85,7 @@ const play = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
 
 const steps = (items) => `<ol class="steps">${items.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("")}</ol>`;
 const cards = (items) => `<ul class="cards">${items.map(([h, p, link]) => `<li class="card"><h3>${h}</h3><p>${p}</p>${link || ""}</li>`).join("")}</ul>`;
+const milestones = (items) => `<ol class="milestones">${items.map(([h, p, st]) => `<li><div><h3>${h}</h3><p>${p}</p></div><span class="badge ${st[0]}">${st[1]}</span></li>`).join("")}</ol>`;
 const faqList = (items) => `<div class="faq">${items.map(([q, a]) => `<div class="qa"><h3>${q}</h3><p>${a}</p></div>`).join("")}</div>`;
 const status = (rows, head) => `<div class="table-wrap"><table class="status"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([a, b, s]) => `<tr><th scope="row">${a}</th><td>${b}</td><td><span class="badge ${s[0]}">${s[1]}</span></td></tr>`).join("")}</tbody></table></div>`;
 
@@ -131,6 +132,7 @@ const faqItems = {
     ["Kann Paneroom Screenshots verhindern?", "Nein, nicht vollständig. Eine Webseite kann Screenshots nicht verhindern. Apps können sie auf Android sperren und auf dem iPhone erkennen. Gegen das Abfilmen mit einem zweiten Gerät hilft nur das Wasserzeichen, das die Quelle zeigt."],
     ["Wo werden Daten gespeichert?", "Heute nirgends außer in deinem Browser, denn die Demo hat keinen Server. Für die App sind Server in der EU geplant, vorgesehen ist Frankfurt am Main."],
     ["Ist Paneroom schon verfügbar?", "Noch nicht als App. Öffentlich sind die Demo im Browser und der Quellcode. Wer auf der Warteliste steht, kann die erste Version als Erstes testen."],
+    ["Was kostet Paneroom?", "Die Preise stehen noch nicht fest. Geplant sind ein kostenloser Tarif und ein Pro-Tarif mit Wasserzeichen. Wer auf der Warteliste steht, erfährt die Preise zuerst."],
     ["Wie kann ich Paneroom testen?", "Öffne die Demo im Browser. Dort spielst du eine Freigabe zwischen zwei Personen durch und legst eigene Dateien ab, die dein Gerät nicht verlassen."],
     ["Wie nehme ich Kontakt auf?", "Über die Kontaktseite. Dort kommst du auf die Warteliste oder stellst eine Frage."],
   ],
@@ -145,6 +147,7 @@ const faqItems = {
     ["Can Paneroom prevent screenshots?", "No, not completely. A website cannot prevent screenshots. Apps can block them on Android and detect them on iPhone. Against filming with a second device, only the watermark helps, because it shows the source."],
     ["Where is data stored?", "Today nowhere except in your browser, because the demo has no server. For the app, servers in the EU are planned, in Frankfurt am Main."],
     ["Is Paneroom available yet?", "Not as an app. The browser demo and the source code are public. People on the waitlist can test the first version first."],
+    ["What does Paneroom cost?", "Prices are not set yet. A free plan and a Pro plan with watermarks are planned. People on the waitlist hear about prices first."],
     ["How can I try Paneroom?", "Open the browser demo. There you play through a shared approval between two people and add your own files, which never leave your device."],
     ["How do I get in touch?", "Through the contact page. There you can join the waitlist or ask a question."],
   ],
@@ -598,6 +601,69 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
     }),
   },
 
+  roadmap: {
+    de: (c) => ({
+      title: "Roadmap: so entsteht Paneroom",
+      description: "Was heute läuft, was als Nächstes gebaut wird und wann Paneroom für Teams und Entwickler offen ist. Drei Phasen, acht Meilensteine.",
+      body: `
+<section class="page-head"><div class="wrap narrow">
+  <h1>Roadmap</h1>
+  <p class="lead">Paneroom entsteht in drei Phasen. Jede beginnt erst, wenn die vorige ihre Bedingung erfüllt. Termine nennen wir, sobald wir sie halten können.</p>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <h2>Phase 1: Paneroom für Produktionen</h2>
+  <p>Am Ende von Phase 1 legt eine Produktion ohne Hilfe einen Raum an, lädt Personen ein und beendet Zugänge wieder.</p>
+  ${milestones([
+    ["Website und Warteliste", "Neue Startseite, Warteliste, ehrlicher Stand auf der Sicherheitsseite.", STATE.de.done],
+    ["Sicherheitsentwurf abschließen", "Schlüssel, Einladung und Widerruf final beschreiben und öffentlich zur Prüfung stellen.", STATE.de.dev],
+    ["Grundgerüst", "Konten, Räume und verschlüsselter Speicher in Frankfurt am Main.", STATE.de.plan],
+    ["Teilen", "Upload, geschützter Viewer mit Wasserzeichen, Einladung per Link.", STATE.de.plan],
+    ["Kontrolle", "Zugriffsprotokoll, Widerruf, Ablaufdatum.", STATE.de.plan],
+    ["Tarife", "Free und Pro, Bezahlung, AGB.", STATE.de.plan],
+    ["Geschlossener Test", "Produktionen von der Warteliste nutzen Paneroom vier Wochen lang echt.", STATE.de.plan],
+    ["Start", "Erst wenn alle Punkte der Abnahme erfüllt sind.", STATE.de.plan],
+  ])}
+</div></section>
+<section class="section alt"><div class="wrap narrow">
+  <h2>Phase 2: Paneroom Business</h2>
+  <p>Beginnt nach dem Start von Phase 1. Teams und Rollen, Organisationen, erweitertes Protokoll, eine öffentliche API mit Webhooks und der private Raum, der sich nur mit Zustimmung aller öffnet.</p>
+  <h2>Phase 3: Paneroom für Entwickler</h2>
+  <p>Beginnt, wenn Geschäftskunden Integrationen verlangen. MCP-Anbindung, SDK, ein einbettbarer Viewer und ein Entwicklerportal.</p>
+</div></section>
+${ctaBand(c, "Willst du mitreden?", "Wer auf der Warteliste steht, testet die erste Version als Erstes und bestimmt mit, was sie können muss.", "Auf die Warteliste")}`,
+    }),
+    en: (c) => ({
+      title: "Roadmap: how Paneroom is built",
+      description: "What runs today, what gets built next and when Paneroom opens to teams and developers. Three phases, eight milestones.",
+      body: `
+<section class="page-head"><div class="wrap narrow">
+  <h1>Roadmap</h1>
+  <p class="lead">Paneroom is built in three phases. Each starts only once the previous one meets its condition. We will name dates as soon as we can keep them.</p>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <h2>Phase 1: Paneroom for productions</h2>
+  <p>By the end of Phase 1, a production creates a space, invites people and ends access again without help.</p>
+  ${milestones([
+    ["Website and waitlist", "New home page, waitlist, an honest status on the security page.", STATE.en.done],
+    ["Finish the security design", "Describe keys, invitations and revocation in full and publish them for review.", STATE.en.dev],
+    ["Foundation", "Accounts, spaces and encrypted storage in Frankfurt am Main.", STATE.en.plan],
+    ["Sharing", "Upload, protected viewer with watermark, invitation by link.", STATE.en.plan],
+    ["Control", "Access log, revocation, expiry dates.", STATE.en.plan],
+    ["Plans", "Free and Pro, payment, terms.", STATE.en.plan],
+    ["Closed test", "Productions from the waitlist use Paneroom for real for four weeks.", STATE.en.plan],
+    ["Launch", "Only once every acceptance criterion is met.", STATE.en.plan],
+  ])}
+</div></section>
+<section class="section alt"><div class="wrap narrow">
+  <h2>Phase 2: Paneroom Business</h2>
+  <p>Starts after Phase 1 launches. Teams and roles, organisations, an extended access log, a public API with webhooks, and the private space that opens only when everyone agrees.</p>
+  <h2>Phase 3: Paneroom for developers</h2>
+  <p>Starts when business customers ask for integrations. MCP connection, SDK, an embeddable viewer and a developer portal.</p>
+</div></section>
+${ctaBand(c, "Want to have a say?", "People on the waitlist test the first version first and help decide what it must do.", "Join the waitlist")}`,
+    }),
+  },
+
   about: {
     de: (c) => ({
       title: "Über Paneroom",
@@ -648,14 +714,15 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
   contact: {
     de: (c) => {
       const m = c.cfg.CONTACT_EMAIL;
-      const mail = (s) => `mailto:${m}?subject=${encodeURIComponent(s)}`;
+      const mail = (s, body = "") => `mailto:${m}?subject=${encodeURIComponent(s)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
+      const form = "Name:\nProduktion oder Firma:\nWas wollt ihr teilen (z. B. Drehbücher, Pitch-Decks):\nMit wie vielen Personen ungefähr:\n";
       const ways = m ? `
   ${cards([
-    ["Warteliste für Produktionen", "Schreib uns kurz, was ihr produziert und welche Unterlagen ihr teilt. Wir melden uns innerhalb von drei Werktagen.", `<a class="btn" href="${mail("Paneroom Warteliste: Produktion")}">Auf die Warteliste</a>`],
+    ["Warteliste für Produktionen", "Schreib uns kurz, was ihr produziert und welche Unterlagen ihr teilt. Wir melden uns innerhalb von drei Werktagen.", `<a class="btn" href="${mail("Paneroom Warteliste: Produktion", form)}">Auf die Warteliste</a>`],
     ["Agenturen und Teams", "Sag uns, welches Material ihr an wen zeigt.", `<a class="btn ghost" href="${mail("Paneroom: Agentur oder Team")}">E-Mail schreiben</a>`],
     ["Alle anderen Fragen", "Presse, Partnerschaften oder Privates.", `<a class="btn ghost" href="${mail("Paneroom: Frage")}">E-Mail schreiben</a>`],
   ])}
-  <p class="note">Deine E-Mail nutzen wir nur, um dir zu antworten. Mehr dazu in der <a href="${c.href("privacy")}">Datenschutzerklärung</a>.</p>` : `
+  <p class="note">Kein Mailprogramm zur Hand? Schreib einfach an <a href="mailto:${m}">${m}</a>. Deine E-Mail nutzen wir nur, um dir zu antworten. Mehr dazu in der <a href="${c.href("privacy")}">Datenschutzerklärung</a>.</p>` : `
   <div class="notice"><p><strong>Die Kontakt-E-Mail wird gerade eingerichtet.</strong> Bis dahin erreichst du uns über GitHub. Dafür brauchst du ein kostenloses GitHub-Konto.</p></div>
   <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Warteliste")}">Anfrage auf GitHub stellen</a></div>
   <p class="note">Anfragen auf GitHub sind öffentlich. Schreib dort keine vertraulichen Details.</p>`;
@@ -675,14 +742,15 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
     },
     en: (c) => {
       const m = c.cfg.CONTACT_EMAIL;
-      const mail = (s) => `mailto:${m}?subject=${encodeURIComponent(s)}`;
+      const mail = (s, body = "") => `mailto:${m}?subject=${encodeURIComponent(s)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
+      const form = "Name:\nProduction or company:\nWhat you want to share (e.g. scripts, pitch decks):\nRoughly how many people:\n";
       const ways = m ? `
   ${cards([
-    ["Waitlist for productions", "Tell us briefly what you produce and which documents you share. We reply within three working days.", `<a class="btn" href="${mail("Paneroom waitlist: production")}">Join the waitlist</a>`],
+    ["Waitlist for productions", "Tell us briefly what you produce and which documents you share. We reply within three working days.", `<a class="btn" href="${mail("Paneroom waitlist: production", form)}">Join the waitlist</a>`],
     ["Agencies and teams", "Tell us what material you show and to whom.", `<a class="btn ghost" href="${mail("Paneroom: agency or team")}">Write an email</a>`],
     ["All other questions", "Press, partnerships or private use.", `<a class="btn ghost" href="${mail("Paneroom: question")}">Write an email</a>`],
   ])}
-  <p class="note">We use your email only to reply. Read more in the <a href="${c.href("privacy")}">privacy policy</a>.</p>` : `
+  <p class="note">No mail app at hand? Just write to <a href="mailto:${m}">${m}</a>. We use your email only to reply. Read more in the <a href="${c.href("privacy")}">privacy policy</a>.</p>` : `
   <div class="notice"><p><strong>The contact email is being set up.</strong> Until then, you can reach us through GitHub. You need a free GitHub account for this.</p></div>
   <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Waitlist")}">Send a request on GitHub</a></div>
   <p class="note">Requests on GitHub are public. Do not share confidential details there.</p>`;
@@ -743,7 +811,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
       description: "Wie Paneroom mit Daten umgeht: keine Cookies, kein Tracking, keine fremden Server. Hosting, Demo und Kontakt.",
       noindex: !c.legalComplete,
       body: `
-<section class="page-head"><div class="wrap narrow"><h1>Datenschutzerklärung</h1>${c.cfg.LEGAL.reviewed ? "" : `<div class="notice warn"><p><strong>Entwurf.</strong> Dieser Text beschreibt die Technik der Website korrekt, ist aber noch nicht rechtlich geprüft.${c.legalComplete ? "" : " Die markierten Angaben fehlen noch."}</p></div>`}</div></section>
+<section class="page-head"><div class="wrap narrow"><h1>Datenschutzerklärung</h1></div></section>
 <section class="section"><div class="wrap narrow legal">
   <h2>Verantwortlich</h2>
   <p>${c.v("name")}, ${c.v("street")}, ${c.v("city")}. E-Mail: ${c.v("email")}</p>
@@ -757,6 +825,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
   <p>Schreibst du uns eine E-Mail, nutzen wir deine Angaben nur, um deine Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b oder f DSGVO. Wir löschen die Nachricht, wenn sie erledigt ist und keine Aufbewahrungspflicht besteht. Anfragen über GitHub sind öffentlich und unterliegen den Regeln von GitHub.</p>
   <h2>Deine Rechte</h2>
   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch nach Art. 15 bis 21 DSGVO. Du kannst dich außerdem bei einer Datenschutzaufsichtsbehörde beschweren.</p>
+  ${c.cfg.LEGAL.reviewed ? "" : `<p class="note">Diese Erklärung beschreibt die Technik dieser Website. Sie wurde noch nicht anwaltlich geprüft. Stand: Dezember 2026.</p>`}
 </div></section>`,
     }),
     en: (c) => ({
@@ -764,7 +833,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
       description: "How Paneroom handles data: no cookies, no tracking, no third-party servers. Hosting, demo and contact.",
       noindex: !c.legalComplete,
       body: `
-<section class="page-head"><div class="wrap narrow"><h1>Privacy policy</h1>${c.cfg.LEGAL.reviewed ? "" : `<div class="notice warn"><p><strong>Draft.</strong> This text describes the website's technology correctly but has not been legally reviewed yet.${c.legalComplete ? "" : " The marked details are still missing."}</p></div>`}<p class="lead">The German version is the binding one.</p></div></section>
+<section class="page-head"><div class="wrap narrow"><h1>Privacy policy</h1><p class="lead">The German version is the binding one.</p></div></section>
 <section class="section"><div class="wrap narrow legal">
   <h2>Controller</h2>
   <p>${c.v("name")}, ${c.v("street")}, ${c.v("city")}. Email: ${c.v("email")}</p>
@@ -778,6 +847,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
   <p>If you email us, we use your details only to answer your request. The legal basis is Art. 6 (1) (b) or (f) GDPR. We delete the message once it is settled and no retention duty applies. Requests through GitHub are public and subject to GitHub's terms.</p>
   <h2>Your rights</h2>
   <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection under Art. 15 to 21 GDPR. You can also lodge a complaint with a data protection supervisory authority.</p>
+  ${c.cfg.LEGAL.reviewed ? "" : `<p class="note">This policy describes the technology of this website. It has not been reviewed by a lawyer yet. As of December 2026.</p>`}
 </div></section>`,
     }),
   },

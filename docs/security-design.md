@@ -1,6 +1,28 @@
-# Sicherheitsentwurf für die erste echte Version
+# Sicherheit von Paneroom: Umsetzung und Entwurf
 
-Stand: 2. Dezember 2026, Entwurf 0.1. Noch nicht umgesetzt und noch nicht geprüft. Kommentare und Einwände bitte als Issue.
+Stand: 5. Dezember 2026. Der Entwurf 0.1 vom 2. Dezember steht weiter unten. Was davon in der öffentlichen Beta umgesetzt ist und wo sie abweicht, steht direkt hier. Nichts davon ist unabhängig geprüft. Kommentare und Einwände bitte per E-Mail an hallo@paneroom.com oder als Issue.
+
+## Umsetzung in der Beta
+
+Code: `app/keys.js` (Schlüssel), `app/app.js` (Abläufe), `supabase/` (Tabellen, Zeilenregeln, Serverfunktionen, Gegenproben).
+
+**Konto.** Aus Passwort und E-Mail leitet der Browser mit PBKDF2-SHA-256 (600 000 Runden, Salz `paneroom-v1|<E-Mail>`) ein Hauptgeheimnis ab. HKDF macht daraus zwei Werte: das Anmeldegeheimnis, das Supabase Auth statt des Passworts bekommt, und einen AES-256-GCM-Schlüssel für den privaten Kontoschlüssel. Jedes Konto hat ein ECDH-Schlüsselpaar (P-256). Der private Teil liegt nur verschlüsselt auf dem Server, gebunden an die Konto-ID. Im Browser ist er nicht exportierbar und lebt nur im Speicher des Tabs. Neu laden heißt neu anmelden. Ein vergessenes Passwort lässt sich nicht zurücksetzen.
+
+**Räume und Dateien.** Jeder Raum und jede Datei hat einen eigenen zufälligen AES-256-GCM-Schlüssel. Raumname, Dateiname und Dateityp sind damit verschlüsselt. Für jede freigegebene Person wird der Schlüssel einzeln verpackt: ECDH mit einem Einmal-Schlüssel, HKDF (Salz: öffentlicher Einmal-Schlüssel), AES-GCM. Jede Verpackung trägt als Zusatzdaten Objekt und Person, zum Beispiel `file key|<Datei>|<Person>`, und lässt sich nicht umhängen.
+
+**Einladen.** Abweichung vom Entwurf: Leser brauchen ein kostenloses Konto. Der Ersteller erzeugt für jede Person einen Link mit 32 zufälligen Bytes im Fragment. Der Server kennt nur den SHA-256-Hash. Wer den Link annimmt, wird als wartend eingetragen. Der Ersteller sieht E-Mail-Adresse und Kontoname und gibt frei. Erst dann verpackt sein Browser Raum- und Dateischlüssel für diese Person. Ein abgefangener Link führt also nicht von allein zu den Dateien.
+
+**Ansehen und Protokoll.** Eingeladene Personen haben keinen Lesezugriff auf den Speicher. Die Serverfunktion `open-file` prüft die Freigabe, schreibt das Öffnen ins Protokoll und gibt einen Link aus, der 60 Sekunden gilt. Die Dauer meldet der Browser beim Schließen, sie ist also eine Angabe des Lesers. Der Viewer legt Name, E-Mail-Adresse und Uhrzeit über die Ansicht, zeigt PDFs nur als Bild ohne Textebene und blendet die Ansicht aus, wenn das Fenster den Fokus verliert.
+
+**Zugang beenden.** Der Ersteller löscht die Mitgliedschaft. Der Server löscht damit alle verpackten Schlüssel dieser Person und gibt ihr keine Dateien mehr aus. Raumschlüssel werden dabei nicht erneuert. Wer früher Zugang hatte, kennt alte Schlüssel, bekommt aber keinen Geheimtext mehr.
+
+**Server.** Supabase in Frankfurt am Main (`eu-central-1`). Zeilenregeln für jede Tabelle, Spaltenrechte für Änderungen, Grenzen je Konto. Die Hilfsfunktionen der Regeln liegen außerhalb der öffentlichen API. `supabase/tests/rls.sql` enthält 29 Gegenproben mit drei Testpersonen.
+
+**Was der Server sieht.** E-Mail-Adresse und Kontoname, öffentliche Schlüssel, Dateigrößen, Zeitpunkte, wer zu welchem Raum gehört, wer wann welche Datei geöffnet hat, und beim Anmelden die IP-Adresse.
+
+**Bekannte Schwächen der Beta.** Die App kommt als Webseite. Wer paneroom.com ausliefert, könnte veränderten Code ausliefern. E-Mail-Adressen werden beim Anlegen nicht bestätigt, darum zeigt die Freigabe die Adresse nur als Hinweis. Ein Wasserzeichen im Browser lässt sich umgehen. Es gibt noch kein Audit.
+
+# Entwurf 0.1 vom 2. Dezember 2026
 
 Dieser Entwurf prüft, ob sich die Anforderungen des MVP vertragen: echte Ende-zu-Ende-Verschlüsselung, PDF und Bilder im Browser, Wasserzeichen mit Namen, kostenlose Leser ohne Konto, Zugriff entziehen und Hosting in der EU. Das Ergebnis vorweg: Es geht, aber mit drei Grenzen, die Paneroom offen sagen muss. Sie stehen im Abschnitt „Grenzen“.
 

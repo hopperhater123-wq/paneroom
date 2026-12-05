@@ -1,7 +1,7 @@
 {
   "name": "paneroom",
   "version": "0.1.0",
-  "description": "Ende-zu-Ende verschlüsselter Tresor zum Ansehen ohne Herausgeben. Prototyp.",
+  "description": "Vertrauliche Dateien zeigen, ohne sie herzugeben. Ende-zu-Ende verschlüsselt, öffentliche Beta.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "private": true,
@@ -11,7 +11,8 @@
     "check": "node site/build.mjs && node site/check.mjs",
     "qa": "python3 site/qa.py",
     "check:domain": "node site/domain-test.mjs",
-    "start": "python3 -m http.server 8080"
+    "start": "python3 -m http.server 8080",
+    "test:app": "python3 test/app_e2e.py"
   },
   "engines": {
     "node": ">=20"

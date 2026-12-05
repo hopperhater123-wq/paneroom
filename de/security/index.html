@@ -36,41 +36,51 @@
     <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu" aria-expanded="false">Menü</button>
     <ul id="menu" class="menu" popover><li><a href="../../de/how-it-works/">Produkt</a></li><li><a href="../../de/#use-cases">Lösungen</a></li><li><a href="../../de/security/" aria-current="page">Sicherheit</a></li><li><a href="../../de/faq/">FAQ</a></li>
       <li class="lang"><a href="../../en/security/" hreflang="en" lang="en" aria-label="Diese Seite auf Englisch">English</a></li>
-      <li class="menu-cta"><a class="btn small" href="../../de/contact/">Auf die Warteliste</a></li>
+      <li class="login"><a href="../../app/">Anmelden</a></li>
+      <li class="menu-cta"><a class="btn small" href="../../app/#/signup">Kostenlos starten</a></li>
     </ul>
   </nav>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="page-head"><div class="wrap narrow">
   <h1>Sicherheit, ehrlich erklärt</h1>
-  <p class="lead">Paneroom ist noch nicht vollständig Ende-zu-Ende verschlüsselt, weil es die App mit Server noch nicht gibt. Diese Seite trennt, was heute läuft, woran gearbeitet wird und was geplant ist.</p>
+  <p class="lead">In der Beta verschlüsselt dein Browser Inhalte, Dateinamen, Raumnamen und die Namen im Wasserzeichen, bevor etwas den Browser verlässt. Unabhängig geprüft ist das noch nicht. Diese Seite trennt, was heute läuft, woran gearbeitet wird und was geplant ist.</p>
 </div></section>
 <section class="section"><div class="wrap">
   <h2>Der Stand im Überblick</h2>
-  <div class="table-wrap"><table class="status"><thead><tr><th scope="col">Baustein</th><th scope="col">Was er tut</th><th scope="col">Stand</th></tr></thead><tbody><tr><th scope="row">Verschlüsselung im Browser</th><td>AES-256-GCM, ein eigener Schlüssel pro Datei. Läuft in der öffentlichen Demo und ist mit 11 Tests geprüft.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Schlüssel in Anteilen</th><td>Der Schlüssel einer Datei wird in so viele Anteile zerlegt, wie Personen zustimmen müssen. Ein Anteil allein öffnet nichts.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Wasserzeichen mit Namen</th><td>In der Demo liegt der Name der Person über jeder Ansicht.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Sicherheitsentwurf für die App</th><td>Schlüssel pro Gerät, Einladung per Link, Zugriff entziehen. Der Entwurf ist öffentlich und wartet auf Prüfung.</td><td><span class="badge dev">In Arbeit</span></td></tr><tr><th scope="row">Konten und Server in der EU</th><td>Der Server soll nur verschlüsselte Dateien speichern. Vorgesehen ist ein Rechenzentrum in Frankfurt am Main.</td><td><span class="badge plan">Geplant</span></td></tr><tr><th scope="row">Zugriffsprotokoll</th><td>Wer wann welche Datei geöffnet hat, ohne dass der Server Inhalte sieht.</td><td><span class="badge plan">Geplant</span></td></tr><tr><th scope="row">Apps für iPhone und Android</th><td>Nur Apps können Screenshots sperren oder erkennen.</td><td><span class="badge plan">Geplant</span></td></tr><tr><th scope="row">Unabhängige Prüfung</th><td>Ein Audit von Protokoll und Code steht noch aus.</td><td><span class="badge plan">Geplant</span></td></tr></tbody></table></div>
+  <div class="table-wrap"><table class="status"><thead><tr><th scope="col">Baustein</th><th scope="col">Was er tut</th><th scope="col">Stand</th></tr></thead><tbody><tr><th scope="row">Verschlüsselung im Browser</th><td>AES-256-GCM, ein eigener Schlüssel pro Datei. Läuft in der App und in der Demo und ist mit 18 Tests geprüft.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Schlüssel je Person</th><td>Jedes Konto hat ein eigenes Schlüsselpaar. Raum- und Dateischlüssel werden für jede freigegebene Person einzeln verpackt. Wird ein Zugang beendet, löscht der Server genau diese Verpackungen.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Passwort bleibt im Browser</th><td>Aus dem Passwort entstehen im Browser zwei Werte: einer zum Anmelden und einer, der den privaten Schlüssel schützt. Das Passwort selbst geht nicht an den Server.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Wasserzeichen mit Namen</th><td>In der App liegen Name, E-Mail-Adresse und Uhrzeit der Person über jeder Ansicht.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Konten und Server in der EU</th><td>Konten, verschlüsselte Dateien und verpackte Schlüssel liegen bei Supabase in Frankfurt am Main.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Zugriffsprotokoll</th><td>Jedes Öffnen durch eine eingeladene Person schreibt der Server mit: wer, welche Datei, wann. Die Dauer meldet der Browser beim Schließen.</td><td><span class="badge done">Umgesetzt</span></td></tr><tr><th scope="row">Schlüssel in Anteilen</th><td>Im privaten Tresor der Demo öffnet sich eine Datei erst, wenn alle Beteiligten ihren Anteil geben. In der App kommt das später.</td><td><span class="badge dev">In Arbeit</span></td></tr><tr><th scope="row">Apps für iPhone und Android</th><td>Nur Apps können Screenshots sperren oder erkennen.</td><td><span class="badge plan">Geplant</span></td></tr><tr><th scope="row">Unabhängige Prüfung</th><td>Ein Audit von Protokoll und Code steht noch aus.</td><td><span class="badge plan">Geplant</span></td></tr></tbody></table></div>
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>Der Grundgedanke</h2>
-  <p>Inhalte sollen nur auf den Geräten der Beteiligten entschlüsselt werden. Der Server soll verschlüsselte Dateien und verschlüsselte Schlüssel speichern, aber keine Inhalte sehen. Jede beteiligte Person behält ihr Löschrecht. Jede Ansicht ist einer Person zugeordnet.</p>
+  <p>Inhalte werden nur auf den Geräten der Beteiligten entschlüsselt. Der Server speichert verschlüsselte Dateien und verpackte Schlüssel und sieht keine Inhalte. Jede Ansicht ist einer Person zugeordnet.</p>
+  <h2>So ist es gebaut</h2>
+  <ul class="plain">
+    <li>Aus deinem Passwort leitet dein Browser mit PBKDF2 (600 000 Runden) und HKDF zwei Werte ab: einen zum Anmelden und einen, der deinen privaten Schlüssel schützt. Das Passwort selbst geht nicht an den Server.</li>
+    <li>Jedes Konto hat ein Schlüsselpaar (ECDH P-256). Jede Datei und jeder Raum hat einen eigenen AES-256-GCM-Schlüssel. Für jede freigegebene Person wird er einzeln verpackt.</li>
+    <li>Eine Einladung ist ein Link mit einem Geheimnis, das nur als Hash auf dem Server liegt. Wer ihn annimmt, bekommt erst Schlüssel, wenn du die Person freigibst.</li>
+    <li>Eingeladene Personen bekommen den Geheimtext nur über eine Serverfunktion, die den Zugang prüft, das Öffnen protokolliert und einen Link ausgibt, der 60 Sekunden gilt.</li>
+  </ul>
   <h2>Daten und Standort</h2>
-  <p>Die Demo hat keinen Server und sendet nichts. Eine Sicherheitsregel im Browser verbietet ihr jeden Netzwerkzugriff. Für die App sind Server in der EU geplant, vorgesehen ist Frankfurt am Main. Auch dann sieht der Server Metadaten, etwa Dateigrößen und Zeitpunkte, aber keine Inhalte und keine Dateinamen.</p>
+  <p>Konten, verschlüsselte Dateien und verpackte Schlüssel liegen bei Supabase in Frankfurt am Main. Der Server sieht Metadaten: E-Mail-Adresse und Kontoname, Dateigrößen, Zeitpunkte, wer zu welchem Raum gehört und wer wann welche Datei geöffnet hat. Inhalte, Dateinamen und Raumnamen sieht er nicht. Die Demo hat keinen Server und sendet nichts.</p>
   <h2>Grenzen, die bleiben</h2>
   <ul class="plain">
     <li>Wer etwas sehen darf, kann es abfilmen. Das Wasserzeichen zeigt die Quelle, verhindert die Aufnahme aber nicht.</li>
     <li>Eine Webseite kann Screenshots nicht verhindern. Apps können sie auf Android sperren und auf dem iPhone erkennen.</li>
     <li>Ein entzogener Zugang wirkt ab diesem Moment. Was jemand vorher gesehen hat, kann er behalten haben.</li>
     <li>Ein Wasserzeichen im Browser lässt sich mit Entwicklerwerkzeugen umgehen. Ein forensisches Wasserzeichen vom Server passt nicht zu Ende-zu-Ende-Verschlüsselung.</li>
+    <li>Die App kommt als Webseite von paneroom.com. Wer diese Seite ausliefert, könnte veränderten Code ausliefern. Der Code ist offen, aber das schützt nicht von allein. Apps und ein Audit sollen das verbessern.</li>
+    <li>Paneroom kann Passwörter nicht zurücksetzen. Ohne Passwort sind Schlüssel und Dateien verloren.</li>
   </ul>
   <h2>Prüfen statt glauben</h2>
-  <p>Der gesamte Code ist offen. Der Sicherheitsentwurf für die App liegt öffentlich zur Prüfung bereit. Sicherheitslücken meldest du bitte per E-Mail und nicht in öffentlichen Issues.</p>
-  <div class="actions"><a class="btn ghost" href="https://github.com/hopperhater123-wq/paneroom/blob/main/docs/security-design.md">Sicherheitsentwurf lesen</a><a class="btn ghost" href="mailto:hallo@paneroom.com?subject=Paneroom%3A%20Sicherheitsl%C3%BCcke">Lücke melden</a></div>
+  <p>Der gesamte Code ist offen, auch die Regeln des Servers und ihre Gegenproben. Sicherheitslücken meldest du bitte per E-Mail und nicht in öffentlichen Issues.</p>
+  <div class="actions"><a class="btn ghost" href="https://github.com/hopperhater123-wq/paneroom/blob/main/docs/security-design.md">Aufbau im Detail lesen</a><a class="btn ghost" href="mailto:hallo@paneroom.com?subject=Paneroom%3A%20Sicherheitsl%C3%BCcke">Lücke melden</a></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">
-    <div class="foot-brand"><a class="brand" href="../../de/"><img src="../../assets/icon.svg" alt="" width="24" height="24">paneroom</a><p>Paneroom ist in Entwicklung. Die Demo im Browser ist öffentlich, die App folgt.</p></div>
+    <div class="foot-brand"><a class="brand" href="../../de/"><img src="../../assets/icon.svg" alt="" width="24" height="24">paneroom</a><p>Paneroom ist eine öffentliche Beta: kostenlos, im Browser, vorerst auf Deutsch.</p></div>
     <nav aria-label="Bereiche"><h2>Bereiche</h2><ul><li><a href="../../de/film-media/">Film & Media</a></li><li><a href="../../de/agencies-teams/">Agenturen & Teams</a></li><li><a href="../../de/private-personal/">Privat & Persönlich</a></li></ul></nav>
-    <nav aria-label="Produkt"><h2>Produkt</h2><ul><li><a href="../../de/how-it-works/">So funktioniert es</a></li><li><a href="../../de/security/">Sicherheit</a></li><li><a href="../../de/faq/">FAQ</a></li><li><a href="../../de/roadmap/">Roadmap</a></li><li><a href="../../demo/">Demo im Browser</a></li></ul></nav>
+    <nav aria-label="Produkt"><h2>Produkt</h2><ul><li><a href="../../de/how-it-works/">So funktioniert es</a></li><li><a href="../../de/security/">Sicherheit</a></li><li><a href="../../de/faq/">FAQ</a></li><li><a href="../../de/roadmap/">Roadmap</a></li><li><a href="../../demo/">Demo im Browser</a></li><li><a href="../../app/">Zur App</a></li></ul></nav>
     <nav aria-label="Paneroom"><h2>Paneroom</h2><ul><li><a href="../../de/about/">Über Paneroom</a></li><li><a href="../../de/contact/">Kontakt</a></li><li><a href="https://github.com/hopperhater123-wq/paneroom">Quellcode auf GitHub</a></li></ul></nav>
   </div>
   <div class="foot-legal"><p>Open Source unter AGPL-3.0</p><ul><li><a href="../../de/imprint/">Impressum</a></li><li><a href="../../de/privacy/">Datenschutz</a></li></ul></div>

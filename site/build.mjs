@@ -53,7 +53,8 @@ function header(c, slug) {
     <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu" aria-expanded="false">${ui.menu}</button>
     <ul id="menu" class="menu" popover>${items}
       <li class="lang"><a href="${other}" hreflang="${ui.other}" lang="${ui.other}" aria-label="${ui.switchLabel}">${ui.otherName}</a></li>
-      <li class="menu-cta"><a class="btn small" href="${c.href("contact")}"${slug === "contact" ? ' aria-current="page"' : ""}>${ui.cta}</a></li>
+      <li class="login"><a href="${c.root}app/">${ui.login}</a></li>
+      <li class="menu-cta"><a class="btn small" href="${c.root}app/#/signup">${ui.cta}</a></li>
     </ul>
   </nav>
 </div></header>`;
@@ -66,7 +67,7 @@ function footer(c) {
   <div class="foot-grid">
     <div class="foot-brand"><a class="brand" href="${c.href("")}"><img src="${c.root}assets/icon.svg" alt="" width="24" height="24">paneroom</a><p>${f.status}</p></div>
     <nav aria-label="${f.areas}"><h2>${f.areas}</h2><ul>${["film-media", "agencies-teams", "private-personal"].map(link).join("")}</ul></nav>
-    <nav aria-label="${f.product}"><h2>${f.product}</h2><ul>${["how-it-works", "security", "faq", "roadmap"].map(link).join("")}<li><a href="${c.root}demo/">${f.demo}</a></li></ul></nav>
+    <nav aria-label="${f.product}"><h2>${f.product}</h2><ul>${["how-it-works", "security", "faq", "roadmap"].map(link).join("")}<li><a href="${c.root}demo/">${f.demo}</a></li><li><a href="${c.root}app/">${f.app}</a></li></ul></nav>
     <nav aria-label="${f.company}"><h2>${f.company}</h2><ul>${["about", "contact"].map(link).join("")}<li><a href="${cfg.REPO_URL}">${f.source}</a></li></ul></nav>
   </div>
   <div class="foot-legal"><p>${f.license}</p><ul><li><a href="${c.href("imprint")}">${f.imprint}</a></li><li><a href="${c.href("privacy")}">${f.privacy}</a></li></ul></div>

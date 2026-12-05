@@ -14,9 +14,9 @@ export const UI = {
     lang: "de", locale: "de_DE", other: "en", otherName: "English", switchLabel: "Diese Seite auf Englisch",
     skip: "Zum Inhalt springen", menu: "Menü", home: "Paneroom Startseite",
     nav: { "how-it-works": "Produkt", "#use-cases": "Lösungen", security: "Sicherheit", faq: "FAQ" },
-    cta: "Auf die Warteliste",
+    cta: "Kostenlos starten", login: "Anmelden",
     footer: {
-      status: "Paneroom ist in Entwicklung. Die Demo im Browser ist öffentlich, die App folgt.",
+      status: "Paneroom ist eine öffentliche Beta: kostenlos, im Browser, vorerst auf Deutsch.", app: "Zur App",
       product: "Produkt", areas: "Bereiche", company: "Paneroom", legal: "Rechtliches",
       demo: "Demo im Browser", source: "Quellcode auf GitHub",
       imprint: "Impressum", privacy: "Datenschutz",
@@ -30,9 +30,9 @@ export const UI = {
     lang: "en", locale: "en_GB", other: "de", otherName: "Deutsch", switchLabel: "This page in German",
     skip: "Skip to content", menu: "Menu", home: "Paneroom home",
     nav: { "how-it-works": "Product", "#use-cases": "Use cases", security: "Security", faq: "FAQ" },
-    cta: "Join the waitlist",
+    cta: "Start free", login: "Sign in",
     footer: {
-      status: "Paneroom is in development. The browser demo is public, the app comes next.",
+      status: "Paneroom is a public beta: free, in your browser, in German for now.", app: "Open the app",
       product: "Product", areas: "Use cases", company: "Paneroom", legal: "Legal",
       demo: "Browser demo", source: "Source code on GitHub",
       imprint: "Legal notice", privacy: "Privacy policy",
@@ -92,7 +92,8 @@ const status = (rows, head) => `<div class="table-wrap"><table class="status"><t
 // Sicherheitslücken gehen per E-Mail ein; ohne Adresse bleibt nur die Sicherheitsrichtlinie auf GitHub
 const reportHref = (c, subject) => c.cfg.CONTACT_EMAIL ? `mailto:${c.cfg.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}` : `${c.cfg.REPO_URL}/security`;
 
-const ctaBand = (c, h, p, btn) => `<section class="band dark"><div class="wrap band-inner"><div><h2>${h}</h2><p>${p}</p></div><a class="btn lime" href="${c.href("contact")}">${btn}</a></div></section>`;
+const ctaBand = (c, h, p, btn, href = c.href("contact")) => `<section class="band dark"><div class="wrap band-inner"><div><h2>${h}</h2><p>${p}</p></div><a class="btn lime" href="${href}">${btn}</a></div></section>`;
+const appStart = (c) => `${c.root}app/#/signup`;
 
 // Gemeinsame Fakten zum Stand, damit beide Sprachen dasselbe sagen
 const STATE = {
@@ -102,22 +103,24 @@ const STATE = {
 
 const securityRows = {
   de: [
-    ["Verschlüsselung im Browser", "AES-256-GCM, ein eigener Schlüssel pro Datei. Läuft in der öffentlichen Demo und ist mit 11 Tests geprüft.", STATE.de.done],
-    ["Schlüssel in Anteilen", "Der Schlüssel einer Datei wird in so viele Anteile zerlegt, wie Personen zustimmen müssen. Ein Anteil allein öffnet nichts.", STATE.de.done],
-    ["Wasserzeichen mit Namen", "In der Demo liegt der Name der Person über jeder Ansicht.", STATE.de.done],
-    ["Sicherheitsentwurf für die App", "Schlüssel pro Gerät, Einladung per Link, Zugriff entziehen. Der Entwurf ist öffentlich und wartet auf Prüfung.", STATE.de.dev],
-    ["Konten und Server in der EU", "Der Server soll nur verschlüsselte Dateien speichern. Vorgesehen ist ein Rechenzentrum in Frankfurt am Main.", STATE.de.plan],
-    ["Zugriffsprotokoll", "Wer wann welche Datei geöffnet hat, ohne dass der Server Inhalte sieht.", STATE.de.plan],
+    ["Verschlüsselung im Browser", "AES-256-GCM, ein eigener Schlüssel pro Datei. Läuft in der App und in der Demo und ist mit 18 Tests geprüft.", STATE.de.done],
+    ["Schlüssel je Person", "Jedes Konto hat ein eigenes Schlüsselpaar. Raum- und Dateischlüssel werden für jede freigegebene Person einzeln verpackt. Wird ein Zugang beendet, löscht der Server genau diese Verpackungen.", STATE.de.done],
+    ["Passwort bleibt im Browser", "Aus dem Passwort entstehen im Browser zwei Werte: einer zum Anmelden und einer, der den privaten Schlüssel schützt. Das Passwort selbst geht nicht an den Server.", STATE.de.done],
+    ["Wasserzeichen mit Namen", "In der App liegen Name, E-Mail-Adresse und Uhrzeit der Person über jeder Ansicht.", STATE.de.done],
+    ["Konten und Server in der EU", "Konten, verschlüsselte Dateien und verpackte Schlüssel liegen bei Supabase in Frankfurt am Main.", STATE.de.done],
+    ["Zugriffsprotokoll", "Jedes Öffnen durch eine eingeladene Person schreibt der Server mit: wer, welche Datei, wann. Die Dauer meldet der Browser beim Schließen.", STATE.de.done],
+    ["Schlüssel in Anteilen", "Im privaten Tresor der Demo öffnet sich eine Datei erst, wenn alle Beteiligten ihren Anteil geben. In der App kommt das später.", STATE.de.dev],
     ["Apps für iPhone und Android", "Nur Apps können Screenshots sperren oder erkennen.", STATE.de.plan],
     ["Unabhängige Prüfung", "Ein Audit von Protokoll und Code steht noch aus.", STATE.de.plan],
   ],
   en: [
-    ["Encryption in the browser", "AES-256-GCM with its own key for every file. It runs in the public demo and is covered by 11 tests.", STATE.en.done],
-    ["Keys split into shares", "A file's key is split into as many shares as there are people who must agree. One share alone opens nothing.", STATE.en.done],
-    ["Watermark with the viewer's name", "In the demo, the viewer's name lies over every view.", STATE.en.done],
-    ["Security design for the app", "Keys per device, invitations by link, revoking access. The design is public and awaits review.", STATE.en.dev],
-    ["Accounts and servers in the EU", "The server is meant to store encrypted files only. The plan is a data centre in Frankfurt am Main.", STATE.en.plan],
-    ["Access log", "Who opened which file and when, without the server seeing any content.", STATE.en.plan],
+    ["Encryption in the browser", "AES-256-GCM with its own key for every file. It runs in the app and in the demo and is covered by 18 tests.", STATE.en.done],
+    ["Keys per person", "Every account has its own key pair. Space and file keys are wrapped separately for every approved person. When access ends, the server deletes exactly those wrapped keys.", STATE.en.done],
+    ["Your password stays in the browser", "The browser derives two values from your password: one to sign in and one that protects your private key. The password itself never goes to the server.", STATE.en.done],
+    ["Watermark with the viewer's name", "In the app, the person's name, email address and the time lie over every view.", STATE.en.done],
+    ["Accounts and servers in the EU", "Accounts, encrypted files and wrapped keys are stored with Supabase in Frankfurt am Main.", STATE.en.done],
+    ["Access log", "Every time an invited person opens a file, the server records who, which file and when. The browser reports the duration on closing.", STATE.en.done],
+    ["Keys split into shares", "In the private vault of the demo, a file only opens once everyone involved gives their share. This comes to the app later.", STATE.en.dev],
     ["Apps for iPhone and Android", "Only apps can block or detect screenshots.", STATE.en.plan],
     ["Independent review", "An audit of the protocol and the code is still to come.", STATE.en.plan],
   ],
@@ -127,32 +130,34 @@ const faqItems = {
   de: [
     ["Was ist Paneroom?", "Paneroom ist ein Raum zum Teilen vertraulicher Dateien. Eingeladene Personen sehen Drehbücher, Entwürfe oder Fotos an, bekommen aber keine Datei, die sie weiterleiten könnten."],
     ["Für wen ist Paneroom gedacht?", "Für kleine Film- und Serienproduktionen, für Agenturen und Teams und für Menschen, die private Erinnerungen bewusst teilen wollen."],
-    ["Wie funktioniert das Teilen?", "Du legst einen Raum an, lädst Dateien hoch und lädst Personen per Link ein. Sie sehen die Dateien im Browser, mit ihrem Namen als Wasserzeichen."],
-    ["Wer kann auf Inhalte zugreifen?", "Nur Personen, die du eingeladen hast. In privaten Räumen kann ein Inhalt zusätzlich erst dann geöffnet werden, wenn alle Beteiligten zustimmen."],
-    ["Wie werden Inhalte geschützt?", "Dateien werden auf dem Gerät verschlüsselt, bevor sie hochgeladen werden. So ist es geplant. In der heutigen Demo läuft die Verschlüsselung bereits, aber nur im Browser und ohne Server."],
-    ["Kann ich einen Zugriff widerrufen?", "Ja, das ist für die App geplant. Ab dem Widerruf liefert der Server der Person nichts mehr aus. Was sie vorher gesehen hat, kann sie sich gemerkt oder abgefilmt haben."],
-    ["Was bedeutet Ende-zu-Ende-Verschlüsselung?", "Nur die Geräte der Beteiligten können Inhalte entschlüsseln. Der Server speichert verschlüsselte Daten und kann sie nicht lesen. Paneroom ist noch nicht vollständig so gebaut, der Sicherheitsentwurf beschreibt den Weg dorthin."],
+    ["Wie funktioniert das Teilen?", "Du legst einen Raum an, lädst Dateien hoch und erstellst für jede Person einen eigenen Einladungslink. Wer ihn öffnet, legt ein kostenloses Konto an, und du gibst die Person frei. Sie sieht die Dateien im Browser, mit ihrem Namen als Wasserzeichen."],
+    ["Wer kann auf Inhalte zugreifen?", "Nur Personen, die du eingeladen und freigegeben hast. Bevor du freigibst, siehst du ihre E-Mail-Adresse. Erst mit der Freigabe bekommen sie Schlüssel."],
+    ["Wie werden Inhalte geschützt?", "Dein Browser verschlüsselt Dateien, Dateinamen, Raumnamen und die Namen im Wasserzeichen, bevor etwas hochgeladen wird. Der Server speichert nur Geheimtext. Er sieht Metadaten wie E-Mail-Adressen, Dateigrößen und Zeitpunkte."],
+    ["Kann ich einen Zugriff widerrufen?", "Ja. Beendest du einen Zugang, löscht der Server die Schlüssel dieser Person und liefert ihr nichts mehr aus. Was sie vorher gesehen hat, kann sie sich gemerkt oder abgefilmt haben."],
+    ["Was bedeutet Ende-zu-Ende-Verschlüsselung?", "Nur die Geräte der Beteiligten können Inhalte entschlüsseln. Der Server speichert verschlüsselte Daten und kann sie nicht lesen. So arbeitet die Beta. Unabhängig geprüft ist das noch nicht, und die App kommt als Webseite, deren Code du dem Server von paneroom.com glauben musst."],
     ["Kann Paneroom Screenshots verhindern?", "Nein, nicht vollständig. Eine Webseite kann Screenshots nicht verhindern. Apps können sie auf Android sperren und auf dem iPhone erkennen. Gegen das Abfilmen mit einem zweiten Gerät hilft nur das Wasserzeichen, das die Quelle zeigt."],
-    ["Wo werden Daten gespeichert?", "Heute nirgends außer in deinem Browser, denn die Demo hat keinen Server. Für die App sind Server in der EU geplant, vorgesehen ist Frankfurt am Main."],
-    ["Ist Paneroom schon verfügbar?", "Noch nicht als App. Öffentlich sind die Demo im Browser und der Quellcode. Wer auf der Warteliste steht, kann die erste Version als Erstes testen."],
-    ["Was kostet Paneroom?", "Die Preise stehen noch nicht fest. Geplant sind ein kostenloser Tarif und ein Pro-Tarif mit Wasserzeichen. Wer auf der Warteliste steht, erfährt die Preise zuerst."],
-    ["Wie kann ich Paneroom testen?", "Öffne die Demo im Browser. Im Projektraum gibst du ein Drehbuch an eine Person, öffnest es mit ihrem Namen als Wasserzeichen und beendest danach ihren Zugang. Im privaten Tresor spielst du eine Freigabe zwischen zwei Personen durch. Eigene Dateien verlassen dein Gerät nicht."],
-    ["Wie nehme ich Kontakt auf?", "Über die Kontaktseite. Dort kommst du auf die Warteliste oder stellst eine Frage."],
+    ["Wo werden Daten gespeichert?", "Bei Supabase in Frankfurt am Main. Dort liegen Konten, verschlüsselte Dateien und verpackte Schlüssel. Die Demo hat keinen Server und speichert nur in deinem Browser."],
+    ["Ist Paneroom schon verfügbar?", "Ja, als öffentliche Beta im Browser, kostenlos und vorerst auf Deutsch. Apps für iPhone und Android kommen später."],
+    ["Was kostet Paneroom?", "In der Beta nichts. Jedes Konto hat bis zu 20 Räume, 40 Dateien und 200 MB, eine Datei darf bis zu 25 MB groß sein. Preise für später stehen noch nicht fest."],
+    ["Wie kann ich Paneroom testen?", "Leg ein kostenloses Konto an oder öffne zuerst die Demo, die ohne Konto läuft. Für einen begleiteten Test mit deiner Produktion schreib uns über die Kontaktseite."],
+    ["Was passiert, wenn ich mein Passwort vergesse?", "Dann sind deine Schlüssel und Dateien verloren. Paneroom kennt dein Passwort nicht und kann es nicht zurücksetzen. Darum steht das beim Anlegen des Kontos ausdrücklich da."],
+    ["Wie nehme ich Kontakt auf?", "Über die Kontaktseite oder per E-Mail an hallo@paneroom.com."],
   ],
   en: [
     ["What is Paneroom?", "Paneroom is a space for sharing confidential files. Invited people view scripts, designs or photos, but they never receive a file they could forward."],
     ["Who is Paneroom for?", "For small film and series productions, for agencies and teams, and for people who want to share private memories with care."],
-    ["How does sharing work?", "You create a space, upload files and invite people by link. They view the files in the browser, with their name as a watermark."],
-    ["Who can access content?", "Only the people you invited. In private spaces, content can also require everyone involved to agree before it opens."],
-    ["How is content protected?", "Files are meant to be encrypted on the device before upload. That is the plan. The current demo already encrypts, but only in the browser and without a server."],
-    ["Can I revoke access?", "Yes, this is planned for the app. From that moment, the server delivers nothing more to that person. What they saw before, they may remember or have filmed."],
-    ["What does end-to-end encryption mean?", "Only the devices of the people involved can decrypt content. The server stores encrypted data and cannot read it. Paneroom is not fully built this way yet. The security design describes how it will be."],
+    ["How does sharing work?", "You create a space, upload files and create a personal invitation link for every person. Whoever opens it creates a free account, and you approve them. They see the files in the browser, with their name as a watermark."],
+    ["Who can access content?", "Only people you invited and approved. Before you approve, you see their email address. Only with your approval do they receive keys."],
+    ["How is content protected?", "Your browser encrypts files, file names, space names and the names in the watermark before anything is uploaded. The server stores ciphertext only. It does see metadata such as email addresses, file sizes and times."],
+    ["Can I revoke access?", "Yes. When you end someone's access, the server deletes that person's keys and delivers nothing more to them. What they saw before, they may remember or have filmed."],
+    ["What does end-to-end encryption mean?", "Only the devices of the people involved can decrypt content. The server stores encrypted data and cannot read it. That is how the beta works. It has not been independently reviewed yet, and the app comes as a website whose code you have to trust the paneroom.com server to deliver unchanged."],
     ["Can Paneroom prevent screenshots?", "No, not completely. A website cannot prevent screenshots. Apps can block them on Android and detect them on iPhone. Against filming with a second device, only the watermark helps, because it shows the source."],
-    ["Where is data stored?", "Today nowhere except in your browser, because the demo has no server. For the app, servers in the EU are planned, in Frankfurt am Main."],
-    ["Is Paneroom available yet?", "Not as an app. The browser demo and the source code are public. People on the waitlist can test the first version first."],
-    ["What does Paneroom cost?", "Prices are not set yet. A free plan and a Pro plan with watermarks are planned. People on the waitlist hear about prices first."],
-    ["How can I try Paneroom?", "Open the browser demo. In the project space, you give a script to one person, open it with their name as a watermark and then end their access. In the private vault, you play through a shared approval between two people. Your own files never leave your device."],
-    ["How do I get in touch?", "Through the contact page. There you can join the waitlist or ask a question."],
+    ["Where is data stored?", "With Supabase in Frankfurt am Main. That is where accounts, encrypted files and wrapped keys are kept. The demo has no server and only stores in your browser."],
+    ["Is Paneroom available yet?", "Yes, as a public beta in the browser, free of charge and in German for now. Apps for iPhone and Android come later."],
+    ["What does Paneroom cost?", "Nothing during the beta. Every account has up to 20 spaces, 40 files and 200 MB, and a single file can be up to 25 MB. Prices for later are not set yet."],
+    ["How can I try Paneroom?", "Create a free account, or open the demo first, which needs no account. For a guided test with your production, write to us through the contact page."],
+    ["What happens if I forget my password?", "Then your keys and files are lost. Paneroom does not know your password and cannot reset it. That is why it is stated clearly when you create your account."],
+    ["How do I get in touch?", "Through the contact page or by email to hallo@paneroom.com."],
   ],
 };
 
@@ -164,11 +169,11 @@ export const PAGES = {
       body: `
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <p class="status-pill">In Entwicklung, Warteliste offen</p>
+    <p class="status-pill">Öffentliche Beta, kostenlos</p>
     <h1>Zeigen, ohne herzugeben.</h1>
     <p class="lead">Drehbücher, Pitch-Decks und Entwürfe zeigen, ohne die Datei herauszugeben. Jede Ansicht trägt den Namen der Person, die liest.</p>
-    <div class="actions"><a class="btn" href="${c.href("contact")}">Auf die Warteliste</a><a class="btn ghost" href="${c.root}demo/">${play}Demo ansehen</a></div>
-    <p class="note">Die App gibt es noch nicht. Die Demo läuft im Browser und sendet keine Daten. Wechsle kurz das Fenster: Die Beispielseite verschwimmt.</p>
+    <div class="actions"><a class="btn" href="${appStart(c)}">Kostenlos starten</a><a class="btn ghost" href="${c.root}demo/">${play}Demo ansehen</a></div>
+    <p class="note">Konto in einer Minute, ohne Zahlungsdaten. Die Verschlüsselung ist noch nicht unabhängig geprüft. Wechsle kurz das Fenster: Die Beispielseite verschwimmt.</p>
   </div>
   ${pane("de")}
 </div></section>
@@ -180,7 +185,7 @@ export const PAGES = {
     ["mark", "Wasserzeichen mit Namen", "Name und Uhrzeit liegen auf jeder Seite. Taucht ein Foto davon auf, ist klar, aus wessen Ansicht es stammt."],
     ["eye", "Zugriff ist sichtbar", "Du siehst, wer welche Datei wann geöffnet hat und wie lange."],
   ])}
-  <p class="note">So soll die erste Version arbeiten. Wasserzeichen, Unschärfe, Protokoll und das Beenden von Zugängen laufen schon in der Demo.</p>
+  <p class="note">So arbeitet die Beta heute. Ohne Konto zeigt es dir die Demo.</p>
 </div></section>
 
 <section class="section"><div class="wrap narrow">
@@ -210,12 +215,12 @@ export const PAGES = {
 </div></section>
 
 <section class="section"><div class="wrap">
-  <h2>So soll es ablaufen</h2>
-  <p class="sub">Die Schritte beschreiben die geplante App. In der Demo kannst du sie heute schon durchspielen.</p>
+  <h2>So läuft es ab</h2>
+  <p class="sub">Fünf Schritte, alle in der Beta. Verschlüsselt wird in deinem Browser.</p>
   ${steps([
     ["Raum anlegen", "Ein Raum pro Projekt oder pro Anlass."],
     ["Dateien hinzufügen", "Dein Gerät verschlüsselt sie vor dem Hochladen."],
-    ["Personen einladen", "Per Link, mit Name. Der Name erscheint später im Wasserzeichen."],
+    ["Personen einladen", "Per Link, mit Name. Du gibst jede Person frei, der Name erscheint im Wasserzeichen."],
     ["Ansehen", "Die Eingeladenen sehen die Inhalte im Browser, ohne Download."],
     ["Zugriff verwalten", "Du siehst, wer was geöffnet hat, und beendest Zugänge mit einem Klick."],
   ])}
@@ -234,7 +239,7 @@ export const PAGES = {
   <a class="more" href="${c.href("faq")}">Alle Fragen</a>
 </div></section>
 
-${ctaBand(c, "Du produzierst Film oder Serie?", "Trag dich auf die Warteliste ein. Die ersten Produktionen testen die erste Version kostenlos und bestimmen mit, was sie können muss.", "Auf die Warteliste")}`,
+${ctaBand(c, "Leg deinen ersten Raum an", "Kostenlos in der Beta, ohne Zahlungsdaten. Produktionen, die Paneroom begleitet testen wollen, schreiben uns über die Kontaktseite.", "Kostenlos starten", appStart(c))}`,
     }),
     en: (c) => ({
       title: "Paneroom: Show confidential files without handing them over",
@@ -242,11 +247,11 @@ ${ctaBand(c, "Du produzierst Film oder Serie?", "Trag dich auf die Warteliste ei
       body: `
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <p class="status-pill">In development, waitlist open</p>
+    <p class="status-pill">Public beta, free</p>
     <h1>Show it without handing it over.</h1>
     <p class="lead">Show scripts, pitch decks and designs without handing over the file. Every view carries the name of the person reading.</p>
-    <div class="actions"><a class="btn" href="${c.href("contact")}">Join the waitlist</a><a class="btn ghost" href="${c.root}demo/">${play}View the demo</a></div>
-    <p class="note">The app does not exist yet. The demo runs in your browser, sends no data and is in German. Switch to another window for a moment: the sample page blurs.</p>
+    <div class="actions"><a class="btn" href="${appStart(c)}">Start free</a><a class="btn ghost" href="${c.root}demo/">${play}View the demo</a></div>
+    <p class="note">An account takes a minute and needs no payment details. The app is in German for now, and the encryption has not been independently audited yet. Switch to another window for a moment: the sample page blurs.</p>
   </div>
   ${pane("en")}
 </div></section>
@@ -258,7 +263,7 @@ ${ctaBand(c, "Du produzierst Film oder Serie?", "Trag dich auf die Warteliste ei
     ["mark", "Watermark with the viewer's name", "Name and time lie on every page. If a photo of it turns up, it is clear whose view it came from."],
     ["eye", "Access is visible", "You see who opened which file, when and for how long."],
   ])}
-  <p class="note">This is how the first version is meant to work. Watermark, blur, access log and ending access already run in the demo.</p>
+  <p class="note">This is how the beta works today. The demo shows it without an account.</p>
 </div></section>
 
 <section class="section"><div class="wrap narrow">
@@ -288,12 +293,12 @@ ${ctaBand(c, "Du produzierst Film oder Serie?", "Trag dich auf die Warteliste ei
 </div></section>
 
 <section class="section"><div class="wrap">
-  <h2>How it is meant to work</h2>
-  <p class="sub">These steps describe the planned app. You can already play them through in the demo.</p>
+  <h2>How it works</h2>
+  <p class="sub">Five steps, all in the beta. Encryption happens in your browser.</p>
   ${steps([
     ["Create a space", "One space per project or occasion."],
     ["Add files", "Your device encrypts them before upload."],
-    ["Invite people", "By link, with a name. The name later appears in the watermark."],
+    ["Invite people", "By link, with a name. You approve every person, and the name appears in the watermark."],
     ["View", "Invited people see the content in the browser, without downloads."],
     ["Manage access", "You see who opened what, and you end access with one click."],
   ])}
@@ -312,21 +317,21 @@ ${ctaBand(c, "Du produzierst Film oder Serie?", "Trag dich auf die Warteliste ei
   <a class="more" href="${c.href("faq")}">All questions</a>
 </div></section>
 
-${ctaBand(c, "Do you produce film or series?", "Join the waitlist. The first productions test the first version free of charge and help decide what it must do.", "Join the waitlist")}`,
+${ctaBand(c, "Create your first space", "Free during the beta, no payment details. Productions that want a guided test can write to us through the contact page.", "Start free", appStart(c))}`,
     }),
   },
 
   "film-media": {
     de: (c) => ({
       title: "Drehbuch sicher teilen: Paneroom für Film & Media",
-      description: "Drehbücher, Pitch-Decks und Produktionsunterlagen an Cast und Crew geben, ohne Download und mit Namen in jeder Ansicht. Warteliste für Produktionen offen.",
+      description: "Drehbücher, Pitch-Decks und Produktionsunterlagen an Cast und Crew geben, ohne Download und mit Namen in jeder Ansicht. Öffentliche Beta, kostenlos.",
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>Das Drehbuch geht raus. Die Datei bleibt bei dir.</h1>
   <p class="lead">Paneroom ist für kleine Film- und Serienproduktionen gedacht, denen Studio-Lösungen zu groß und zu teuer sind. Cast, Crew und Geldgeber lesen im Browser. Jede Seite trägt ihren Namen.</p>
 </div></section>
 <section class="section"><div class="wrap">
-  <h2>Wofür Produktionen Paneroom nutzen sollen</h2>
+  <h2>Wofür Produktionen Paneroom nutzen</h2>
   ${cards([
     ["Drehbücher", "Fassungen an Cast und Department-Leitungen geben. Wer liest, sieht seinen Namen und die Uhrzeit auf jeder Seite."],
     ["Pitch-Decks", "Senderinnen, Förderungen und Geldgeber sehen das Deck, können es aber nicht herunterladen."],
@@ -336,25 +341,25 @@ ${ctaBand(c, "Do you produce film or series?", "Join the waitlist. The first pro
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>Was Paneroom nicht kann</h2>
-  <p>Paneroom verhindert nicht, dass jemand den Bildschirm abfilmt. Das Wasserzeichen zeigt dann, aus wessen Ansicht das Material stammt. Video-Screener mit DRM bietet Paneroom zum Start nicht an, dafür gibt es spezialisierte Anbieter. Paneroom beginnt mit Dokumenten und Bildern.</p>
+  <p>Paneroom verhindert nicht, dass jemand den Bildschirm abfilmt. Das Wasserzeichen zeigt dann, aus wessen Ansicht das Material stammt. Video-Screener mit DRM bietet Paneroom nicht an, dafür gibt es spezialisierte Anbieter. Paneroom ist für Dokumente und Bilder gebaut. Kurze Videos bis 25 MB gehen auch, aber ohne DRM.</p>
 </div></section>
 <section class="section"><div class="wrap narrow">
   <h2>Stand</h2>
-  <p>Paneroom ist in Entwicklung. Heute gibt es eine öffentliche Demo im Browser und den offenen Quellcode. Für die erste App suchen wir drei Produktionen, die Paneroom in einem Projekt kostenlos testen.</p>
-  <a class="btn ghost" href="${c.root}demo/#projekt">Projektraum in der Demo ausprobieren</a>
+  <p>Paneroom läuft als öffentliche Beta im Browser, kostenlos und noch nicht unabhängig geprüft. Für einen begleiteten Test suchen wir drei Produktionen, die Paneroom in einem echten Projekt nutzen. Wir helfen beim Einrichten und bauen, was fehlt.</p>
+  <div class="actions"><a class="btn" href="${appStart(c)}">Kostenlos starten</a><a class="btn ghost" href="${c.root}demo/#projekt">Projektraum in der Demo ansehen</a></div>
 </div></section>
-${ctaBand(c, "Auf die Warteliste für Produktionen", "Die ersten Produktionen testen die erste Version kostenlos, mit direktem Draht zum Entwickler. Wir wollen wissen, was im Alltag einer Produktion wirklich gebraucht wird.", "Auf die Warteliste")}`,
+${ctaBand(c, "Begleiteter Test für Produktionen", "Wir richten Paneroom mit euch ein, mit direktem Draht zum Entwickler, und bauen, was im Alltag einer Produktion fehlt. Kostenlos.", "Kontakt aufnehmen")}`,
     }),
     en: (c) => ({
       title: "Share scripts securely: Paneroom for Film & Media",
-      description: "Give scripts, pitch decks and production documents to cast and crew without downloads and with a name on every view. Waitlist for productions open.",
+      description: "Give scripts, pitch decks and production documents to cast and crew without downloads and with a name on every view. Public beta, free.",
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>The script goes out. The file stays with you.</h1>
   <p class="lead">Paneroom is meant for small film and series productions for which studio tools are too big and too expensive. Cast, crew and financiers read in the browser. Every page carries their name.</p>
 </div></section>
 <section class="section"><div class="wrap">
-  <h2>What productions are meant to use Paneroom for</h2>
+  <h2>What productions use Paneroom for</h2>
   ${cards([
     ["Scripts", "Send drafts to cast and heads of department. Readers see their name and the time on every page."],
     ["Pitch decks", "Broadcasters, funds and financiers view the deck but cannot download it."],
@@ -364,63 +369,63 @@ ${ctaBand(c, "Auf die Warteliste für Produktionen", "Die ersten Produktionen te
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>What Paneroom cannot do</h2>
-  <p>Paneroom does not stop anyone from filming the screen. The watermark then shows whose view the material came from. Paneroom does not offer video screeners with DRM at launch, as specialised providers cover that. Paneroom starts with documents and images.</p>
+  <p>Paneroom does not stop anyone from filming the screen. The watermark then shows whose view the material came from. Paneroom does not offer video screeners with DRM, as specialised providers cover that. Paneroom is built for documents and images. Short videos up to 25 MB work too, but without DRM.</p>
 </div></section>
 <section class="section"><div class="wrap narrow">
   <h2>Status</h2>
-  <p>Paneroom is in development. Today there is a public browser demo and open source code. For the first app, we are looking for three productions to test Paneroom free of charge on one project.</p>
-  <a class="btn ghost" href="${c.root}demo/#projekt">Try the project space in the demo</a>
+  <p>Paneroom runs as a public beta in the browser, free of charge and not yet independently audited. The app is in German for now. For a guided test, we are looking for three productions to use Paneroom on a real project. We help with the setup and build what is missing.</p>
+  <div class="actions"><a class="btn" href="${appStart(c)}">Start free</a><a class="btn ghost" href="${c.root}demo/#projekt">See the project space in the demo</a></div>
 </div></section>
-${ctaBand(c, "Join the waitlist for productions", "The first productions test the first version free of charge, with a direct line to the developer. We want to learn what a production really needs day to day.", "Join the waitlist")}`,
+${ctaBand(c, "Guided test for productions", "We set up Paneroom with you, with a direct line to the developer, and build what a production needs day to day. Free of charge.", "Get in touch")}`,
     }),
   },
 
   "agencies-teams": {
     de: (c) => ({
       title: "Entwürfe sicher freigeben: Paneroom für Agenturen & Teams",
-      description: "Designentwürfe, Präsentationen und Kundenmaterial kontrolliert zeigen. Eigener Zugang pro Person, Wasserzeichen mit Namen, Zugang mit Ablaufdatum.",
+      description: "Designentwürfe, Präsentationen und Kundenmaterial kontrolliert zeigen. Eigener Zugang pro Person, Wasserzeichen mit Namen, Zugang, den du jederzeit beendest.",
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>Entwürfe zeigen, bevor sie öffentlich sind.</h1>
   <p class="lead">Agenturen und Teams zeigen Kunden Kampagnen, Designs und Präsentationen vor dem Launch. Mit Paneroom bekommt jede Person einen eigenen Zugang. Eine Datei zum Weiterleiten bekommt niemand.</p>
 </div></section>
 <section class="section"><div class="wrap">
-  <h2>Wofür Teams Paneroom nutzen sollen</h2>
+  <h2>Wofür Teams Paneroom nutzen</h2>
   ${cards([
     ["Vertrauliche Kundenprojekte", "Material für einen Launch bleibt im Raum, bis der Kunde ihn freigibt."],
     ["Designentwürfe und Präsentationen", "Kunden sehen Entwürfe in voller Qualität, mit ihrem Namen als Wasserzeichen."],
     ["Gemeinsam prüfen", "Mehrere Personen sehen dieselbe Fassung. Du weißt, wer sie geöffnet hat."],
-    ["Zugang mit Ende", "Nach der Präsentation oder dem Launch endet der Zugang. Oder sofort, mit einem Klick."],
+    ["Zugang mit Ende", "Nach der Präsentation oder dem Launch beendest du den Zugang mit einem Klick."],
   ])}
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>Was Paneroom nicht ersetzt</h2>
   <p>Paneroom ist kein Werkzeug für Kommentare und Freigabeschleifen. Es schützt, was du zeigst. Kommentare und Versionen bleiben vorerst in den Werkzeugen, die dein Team schon nutzt.</p>
 </div></section>
-${ctaBand(c, "Interesse für dein Team?", "Schreib uns, welche Art Material ihr zeigt und an wen. Agenturen kommen nach den ersten Filmproduktionen dran.", "Kontakt aufnehmen")}`,
+${ctaBand(c, "Probier es mit deinem Team aus", "Leg einen Raum an und lade dein Team per Link ein. Kostenlos in der Beta.", "Kostenlos starten", appStart(c))}`,
     }),
     en: (c) => ({
       title: "Share designs securely: Paneroom for Agencies & Teams",
-      description: "Show design drafts, presentations and client material under control. Individual access per person, watermark with the viewer's name, access with an end date.",
+      description: "Show design drafts, presentations and client material under control. Individual access per person, watermark with the viewer's name, access you can end at any time.",
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>Show designs before they are public.</h1>
   <p class="lead">Agencies and teams show clients campaigns, designs and presentations before launch. With Paneroom, every person gets their own access. Nobody receives a file to forward.</p>
 </div></section>
 <section class="section"><div class="wrap">
-  <h2>What teams are meant to use Paneroom for</h2>
+  <h2>What teams use Paneroom for</h2>
   ${cards([
     ["Confidential client projects", "Launch material stays in the space until the client releases it."],
     ["Designs and presentations", "Clients see drafts in full quality, with their name as a watermark."],
     ["Review together", "Several people see the same version. You know who opened it."],
-    ["Access with an end", "After the presentation or the launch, access ends. Or right away, with one click."],
+    ["Access with an end", "After the presentation or the launch, you end access with one click."],
   ])}
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>What Paneroom does not replace</h2>
   <p>Paneroom is not a tool for comments and approval rounds. It protects what you show. For now, comments and versions stay in the tools your team already uses.</p>
 </div></section>
-${ctaBand(c, "Interested for your team?", "Tell us what kind of material you show and to whom. Agencies are next after the first film productions.", "Get in touch")}`,
+${ctaBand(c, "Try it with your team", "Create a space and invite your team by link. Free during the beta, in German for now.", "Start free", appStart(c))}`,
     }),
   },
 
@@ -448,7 +453,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
 </div></section>
 <section class="section"><div class="wrap narrow">
   <h2>Ausprobieren</h2>
-  <p>Im privaten Tresor der Demo spielst du eine Freigabe zwischen zwei Personen durch. Alles bleibt in deinem Browser.</p>
+  <p>In der App kannst du heute schon Räume für Fotos und Videos anlegen und Personen einladen, mit ihrem Namen im Wasserzeichen. Dass ein Inhalt erst aufgeht, wenn alle zustimmen, gibt es bisher nur im privaten Tresor der Demo.</p>
   <a class="btn ghost" href="${c.root}demo/#privat">Privaten Tresor ausprobieren</a>
 </div></section>`,
     }),
@@ -475,7 +480,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
 </div></section>
 <section class="section"><div class="wrap narrow">
   <h2>Try it</h2>
-  <p>In the private vault of the demo, you play through a shared approval between two people. Everything stays in your browser. The demo is in German.</p>
+  <p>In the app, you can already create spaces for photos and videos and invite people, with their name in the watermark. Content that only opens once everyone agrees exists only in the private vault of the demo so far. Both are in German for now.</p>
   <a class="btn ghost" href="${c.root}demo/#privat">Try the private vault</a>
 </div></section>`,
     }),
@@ -484,50 +489,50 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
   "how-it-works": {
     de: (c) => ({
       title: "So funktioniert Paneroom",
-      description: "Raum anlegen, Dateien hinzufügen, Personen einladen, ansehen, Zugriff verwalten. Was davon heute in der Demo läuft und was für die App geplant ist.",
+      description: "Raum anlegen, Dateien verschlüsselt hochladen, Personen per Link einladen und freigeben, ansehen mit Namen im Wasserzeichen, Zugang beenden.",
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>So funktioniert Paneroom</h1>
-  <p class="lead">Fünf Schritte vom Raum bis zum beendeten Zugang. Zu jedem Schritt steht, ob er heute in der Demo läuft oder für die App geplant ist.</p>
+  <p class="lead">Fünf Schritte vom Raum bis zum beendeten Zugang. Alle laufen heute in der Beta. Verschlüsselt und entschlüsselt wird nur in den Browsern der Beteiligten.</p>
 </div></section>
 <section class="section"><div class="wrap">
   <h2 class="sr">Die fünf Schritte</h2>
   ${steps([
-    ["Raum anlegen", "Du legst einen Raum für ein Projekt oder einen Anlass an. Heute: In der Demo gibt es zwei fertige Beispielräume, einen Projektraum und einen privaten Tresor. Geplant: eigene Räume mit Konto."],
-    ["Dateien hinzufügen", "Dein Browser verschlüsselt jede Datei mit einem eigenen Schlüssel, bevor sie gespeichert wird. Heute: läuft in der Demo, auch per Ziehen und auf Android aus der Galerie. Geplant: Upload auf einen Server in der EU, der nur verschlüsselte Daten sieht."],
-    ["Personen einladen", "Du lädst Personen per Link ein und gibst ihren Namen an. Heute: In der Demo sind die Personen vorgegeben. Geplant: Einladung per Link, ohne Konto für Lesende."],
-    ["Ansehen", "Eingeladene sehen die Inhalte im Browser, mit ihrem Namen und der Uhrzeit als Wasserzeichen. Verliert das Fenster den Fokus, verschwimmt die Ansicht. Heute: läuft in der Demo."],
-    ["Zugriff verwalten", "Du siehst, wer was geöffnet hat, und beendest Zugänge. Jede beteiligte Person kann löschen. Heute: Protokoll, Zugang beenden und Löschen laufen in der Demo, alles in deinem Browser. Geplant: dasselbe über echte Geräte und einen Server, der keine Inhalte sieht."],
+    ["Raum anlegen", "Du legst einen Raum für ein Projekt oder einen Anlass an. Auch der Name des Raums wird verschlüsselt, bevor er den Browser verlässt."],
+    ["Dateien hinzufügen", "Dein Browser verschlüsselt jede Datei mit einem eigenen Schlüssel und lädt nur den Geheimtext hoch, auf einen Server in Frankfurt am Main. PDF, Bilder, Text, Audio und Video bis 25 MB je Datei."],
+    ["Personen einladen", "Du erstellst für jede Person einen eigenen Link und gibst ihren Namen an. Wer den Link öffnet, legt ein kostenloses Konto an. Du siehst die E-Mail-Adresse und gibst die Person frei. Erst dann bekommt sie Schlüssel."],
+    ["Ansehen", "Freigegebene Personen sehen die Inhalte im Browser, mit ihrem Namen, ihrer E-Mail-Adresse und der Uhrzeit als Wasserzeichen. Verliert das Fenster den Fokus, verschwindet die Ansicht. Einen Download gibt es nicht."],
+    ["Zugriff verwalten", "Im Protokoll siehst du, wer welche Datei wann geöffnet hat und wie lange. Beendest du einen Zugang, löscht der Server die Schlüssel dieser Person. Dateien und Räume löschst du jederzeit."],
   ])}
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>Selbst ausprobieren</h2>
-  <p>Im Projektraum der Demo gibst du als Produktion ein Drehbuch an Jonas, öffnest es als Jonas mit seinem Namen als Wasserzeichen und beendest danach seinen Zugang. Im privaten Tresor gibst du als Lena eine Datei für Tarek frei.</p>
-  <a class="btn" href="${c.root}demo/">Demo öffnen</a>
+  <p>Leg ein kostenloses Konto an, oder spiel den Ablauf zuerst ohne Konto in der Demo durch. Dort gibst du als Produktion ein Drehbuch an Jonas, öffnest es als Jonas und beendest danach seinen Zugang.</p>
+  <div class="actions"><a class="btn" href="${appStart(c)}">Kostenlos starten</a><a class="btn ghost" href="${c.root}demo/">Demo öffnen</a></div>
 </div></section>`,
     }),
     en: (c) => ({
       title: "How Paneroom works",
-      description: "Create a space, add files, invite people, view, manage access. What runs in the demo today and what is planned for the app.",
+      description: "Create a space, upload encrypted files, invite and approve people by link, view with a name in the watermark, end access.",
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>How Paneroom works</h1>
-  <p class="lead">Five steps from creating a space to ending access. Each step says whether it runs in the demo today or is planned for the app.</p>
+  <p class="lead">Five steps from creating a space to ending access. All of them run in the beta today. Encryption and decryption happen only in the browsers of the people involved.</p>
 </div></section>
 <section class="section"><div class="wrap">
   <h2 class="sr">The five steps</h2>
   ${steps([
-    ["Create a space", "You create a space for a project or an occasion. Today: the demo has two ready-made sample spaces, a project space and a private vault. Planned: your own spaces with an account."],
-    ["Add files", "Your browser encrypts every file with its own key before it is stored. Today: runs in the demo, including drag and drop and sharing from the Android gallery. Planned: upload to a server in the EU that only sees encrypted data."],
-    ["Invite people", "You invite people by link and enter their name. Today: the people in the demo are fixed. Planned: invitations by link, with no account needed for readers."],
-    ["View", "Invited people see the content in the browser, with their name and the time as a watermark. When the window loses focus, the view blurs. Today: runs in the demo."],
-    ["Manage access", "You see who opened what, and you end access. Every person involved can delete. Today: access log, ending access and deleting run in the demo, all in your browser. Planned: the same across real devices and a server that sees no content."],
+    ["Create a space", "You create a space for a project or an occasion. Even the name of the space is encrypted before it leaves your browser."],
+    ["Add files", "Your browser encrypts every file with its own key and uploads only the ciphertext, to a server in Frankfurt am Main. PDF, images, text, audio and video up to 25 MB per file."],
+    ["Invite people", "You create a personal link for every person and enter their name. Whoever opens the link creates a free account. You see the email address and approve the person. Only then do they receive keys."],
+    ["View", "Approved people see the content in the browser, with their name, email address and the time as a watermark. When the window loses focus, the view disappears. There is no download."],
+    ["Manage access", "The access log shows who opened which file, when and for how long. When you end someone's access, the server deletes that person's keys. You can delete files and spaces at any time."],
   ])}
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>Try it yourself</h2>
-  <p>In the project space of the demo, you give a script to Jonas as the production, open it as Jonas with his name as a watermark and then end his access. In the private vault, you approve a file for Tarek as Lena. The demo is in German.</p>
-  <a class="btn" href="${c.root}demo/">Open the demo</a>
+  <p>Create a free account, or play through the flow in the demo first, without an account. There you give a script to Jonas as the production, open it as Jonas and then end his access. The app and the demo are in German for now.</p>
+  <div class="actions"><a class="btn" href="${appStart(c)}">Start free</a><a class="btn ghost" href="${c.root}demo/">Open the demo</a></div>
 </div></section>`,
     }),
   },
@@ -539,7 +544,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>Sicherheit, ehrlich erklärt</h1>
-  <p class="lead">Paneroom ist noch nicht vollständig Ende-zu-Ende verschlüsselt, weil es die App mit Server noch nicht gibt. Diese Seite trennt, was heute läuft, woran gearbeitet wird und was geplant ist.</p>
+  <p class="lead">In der Beta verschlüsselt dein Browser Inhalte, Dateinamen, Raumnamen und die Namen im Wasserzeichen, bevor etwas den Browser verlässt. Unabhängig geprüft ist das noch nicht. Diese Seite trennt, was heute läuft, woran gearbeitet wird und was geplant ist.</p>
 </div></section>
 <section class="section"><div class="wrap">
   <h2>Der Stand im Überblick</h2>
@@ -547,19 +552,28 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>Der Grundgedanke</h2>
-  <p>Inhalte sollen nur auf den Geräten der Beteiligten entschlüsselt werden. Der Server soll verschlüsselte Dateien und verschlüsselte Schlüssel speichern, aber keine Inhalte sehen. Jede beteiligte Person behält ihr Löschrecht. Jede Ansicht ist einer Person zugeordnet.</p>
+  <p>Inhalte werden nur auf den Geräten der Beteiligten entschlüsselt. Der Server speichert verschlüsselte Dateien und verpackte Schlüssel und sieht keine Inhalte. Jede Ansicht ist einer Person zugeordnet.</p>
+  <h2>So ist es gebaut</h2>
+  <ul class="plain">
+    <li>Aus deinem Passwort leitet dein Browser mit PBKDF2 (600 000 Runden) und HKDF zwei Werte ab: einen zum Anmelden und einen, der deinen privaten Schlüssel schützt. Das Passwort selbst geht nicht an den Server.</li>
+    <li>Jedes Konto hat ein Schlüsselpaar (ECDH P-256). Jede Datei und jeder Raum hat einen eigenen AES-256-GCM-Schlüssel. Für jede freigegebene Person wird er einzeln verpackt.</li>
+    <li>Eine Einladung ist ein Link mit einem Geheimnis, das nur als Hash auf dem Server liegt. Wer ihn annimmt, bekommt erst Schlüssel, wenn du die Person freigibst.</li>
+    <li>Eingeladene Personen bekommen den Geheimtext nur über eine Serverfunktion, die den Zugang prüft, das Öffnen protokolliert und einen Link ausgibt, der 60 Sekunden gilt.</li>
+  </ul>
   <h2>Daten und Standort</h2>
-  <p>Die Demo hat keinen Server und sendet nichts. Eine Sicherheitsregel im Browser verbietet ihr jeden Netzwerkzugriff. Für die App sind Server in der EU geplant, vorgesehen ist Frankfurt am Main. Auch dann sieht der Server Metadaten, etwa Dateigrößen und Zeitpunkte, aber keine Inhalte und keine Dateinamen.</p>
+  <p>Konten, verschlüsselte Dateien und verpackte Schlüssel liegen bei Supabase in Frankfurt am Main. Der Server sieht Metadaten: E-Mail-Adresse und Kontoname, Dateigrößen, Zeitpunkte, wer zu welchem Raum gehört und wer wann welche Datei geöffnet hat. Inhalte, Dateinamen und Raumnamen sieht er nicht. Die Demo hat keinen Server und sendet nichts.</p>
   <h2>Grenzen, die bleiben</h2>
   <ul class="plain">
     <li>Wer etwas sehen darf, kann es abfilmen. Das Wasserzeichen zeigt die Quelle, verhindert die Aufnahme aber nicht.</li>
     <li>Eine Webseite kann Screenshots nicht verhindern. Apps können sie auf Android sperren und auf dem iPhone erkennen.</li>
     <li>Ein entzogener Zugang wirkt ab diesem Moment. Was jemand vorher gesehen hat, kann er behalten haben.</li>
     <li>Ein Wasserzeichen im Browser lässt sich mit Entwicklerwerkzeugen umgehen. Ein forensisches Wasserzeichen vom Server passt nicht zu Ende-zu-Ende-Verschlüsselung.</li>
+    <li>Die App kommt als Webseite von paneroom.com. Wer diese Seite ausliefert, könnte veränderten Code ausliefern. Der Code ist offen, aber das schützt nicht von allein. Apps und ein Audit sollen das verbessern.</li>
+    <li>Paneroom kann Passwörter nicht zurücksetzen. Ohne Passwort sind Schlüssel und Dateien verloren.</li>
   </ul>
   <h2>Prüfen statt glauben</h2>
-  <p>Der gesamte Code ist offen. Der Sicherheitsentwurf für die App liegt öffentlich zur Prüfung bereit. Sicherheitslücken meldest du bitte per E-Mail und nicht in öffentlichen Issues.</p>
-  <div class="actions"><a class="btn ghost" href="${c.cfg.REPO_URL}/blob/main/docs/security-design.md">Sicherheitsentwurf lesen</a><a class="btn ghost" href="${reportHref(c, "Paneroom: Sicherheitslücke")}">Lücke melden</a></div>
+  <p>Der gesamte Code ist offen, auch die Regeln des Servers und ihre Gegenproben. Sicherheitslücken meldest du bitte per E-Mail und nicht in öffentlichen Issues.</p>
+  <div class="actions"><a class="btn ghost" href="${c.cfg.REPO_URL}/blob/main/docs/security-design.md">Aufbau im Detail lesen</a><a class="btn ghost" href="${reportHref(c, "Paneroom: Sicherheitslücke")}">Lücke melden</a></div>
 </div></section>`,
     }),
     en: (c) => ({
@@ -568,7 +582,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
       body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>Security, honestly explained</h1>
-  <p class="lead">Paneroom is not fully end-to-end encrypted yet, because the app with a server does not exist yet. This page separates what runs today, what is in progress and what is planned.</p>
+  <p class="lead">In the beta, your browser encrypts content, file names, space names and the names in the watermark before anything leaves it. This has not been independently reviewed yet. This page separates what runs today, what is in progress and what is planned.</p>
 </div></section>
 <section class="section"><div class="wrap">
   <h2>Status at a glance</h2>
@@ -576,19 +590,28 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>The core idea</h2>
-  <p>Content is meant to be decrypted only on the devices of the people involved. The server is meant to store encrypted files and encrypted keys, but never see content. Every person involved keeps their right to delete. Every view belongs to a named person.</p>
+  <p>Content is decrypted only on the devices of the people involved. The server stores encrypted files and wrapped keys and sees no content. Every view belongs to a named person.</p>
+  <h2>How it is built</h2>
+  <ul class="plain">
+    <li>Your browser derives two values from your password with PBKDF2 (600,000 rounds) and HKDF: one to sign in and one that protects your private key. The password itself never goes to the server.</li>
+    <li>Every account has a key pair (ECDH P-256). Every file and every space has its own AES-256-GCM key, wrapped separately for every approved person.</li>
+    <li>An invitation is a link with a secret that the server only stores as a hash. Whoever accepts it receives keys only after you approve them.</li>
+    <li>Invited people get the ciphertext only through a server function that checks access, logs the opening and hands out a link valid for 60 seconds.</li>
+  </ul>
   <h2>Data and location</h2>
-  <p>The demo has no server and sends nothing. A security rule in the browser forbids it any network access. For the app, servers in the EU are planned, in Frankfurt am Main. Even then, the server sees metadata such as file sizes and times, but no content and no file names.</p>
+  <p>Accounts, encrypted files and wrapped keys are stored with Supabase in Frankfurt am Main. The server sees metadata: email address and account name, file sizes, times, who belongs to which space and who opened which file when. It does not see content, file names or space names. The demo has no server and sends nothing.</p>
   <h2>Limits that remain</h2>
   <ul class="plain">
     <li>Anyone who may see something can film it. The watermark shows the source but does not stop the recording.</li>
     <li>A website cannot prevent screenshots. Apps can block them on Android and detect them on iPhone.</li>
     <li>Revoked access takes effect from that moment. What someone saw before, they may have kept.</li>
     <li>A watermark drawn in the browser can be bypassed with developer tools. A forensic watermark added by the server does not fit end-to-end encryption.</li>
+    <li>The app comes as a website from paneroom.com. Whoever serves that website could serve changed code. The code is open, but that alone does not protect you. Apps and an audit are meant to improve this.</li>
+    <li>Paneroom cannot reset passwords. Without your password, keys and files are lost.</li>
   </ul>
   <h2>Check instead of trust</h2>
-  <p>All of the code is open. The security design for the app is public and open for review. Please report vulnerabilities by email and not in public issues.</p>
-  <div class="actions"><a class="btn ghost" href="${c.cfg.REPO_URL}/blob/main/docs/security-design.md">Read the security design</a><a class="btn ghost" href="${reportHref(c, "Paneroom: vulnerability")}">Report a vulnerability</a></div>
+  <p>All of the code is open, including the server rules and the checks against them. Please report vulnerabilities by email and not in public issues.</p>
+  <div class="actions"><a class="btn ghost" href="${c.cfg.REPO_URL}/blob/main/docs/security-design.md">Read the design in detail</a><a class="btn ghost" href="${reportHref(c, "Paneroom: vulnerability")}">Report a vulnerability</a></div>
 </div></section>`,
     }),
   },
@@ -621,15 +644,15 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
 </div></section>
 <section class="section"><div class="wrap narrow">
   <h2>Phase 1: Paneroom für Produktionen</h2>
-  <p>Am Ende von Phase 1 legt eine Produktion ohne Hilfe einen Raum an, lädt Personen ein und beendet Zugänge wieder.</p>
+  <p>Am Ende von Phase 1 legt eine Produktion ohne Hilfe einen Raum an, lädt Personen ein und beendet Zugänge wieder. Das geht seit Dezember 2026 in der öffentlichen Beta.</p>
   ${milestones([
-    ["Website und Warteliste", "Neue Startseite, Warteliste, ehrlicher Stand auf der Sicherheitsseite.", STATE.de.done],
-    ["Sicherheitsentwurf abschließen", "Schlüssel, Einladung und Widerruf final beschreiben und öffentlich zur Prüfung stellen.", STATE.de.dev],
-    ["Grundgerüst", "Konten, Räume und verschlüsselter Speicher in Frankfurt am Main.", STATE.de.plan],
-    ["Teilen", "Upload, geschützter Viewer mit Wasserzeichen, Einladung per Link.", STATE.de.plan],
-    ["Kontrolle", "Zugriffsprotokoll, Widerruf, Ablaufdatum.", STATE.de.plan],
+    ["Website und Demo", "Startseite, Demo im Browser, ehrlicher Stand auf der Sicherheitsseite.", STATE.de.done],
+    ["Sicherheit beschreiben", "Schlüssel, Einladung und Widerruf beschreiben und öffentlich zur Prüfung stellen.", STATE.de.done],
+    ["Grundgerüst", "Konten, Räume und verschlüsselter Speicher in Frankfurt am Main.", STATE.de.done],
+    ["Teilen", "Upload, geschützter Viewer mit Wasserzeichen, Einladung per Link mit Freigabe.", STATE.de.done],
+    ["Kontrolle", "Zugriffsprotokoll und Widerruf sind fertig. Ein Ablaufdatum für Zugänge fehlt noch.", STATE.de.dev],
+    ["Begleiteter Test", "Produktionen nutzen die Beta vier Wochen lang in einem echten Projekt.", STATE.de.dev],
     ["Tarife", "Free und Pro, Bezahlung, AGB.", STATE.de.plan],
-    ["Geschlossener Test", "Produktionen von der Warteliste nutzen Paneroom vier Wochen lang echt.", STATE.de.plan],
     ["Start", "Erst wenn alle Punkte der Abnahme erfüllt sind.", STATE.de.plan],
   ])}
 </div></section>
@@ -639,7 +662,7 @@ ${ctaBand(c, "Interested for your team?", "Tell us what kind of material you sho
   <h2>Phase 3: Paneroom für Entwickler</h2>
   <p>Beginnt, wenn Geschäftskunden Integrationen verlangen. MCP-Anbindung, SDK, ein einbettbarer Viewer und ein Entwicklerportal.</p>
 </div></section>
-${ctaBand(c, "Willst du mitreden?", "Wer auf der Warteliste steht, testet die erste Version als Erstes und bestimmt mit, was sie können muss.", "Auf die Warteliste")}`,
+${ctaBand(c, "Willst du mitreden?", "Probier die Beta aus und schreib uns, was fehlt. Produktionen im begleiteten Test bestimmen mit, was als Nächstes kommt.", "Kostenlos starten", appStart(c))}`,
     }),
     en: (c) => ({
       title: "Roadmap: how Paneroom is built",
@@ -651,15 +674,15 @@ ${ctaBand(c, "Willst du mitreden?", "Wer auf der Warteliste steht, testet die er
 </div></section>
 <section class="section"><div class="wrap narrow">
   <h2>Phase 1: Paneroom for productions</h2>
-  <p>By the end of Phase 1, a production creates a space, invites people and ends access again without help.</p>
+  <p>By the end of Phase 1, a production creates a space, invites people and ends access again without help. Since December 2026, this works in the public beta.</p>
   ${milestones([
-    ["Website and waitlist", "New home page, waitlist, an honest status on the security page.", STATE.en.done],
-    ["Finish the security design", "Describe keys, invitations and revocation in full and publish them for review.", STATE.en.dev],
-    ["Foundation", "Accounts, spaces and encrypted storage in Frankfurt am Main.", STATE.en.plan],
-    ["Sharing", "Upload, protected viewer with watermark, invitation by link.", STATE.en.plan],
-    ["Control", "Access log, revocation, expiry dates.", STATE.en.plan],
+    ["Website and demo", "Home page, browser demo, an honest status on the security page.", STATE.en.done],
+    ["Describe security", "Describe keys, invitations and revocation and publish them for review.", STATE.en.done],
+    ["Foundation", "Accounts, spaces and encrypted storage in Frankfurt am Main.", STATE.en.done],
+    ["Sharing", "Upload, protected viewer with watermark, invitation by link with approval.", STATE.en.done],
+    ["Control", "Access log and revocation are done. Expiry dates for access are still missing.", STATE.en.dev],
+    ["Guided test", "Productions use the beta for four weeks on a real project.", STATE.en.dev],
     ["Plans", "Free and Pro, payment, terms.", STATE.en.plan],
-    ["Closed test", "Productions from the waitlist use Paneroom for real for four weeks.", STATE.en.plan],
     ["Launch", "Only once every acceptance criterion is met.", STATE.en.plan],
   ])}
 </div></section>
@@ -669,7 +692,7 @@ ${ctaBand(c, "Willst du mitreden?", "Wer auf der Warteliste steht, testet die er
   <h2>Phase 3: Paneroom for developers</h2>
   <p>Starts when business customers ask for integrations. MCP connection, SDK, an embeddable viewer and a developer portal.</p>
 </div></section>
-${ctaBand(c, "Want to have a say?", "People on the waitlist test the first version first and help decide what it must do.", "Join the waitlist")}`,
+${ctaBand(c, "Want to have a say?", "Try the beta and tell us what is missing. Productions in the guided test help decide what comes next.", "Start free", appStart(c))}`,
     }),
   },
 
@@ -686,7 +709,7 @@ ${ctaBand(c, "Want to have a say?", "People on the waitlist test the first versi
   <h2>Warum es Paneroom gibt</h2>
   <p>Wer heute etwas Vertrauliches zeigen will, muss es meistens herausgeben. Eine Datei per Mail oder Link lässt sich nicht zurückholen. Paneroom soll Zeigen und Herausgeben trennen.</p>
   <h2>Wie Paneroom gebaut wird</h2>
-  <p>Paneroom ist ein junges, unabhängiges Projekt aus Deutschland. Der Code ist offen unter der AGPL-3.0, damit jede Person prüfen kann, was er tut. Gebaut wird in kleinen Schritten: zuerst die Demo, dann der geprüfte Sicherheitsentwurf, dann die App, zuerst im geschlossenen Test mit Produktionen von der Warteliste.</p>
+  <p>Paneroom ist ein junges, unabhängiges Projekt aus Deutschland. Der Code ist offen unter der AGPL-3.0, damit jede Person prüfen kann, was er tut. Gebaut wird in kleinen Schritten: zuerst die Demo, dann die Beschreibung der Sicherheit, seit Dezember 2026 die App als öffentliche Beta. Als Nächstes kommen begleitete Tests mit Produktionen und eine unabhängige Prüfung.</p>
   <h2>Woran wir uns halten</h2>
   <ul class="plain">
     <li>Wir versprechen nur, was gebaut und geprüft ist.</li>
@@ -708,7 +731,7 @@ ${ctaBand(c, "Want to have a say?", "People on the waitlist test the first versi
   <h2>Why Paneroom exists</h2>
   <p>Today, showing something confidential usually means handing it over. A file sent by email or link cannot be called back. Paneroom is meant to separate showing from handing over.</p>
   <h2>How Paneroom is built</h2>
-  <p>Paneroom is a young, independent project from Germany. The code is open under the AGPL-3.0, so anyone can check what it does. It is built in small steps: first the demo, then a reviewed security design, then the app, first in a closed test with productions from the waitlist.</p>
+  <p>Paneroom is a young, independent project from Germany. The code is open under the AGPL-3.0, so anyone can check what it does. It is built in small steps: first the demo, then a description of the security, and since December 2026 the app as a public beta. Next come guided tests with productions and an independent review.</p>
   <h2>What we hold to</h2>
   <ul class="plain">
     <li>We only promise what is built and checked.</li>
@@ -727,24 +750,24 @@ ${ctaBand(c, "Want to have a say?", "People on the waitlist test the first versi
       const form = "Name:\nProduktion oder Firma:\nWas wollt ihr teilen (z. B. Drehbücher, Pitch-Decks):\nMit wie vielen Personen ungefähr:\n";
       const ways = m ? `
   ${cards([
-    ["Warteliste für Produktionen", "Schreib uns kurz, was ihr produziert und welche Unterlagen ihr teilt. Wir melden uns innerhalb von drei Werktagen.", `<a class="btn" href="${mail("Paneroom Warteliste: Produktion", form)}">Auf die Warteliste</a>`],
-    ["Agenturen und Teams", "Sag uns, welches Material ihr an wen zeigt.", `<a class="btn ghost" href="${mail("Paneroom: Agentur oder Team")}">E-Mail schreiben</a>`],
+    ["Begleiteter Test für Produktionen", "Schreib uns kurz, was ihr produziert und welche Unterlagen ihr teilt. Wir richten Paneroom mit euch ein und melden uns innerhalb von drei Werktagen.", `<a class="btn" href="${mail("Paneroom: begleiteter Test", form)}">Test anfragen</a>`],
+    ["Fragen zur App", "Etwas klappt nicht oder fehlt dir? Schreib uns, was du versucht hast. Schick bitte keine vertraulichen Dateien mit.", `<a class="btn ghost" href="${mail("Paneroom: Frage zur App")}">E-Mail schreiben</a>`],
     ["Alle anderen Fragen", "Presse, Partnerschaften oder Privates.", `<a class="btn ghost" href="${mail("Paneroom: Frage")}">E-Mail schreiben</a>`],
     ["Sicherheitslücken", "Bitte per E-Mail melden und nicht öffentlich, damit eine Lücke erst bekannt wird, wenn sie behoben ist.", `<a class="btn ghost" href="${reportHref(c, "Paneroom: Sicherheitslücke")}">Lücke melden</a>`],
   ])}
   <p class="note">Kein Mailprogramm zur Hand? Schreib einfach an <a href="mailto:${m}">${m}</a>. Deine E-Mail nutzen wir nur, um dir zu antworten. Mehr dazu in der <a href="${c.href("privacy")}">Datenschutzerklärung</a>.</p>` : `
   <div class="notice"><p><strong>Die Kontakt-E-Mail wird gerade eingerichtet.</strong> Bis dahin erreichst du uns über GitHub. Dafür brauchst du ein kostenloses GitHub-Konto.</p></div>
-  <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Warteliste")}">Anfrage auf GitHub stellen</a></div>
+  <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Anfrage")}">Anfrage auf GitHub stellen</a></div>
   <p class="note">Anfragen auf GitHub sind öffentlich. Schreib dort keine vertraulichen Details.</p>
   <h2>Sicherheitslücken</h2>
   <p>Melde Sicherheitslücken bitte nicht in öffentlichen Issues. Wie du sie meldest, steht in der <a href="${c.cfg.REPO_URL}/security">Sicherheitsrichtlinie auf GitHub</a>.</p>`;
       return {
-        title: "Kontakt und Warteliste | Paneroom",
-        description: "Auf die Warteliste für Paneroom oder Fragen stellen. Die ersten Produktionen testen die erste Version kostenlos.",
+        title: "Kontakt | Paneroom",
+        description: "Fragen zur App, begleitete Tests für Produktionen, Presse und Sicherheitslücken. Per E-Mail an hallo@paneroom.com.",
         body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>Kontakt</h1>
-  <p class="lead">Die erste Version von Paneroom ist im Bau. Auf der Warteliste erfährst du als Erstes, wann sie startet, und Produktionen können sie vorher kostenlos testen.</p>
+  <p class="lead">Paneroom läuft als öffentliche Beta. Für Fragen, begleitete Tests mit Produktionen und alles andere erreichst du uns per E-Mail.</p>
 </div></section>
 <section class="section"><div class="wrap narrow"><h2 class="sr">So erreichst du uns</h2>${ways}
 </div></section>`,
@@ -756,24 +779,24 @@ ${ctaBand(c, "Want to have a say?", "People on the waitlist test the first versi
       const form = "Name:\nProduction or company:\nWhat you want to share (e.g. scripts, pitch decks):\nRoughly how many people:\n";
       const ways = m ? `
   ${cards([
-    ["Waitlist for productions", "Tell us briefly what you produce and which documents you share. We reply within three working days.", `<a class="btn" href="${mail("Paneroom waitlist: production", form)}">Join the waitlist</a>`],
-    ["Agencies and teams", "Tell us what material you show and to whom.", `<a class="btn ghost" href="${mail("Paneroom: agency or team")}">Write an email</a>`],
+    ["Guided test for productions", "Tell us briefly what you produce and which documents you share. We set up Paneroom with you and reply within three working days.", `<a class="btn" href="${mail("Paneroom: guided test", form)}">Request a test</a>`],
+    ["Questions about the app", "Something does not work or is missing? Tell us what you tried. Please do not attach confidential files.", `<a class="btn ghost" href="${mail("Paneroom: app question")}">Write an email</a>`],
     ["All other questions", "Press, partnerships or private use.", `<a class="btn ghost" href="${mail("Paneroom: question")}">Write an email</a>`],
     ["Security vulnerabilities", "Please report them by email and not in public, so a gap only becomes known once it is fixed.", `<a class="btn ghost" href="${reportHref(c, "Paneroom: vulnerability")}">Report a vulnerability</a>`],
   ])}
   <p class="note">No mail app at hand? Just write to <a href="mailto:${m}">${m}</a>. We use your email only to reply. Read more in the <a href="${c.href("privacy")}">privacy policy</a>.</p>` : `
   <div class="notice"><p><strong>The contact email is being set up.</strong> Until then, you can reach us through GitHub. You need a free GitHub account for this.</p></div>
-  <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Waitlist")}">Send a request on GitHub</a></div>
+  <div class="actions"><a class="btn" href="${c.cfg.REPO_URL}/issues/new?title=${encodeURIComponent("Request")}">Send a request on GitHub</a></div>
   <p class="note">Requests on GitHub are public. Do not share confidential details there.</p>
   <h2>Vulnerabilities</h2>
   <p>Please do not report vulnerabilities in public issues. The <a href="${c.cfg.REPO_URL}/security">security policy on GitHub</a> explains how to report them.</p>`;
       return {
-        title: "Contact and waitlist | Paneroom",
-        description: "Join the Paneroom waitlist or ask a question. The first productions test the first version free of charge.",
+        title: "Contact | Paneroom",
+        description: "Questions about the app, guided tests for productions, press and security vulnerabilities. By email to hallo@paneroom.com.",
         body: `
 <section class="page-head"><div class="wrap narrow">
   <h1>Contact</h1>
-  <p class="lead">The first version of Paneroom is being built. On the waitlist, you hear first when it launches, and productions can test it free of charge beforehand.</p>
+  <p class="lead">Paneroom runs as a public beta. For questions, guided tests with productions and everything else, reach us by email.</p>
 </div></section>
 <section class="section"><div class="wrap narrow"><h2 class="sr">How to reach us</h2>${ways}
 </div></section>`,
@@ -819,7 +842,7 @@ ${ctaBand(c, "Want to have a say?", "People on the waitlist test the first versi
   privacy: {
     de: (c) => ({
       title: "Datenschutzerklärung | Paneroom",
-      description: "Wie Paneroom mit Daten umgeht: keine Cookies, kein Tracking, keine fremden Server. Hosting, Demo und Kontakt.",
+      description: "Wie Paneroom mit Daten umgeht: keine Cookies, kein Tracking. Website, App mit Konto, Speicherung in Frankfurt, Demo und Kontakt.",
       noindex: !c.legalComplete,
       body: `
 <section class="page-head"><div class="wrap narrow"><h1>Datenschutzerklärung</h1></div></section>
@@ -827,21 +850,32 @@ ${ctaBand(c, "Want to have a say?", "People on the waitlist test the first versi
   <h2>Verantwortlich</h2>
   <p>${c.v("name")}, ${c.v("street")}, ${c.v("city")}. E-Mail: ${c.v("email")}</p>
   <h2>Kurz gesagt</h2>
-  <p>Diese Website setzt keine Cookies, nutzt kein Tracking und keine Analysewerkzeuge. Schriften, Bilder und Skripte liegen auf demselben Server wie die Website. Es werden keine Inhalte von fremden Servern geladen.</p>
+  <p>Diese Website und die App setzen keine Cookies und nutzen kein Tracking und keine Analysewerkzeuge. Schriften, Bilder und Skripte liegen auf demselben Server wie die Website. Die App spricht zusätzlich nur mit ihrem eigenen Server in Frankfurt am Main.</p>
   <h2>Hosting</h2>
   <p>Die Website liegt bei GitHub Pages, einem Dienst der GitHub, Inc., USA. Beim Aufruf verarbeitet GitHub technisch notwendige Daten, etwa die IP-Adresse, um die Seiten auszuliefern und den Dienst abzusichern. Dabei können Daten in die USA übermittelt werden. Rechtsgrundlage ist das berechtigte Interesse an einer sicheren und erreichbaren Website, Art. 6 Abs. 1 lit. f DSGVO. Details stehen in der Datenschutzerklärung von GitHub.</p>
+  <h2>Konto und App</h2>
+  <p>Für die App unter paneroom.com/app brauchst du ein Konto. Wir verarbeiten dafür die Daten, die nötig sind, um dir die App bereitzustellen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</p>
+  <ul class="plain">
+    <li><strong>Konto:</strong> E-Mail-Adresse, der Name, den du angibst, ein aus deinem Passwort im Browser abgeleiteter Anmeldewert (gespeichert wird nur ein Hash davon), dein öffentlicher Schlüssel und dein privater Schlüssel in verschlüsselter Form. Dein Passwort selbst erhalten wir nicht.</li>
+    <li><strong>Inhalte:</strong> Dateien, Dateinamen, Raumnamen und die Namen, die du für eingeladene Personen vergibst, speichern wir nur verschlüsselt. Wir können sie nicht lesen.</li>
+    <li><strong>Metadaten:</strong> Dateigrößen, Zeitpunkte, welche Konten zu welchem Raum gehören, offene Einladungen und das Protokoll, wer wann welche Datei geöffnet hat und wie lange. Das Protokoll sieht der Ersteller des Raums. Wer eingeladen ist, wird darauf beim Freigeben hingewiesen, und der Ersteller sieht Name und E-Mail-Adresse.</li>
+    <li><strong>Technik:</strong> Bei jeder Anfrage verarbeitet der Server deine IP-Adresse und schreibt kurzzeitig technische Protokolle. Um massenhaftes Anlegen von Konten zu bremsen, speichern wir beim Anlegen einen Hash aus IP-Adresse und Datum für zwei Tage. Rechtsgrundlage dafür ist das berechtigte Interesse an einem sicheren Dienst, Art. 6 Abs. 1 lit. f DSGVO.</li>
+  </ul>
+  <p>Die App setzt keine Cookies. Die Anmeldung gilt nur, solange der Tab offen ist. Öffnest du einen Einladungslink, merkt sich der Tab den Einladungscode im Sitzungsspeicher, bis du die Einladung angenommen hast.</p>
+  <p>Gespeichert wird bei Supabase (Supabase, Inc.) in einem Rechenzentrum in Frankfurt am Main. Supabase verarbeitet die Daten in unserem Auftrag. Für Zugriffe von außerhalb der EU, etwa durch Unterauftragnehmer von Supabase, gelten die Standardvertragsklauseln der EU-Kommission.</p>
+  <p>Wir speichern die Daten, bis du sie löschst. Löschst du dein Konto in der App, löschen wir sofort deine Räume mit allen Dateien, Einladungen und Protokollen, deine Schlüssel und deine Mitgliedschaften in anderen Räumen.</p>
   <h2>Demo im Browser</h2>
   <p>Die Demo verarbeitet alles in deinem Browser. Dateien, die du dort ablegst, verlassen dein Gerät nicht. Teilst du auf Android Dateien aus der Galerie in die Demo, liegen sie kurz im Speicher deines Browsers, bis die Demo sie verschlüsselt hat. Danach wird diese Kopie gelöscht.</p>
   <h2>Kontakt</h2>
   <p>Schreibst du uns eine E-Mail, nutzen wir deine Angaben nur, um deine Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b oder f DSGVO. Wir löschen die Nachricht, wenn sie erledigt ist und keine Aufbewahrungspflicht besteht. Anfragen über GitHub sind öffentlich und unterliegen den Regeln von GitHub.</p>
   <h2>Deine Rechte</h2>
   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch nach Art. 15 bis 21 DSGVO. Du kannst dich außerdem bei einer Datenschutzaufsichtsbehörde beschweren.</p>
-  ${c.cfg.LEGAL.reviewed ? "" : `<p class="note">Diese Erklärung beschreibt die Technik dieser Website. Sie wurde noch nicht anwaltlich geprüft. Stand: Dezember 2026.</p>`}
+  ${c.cfg.LEGAL.reviewed ? "" : `<p class="note">Diese Erklärung beschreibt die Technik dieser Website und der App. Sie wurde noch nicht anwaltlich geprüft. Stand: 5. Dezember 2026.</p>`}
 </div></section>`,
     }),
     en: (c) => ({
       title: "Privacy policy | Paneroom",
-      description: "How Paneroom handles data: no cookies, no tracking, no third-party servers. Hosting, demo and contact.",
+      description: "How Paneroom handles data: no cookies, no tracking. Website, app with account, storage in Frankfurt, demo and contact.",
       noindex: !c.legalComplete,
       body: `
 <section class="page-head"><div class="wrap narrow"><h1>Privacy policy</h1><p class="lead">The German version is the binding one.</p></div></section>
@@ -849,16 +883,27 @@ ${ctaBand(c, "Want to have a say?", "People on the waitlist test the first versi
   <h2>Controller</h2>
   <p>${c.v("name")}, ${c.v("street")}, ${c.v("city")}. Email: ${c.v("email")}</p>
   <h2>In short</h2>
-  <p>This website sets no cookies and uses no tracking or analytics tools. Fonts, images and scripts are served from the same server as the website. Nothing is loaded from other servers.</p>
+  <p>This website and the app set no cookies and use no tracking or analytics tools. Fonts, images and scripts are served from the same server as the website. The app also talks only to its own server in Frankfurt am Main.</p>
   <h2>Hosting</h2>
   <p>The website is hosted on GitHub Pages, a service of GitHub, Inc., USA. When you visit, GitHub processes technically necessary data such as your IP address to deliver the pages and keep the service secure. Data may be transferred to the USA. The legal basis is the legitimate interest in a secure and available website, Art. 6 (1) (f) GDPR. Details are in GitHub's privacy statement.</p>
+  <h2>Account and app</h2>
+  <p>The app at paneroom.com/app needs an account. We process the data needed to provide the app to you. The legal basis is Art. 6 (1) (b) GDPR.</p>
+  <ul class="plain">
+    <li><strong>Account:</strong> email address, the name you enter, a sign-in value that your browser derives from your password (only a hash of it is stored), your public key and your private key in encrypted form. We never receive your password itself.</li>
+    <li><strong>Content:</strong> files, file names, space names and the names you give invited people are stored only in encrypted form. We cannot read them.</li>
+    <li><strong>Metadata:</strong> file sizes, times, which accounts belong to which space, open invitations and the access log of who opened which file when and for how long. The creator of a space sees its log. Invited people are told about this, and the creator sees their name and email address.</li>
+    <li><strong>Technical data:</strong> for every request, the server processes your IP address and briefly keeps technical logs. To slow down mass sign-ups, we store a hash of IP address and date for two days when an account is created. The legal basis is the legitimate interest in a secure service, Art. 6 (1) (f) GDPR.</li>
+  </ul>
+  <p>The app sets no cookies. Signing in only lasts while the tab is open. If you open an invitation link, the tab remembers the invitation code in session storage until you have accepted it.</p>
+  <p>Data is stored with Supabase (Supabase, Inc.) in a data centre in Frankfurt am Main. Supabase processes the data on our behalf. For access from outside the EU, for example by Supabase's subprocessors, the European Commission's standard contractual clauses apply.</p>
+  <p>We keep the data until you delete it. When you delete your account in the app, we immediately delete your spaces with all files, invitations and logs, your keys and your memberships in other spaces.</p>
   <h2>Browser demo</h2>
   <p>The demo processes everything in your browser. Files you add there never leave your device. If you share files from your Android gallery into the demo, they stay briefly in your browser's storage until the demo has encrypted them. That copy is then deleted.</p>
   <h2>Contact</h2>
   <p>If you email us, we use your details only to answer your request. The legal basis is Art. 6 (1) (b) or (f) GDPR. We delete the message once it is settled and no retention duty applies. Requests through GitHub are public and subject to GitHub's terms.</p>
   <h2>Your rights</h2>
   <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection under Art. 15 to 21 GDPR. You can also lodge a complaint with a data protection supervisory authority.</p>
-  ${c.cfg.LEGAL.reviewed ? "" : `<p class="note">This policy describes the technology of this website. It has not been reviewed by a lawyer yet. As of December 2026.</p>`}
+  ${c.cfg.LEGAL.reviewed ? "" : `<p class="note">This policy describes the technology of this website and the app. It has not been reviewed by a lawyer yet. As of 5 December 2026.</p>`}
 </div></section>`,
     }),
   },

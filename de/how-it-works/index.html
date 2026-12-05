@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>So funktioniert Paneroom</title>
-<meta name="description" content="Raum anlegen, Dateien hinzufügen, Personen einladen, ansehen, Zugriff verwalten. Was davon heute in der Demo läuft und was für die App geplant ist.">
+<meta name="description" content="Raum anlegen, Dateien verschlüsselt hochladen, Personen per Link einladen und freigeben, ansehen mit Namen im Wasserzeichen, Zugang beenden.">
 <link rel="canonical" href="https://paneroom.com/de/how-it-works/">
 <link rel="alternate" hreflang="de" href="https://paneroom.com/de/how-it-works/">
 <link rel="alternate" hreflang="en" href="https://paneroom.com/en/how-it-works/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paneroom">
 <meta property="og:title" content="So funktioniert Paneroom">
-<meta property="og:description" content="Raum anlegen, Dateien hinzufügen, Personen einladen, ansehen, Zugriff verwalten. Was davon heute in der Demo läuft und was für die App geplant ist.">
+<meta property="og:description" content="Raum anlegen, Dateien verschlüsselt hochladen, Personen per Link einladen und freigeben, ansehen mit Namen im Wasserzeichen, Zugang beenden.">
 <meta property="og:url" content="https://paneroom.com/de/how-it-works/">
 <meta property="og:locale" content="de_DE">
 <meta property="og:image" content="https://paneroom.com/assets/og-de.png">
@@ -36,30 +36,31 @@
     <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu" aria-expanded="false">Menü</button>
     <ul id="menu" class="menu" popover><li><a href="../../de/how-it-works/" aria-current="page">Produkt</a></li><li><a href="../../de/#use-cases">Lösungen</a></li><li><a href="../../de/security/">Sicherheit</a></li><li><a href="../../de/faq/">FAQ</a></li>
       <li class="lang"><a href="../../en/how-it-works/" hreflang="en" lang="en" aria-label="Diese Seite auf Englisch">English</a></li>
-      <li class="menu-cta"><a class="btn small" href="../../de/contact/">Auf die Warteliste</a></li>
+      <li class="login"><a href="../../app/">Anmelden</a></li>
+      <li class="menu-cta"><a class="btn small" href="../../app/#/signup">Kostenlos starten</a></li>
     </ul>
   </nav>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="page-head"><div class="wrap narrow">
   <h1>So funktioniert Paneroom</h1>
-  <p class="lead">Fünf Schritte vom Raum bis zum beendeten Zugang. Zu jedem Schritt steht, ob er heute in der Demo läuft oder für die App geplant ist.</p>
+  <p class="lead">Fünf Schritte vom Raum bis zum beendeten Zugang. Alle laufen heute in der Beta. Verschlüsselt und entschlüsselt wird nur in den Browsern der Beteiligten.</p>
 </div></section>
 <section class="section"><div class="wrap">
   <h2 class="sr">Die fünf Schritte</h2>
-  <ol class="steps"><li><h3>Raum anlegen</h3><p>Du legst einen Raum für ein Projekt oder einen Anlass an. Heute: In der Demo gibt es zwei fertige Beispielräume, einen Projektraum und einen privaten Tresor. Geplant: eigene Räume mit Konto.</p></li><li><h3>Dateien hinzufügen</h3><p>Dein Browser verschlüsselt jede Datei mit einem eigenen Schlüssel, bevor sie gespeichert wird. Heute: läuft in der Demo, auch per Ziehen und auf Android aus der Galerie. Geplant: Upload auf einen Server in der EU, der nur verschlüsselte Daten sieht.</p></li><li><h3>Personen einladen</h3><p>Du lädst Personen per Link ein und gibst ihren Namen an. Heute: In der Demo sind die Personen vorgegeben. Geplant: Einladung per Link, ohne Konto für Lesende.</p></li><li><h3>Ansehen</h3><p>Eingeladene sehen die Inhalte im Browser, mit ihrem Namen und der Uhrzeit als Wasserzeichen. Verliert das Fenster den Fokus, verschwimmt die Ansicht. Heute: läuft in der Demo.</p></li><li><h3>Zugriff verwalten</h3><p>Du siehst, wer was geöffnet hat, und beendest Zugänge. Jede beteiligte Person kann löschen. Heute: Protokoll, Zugang beenden und Löschen laufen in der Demo, alles in deinem Browser. Geplant: dasselbe über echte Geräte und einen Server, der keine Inhalte sieht.</p></li></ol>
+  <ol class="steps"><li><h3>Raum anlegen</h3><p>Du legst einen Raum für ein Projekt oder einen Anlass an. Auch der Name des Raums wird verschlüsselt, bevor er den Browser verlässt.</p></li><li><h3>Dateien hinzufügen</h3><p>Dein Browser verschlüsselt jede Datei mit einem eigenen Schlüssel und lädt nur den Geheimtext hoch, auf einen Server in Frankfurt am Main. PDF, Bilder, Text, Audio und Video bis 25 MB je Datei.</p></li><li><h3>Personen einladen</h3><p>Du erstellst für jede Person einen eigenen Link und gibst ihren Namen an. Wer den Link öffnet, legt ein kostenloses Konto an. Du siehst die E-Mail-Adresse und gibst die Person frei. Erst dann bekommt sie Schlüssel.</p></li><li><h3>Ansehen</h3><p>Freigegebene Personen sehen die Inhalte im Browser, mit ihrem Namen, ihrer E-Mail-Adresse und der Uhrzeit als Wasserzeichen. Verliert das Fenster den Fokus, verschwindet die Ansicht. Einen Download gibt es nicht.</p></li><li><h3>Zugriff verwalten</h3><p>Im Protokoll siehst du, wer welche Datei wann geöffnet hat und wie lange. Beendest du einen Zugang, löscht der Server die Schlüssel dieser Person. Dateien und Räume löschst du jederzeit.</p></li></ol>
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>Selbst ausprobieren</h2>
-  <p>Im Projektraum der Demo gibst du als Produktion ein Drehbuch an Jonas, öffnest es als Jonas mit seinem Namen als Wasserzeichen und beendest danach seinen Zugang. Im privaten Tresor gibst du als Lena eine Datei für Tarek frei.</p>
-  <a class="btn" href="../../demo/">Demo öffnen</a>
+  <p>Leg ein kostenloses Konto an, oder spiel den Ablauf zuerst ohne Konto in der Demo durch. Dort gibst du als Produktion ein Drehbuch an Jonas, öffnest es als Jonas und beendest danach seinen Zugang.</p>
+  <div class="actions"><a class="btn" href="../../app/#/signup">Kostenlos starten</a><a class="btn ghost" href="../../demo/">Demo öffnen</a></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">
-    <div class="foot-brand"><a class="brand" href="../../de/"><img src="../../assets/icon.svg" alt="" width="24" height="24">paneroom</a><p>Paneroom ist in Entwicklung. Die Demo im Browser ist öffentlich, die App folgt.</p></div>
+    <div class="foot-brand"><a class="brand" href="../../de/"><img src="../../assets/icon.svg" alt="" width="24" height="24">paneroom</a><p>Paneroom ist eine öffentliche Beta: kostenlos, im Browser, vorerst auf Deutsch.</p></div>
     <nav aria-label="Bereiche"><h2>Bereiche</h2><ul><li><a href="../../de/film-media/">Film & Media</a></li><li><a href="../../de/agencies-teams/">Agenturen & Teams</a></li><li><a href="../../de/private-personal/">Privat & Persönlich</a></li></ul></nav>
-    <nav aria-label="Produkt"><h2>Produkt</h2><ul><li><a href="../../de/how-it-works/">So funktioniert es</a></li><li><a href="../../de/security/">Sicherheit</a></li><li><a href="../../de/faq/">FAQ</a></li><li><a href="../../de/roadmap/">Roadmap</a></li><li><a href="../../demo/">Demo im Browser</a></li></ul></nav>
+    <nav aria-label="Produkt"><h2>Produkt</h2><ul><li><a href="../../de/how-it-works/">So funktioniert es</a></li><li><a href="../../de/security/">Sicherheit</a></li><li><a href="../../de/faq/">FAQ</a></li><li><a href="../../de/roadmap/">Roadmap</a></li><li><a href="../../demo/">Demo im Browser</a></li><li><a href="../../app/">Zur App</a></li></ul></nav>
     <nav aria-label="Paneroom"><h2>Paneroom</h2><ul><li><a href="../../de/about/">Über Paneroom</a></li><li><a href="../../de/contact/">Kontakt</a></li><li><a href="https://github.com/hopperhater123-wq/paneroom">Quellcode auf GitHub</a></li></ul></nav>
   </div>
   <div class="foot-legal"><p>Open Source unter AGPL-3.0</p><ul><li><a href="../../de/imprint/">Impressum</a></li><li><a href="../../de/privacy/">Datenschutz</a></li></ul></div>

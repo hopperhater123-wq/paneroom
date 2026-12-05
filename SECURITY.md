@@ -2,7 +2,9 @@
 
 ## Stand
 
-Paneroom ist ein Prototyp, und es gab noch kein Sicherheitsaudit. Die Demo speichert nichts dauerhaft und sendet nichts. Die Content-Security-Policy in `demo/index.html` verbietet jeden Netzwerkzugriff. Die Website nutzt dieselbe strenge Regel und lädt nichts von fremden Servern.
+Paneroom ist eine öffentliche Beta, und es gab noch kein Sicherheitsaudit. Wie die App verschlüsselt, was der Server sieht und wo die Grenzen liegen, steht in [docs/security-design.md](docs/security-design.md). Die Regeln des Servers und ihre Gegenproben liegen in `supabase/`.
+
+Die folgenden Abschnitte beschreiben die Demo. Sie speichert nichts dauerhaft und sendet nichts. Die Content-Security-Policy in `demo/index.html` verbietet jeden Netzwerkzugriff. Die Website nutzt dieselbe strenge Regel und lädt nichts von fremden Servern.
 
 ## Was geschützt ist
 

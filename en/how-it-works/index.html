@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Paneroom works</title>
-<meta name="description" content="Create a space, add files, invite people, view, manage access. What runs in the demo today and what is planned for the app.">
+<meta name="description" content="Create a space, upload encrypted files, invite and approve people by link, view with a name in the watermark, end access.">
 <link rel="canonical" href="https://paneroom.com/en/how-it-works/">
 <link rel="alternate" hreflang="de" href="https://paneroom.com/de/how-it-works/">
 <link rel="alternate" hreflang="en" href="https://paneroom.com/en/how-it-works/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paneroom">
 <meta property="og:title" content="How Paneroom works">
-<meta property="og:description" content="Create a space, add files, invite people, view, manage access. What runs in the demo today and what is planned for the app.">
+<meta property="og:description" content="Create a space, upload encrypted files, invite and approve people by link, view with a name in the watermark, end access.">
 <meta property="og:url" content="https://paneroom.com/en/how-it-works/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://paneroom.com/assets/og-en.png">
@@ -36,30 +36,31 @@
     <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu" aria-expanded="false">Menu</button>
     <ul id="menu" class="menu" popover><li><a href="../../en/how-it-works/" aria-current="page">Product</a></li><li><a href="../../en/#use-cases">Use cases</a></li><li><a href="../../en/security/">Security</a></li><li><a href="../../en/faq/">FAQ</a></li>
       <li class="lang"><a href="../../de/how-it-works/" hreflang="de" lang="de" aria-label="This page in German">Deutsch</a></li>
-      <li class="menu-cta"><a class="btn small" href="../../en/contact/">Join the waitlist</a></li>
+      <li class="login"><a href="../../app/">Sign in</a></li>
+      <li class="menu-cta"><a class="btn small" href="../../app/#/signup">Start free</a></li>
     </ul>
   </nav>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="page-head"><div class="wrap narrow">
   <h1>How Paneroom works</h1>
-  <p class="lead">Five steps from creating a space to ending access. Each step says whether it runs in the demo today or is planned for the app.</p>
+  <p class="lead">Five steps from creating a space to ending access. All of them run in the beta today. Encryption and decryption happen only in the browsers of the people involved.</p>
 </div></section>
 <section class="section"><div class="wrap">
   <h2 class="sr">The five steps</h2>
-  <ol class="steps"><li><h3>Create a space</h3><p>You create a space for a project or an occasion. Today: the demo has two ready-made sample spaces, a project space and a private vault. Planned: your own spaces with an account.</p></li><li><h3>Add files</h3><p>Your browser encrypts every file with its own key before it is stored. Today: runs in the demo, including drag and drop and sharing from the Android gallery. Planned: upload to a server in the EU that only sees encrypted data.</p></li><li><h3>Invite people</h3><p>You invite people by link and enter their name. Today: the people in the demo are fixed. Planned: invitations by link, with no account needed for readers.</p></li><li><h3>View</h3><p>Invited people see the content in the browser, with their name and the time as a watermark. When the window loses focus, the view blurs. Today: runs in the demo.</p></li><li><h3>Manage access</h3><p>You see who opened what, and you end access. Every person involved can delete. Today: access log, ending access and deleting run in the demo, all in your browser. Planned: the same across real devices and a server that sees no content.</p></li></ol>
+  <ol class="steps"><li><h3>Create a space</h3><p>You create a space for a project or an occasion. Even the name of the space is encrypted before it leaves your browser.</p></li><li><h3>Add files</h3><p>Your browser encrypts every file with its own key and uploads only the ciphertext, to a server in Frankfurt am Main. PDF, images, text, audio and video up to 25 MB per file.</p></li><li><h3>Invite people</h3><p>You create a personal link for every person and enter their name. Whoever opens the link creates a free account. You see the email address and approve the person. Only then do they receive keys.</p></li><li><h3>View</h3><p>Approved people see the content in the browser, with their name, email address and the time as a watermark. When the window loses focus, the view disappears. There is no download.</p></li><li><h3>Manage access</h3><p>The access log shows who opened which file, when and for how long. When you end someone's access, the server deletes that person's keys. You can delete files and spaces at any time.</p></li></ol>
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>Try it yourself</h2>
-  <p>In the project space of the demo, you give a script to Jonas as the production, open it as Jonas with his name as a watermark and then end his access. In the private vault, you approve a file for Tarek as Lena. The demo is in German.</p>
-  <a class="btn" href="../../demo/">Open the demo</a>
+  <p>Create a free account, or play through the flow in the demo first, without an account. There you give a script to Jonas as the production, open it as Jonas and then end his access. The app and the demo are in German for now.</p>
+  <div class="actions"><a class="btn" href="../../app/#/signup">Start free</a><a class="btn ghost" href="../../demo/">Open the demo</a></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">
-    <div class="foot-brand"><a class="brand" href="../../en/"><img src="../../assets/icon.svg" alt="" width="24" height="24">paneroom</a><p>Paneroom is in development. The browser demo is public, the app comes next.</p></div>
+    <div class="foot-brand"><a class="brand" href="../../en/"><img src="../../assets/icon.svg" alt="" width="24" height="24">paneroom</a><p>Paneroom is a public beta: free, in your browser, in German for now.</p></div>
     <nav aria-label="Use cases"><h2>Use cases</h2><ul><li><a href="../../en/film-media/">Film & Media</a></li><li><a href="../../en/agencies-teams/">Agencies & Teams</a></li><li><a href="../../en/private-personal/">Private & Personal</a></li></ul></nav>
-    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="../../en/how-it-works/">How it works</a></li><li><a href="../../en/security/">Security</a></li><li><a href="../../en/faq/">FAQ</a></li><li><a href="../../en/roadmap/">Roadmap</a></li><li><a href="../../demo/">Browser demo</a></li></ul></nav>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="../../en/how-it-works/">How it works</a></li><li><a href="../../en/security/">Security</a></li><li><a href="../../en/faq/">FAQ</a></li><li><a href="../../en/roadmap/">Roadmap</a></li><li><a href="../../demo/">Browser demo</a></li><li><a href="../../app/">Open the app</a></li></ul></nav>
     <nav aria-label="Paneroom"><h2>Paneroom</h2><ul><li><a href="../../en/about/">About Paneroom</a></li><li><a href="../../en/contact/">Contact</a></li><li><a href="https://github.com/hopperhater123-wq/paneroom">Source code on GitHub</a></li></ul></nav>
   </div>
   <div class="foot-legal"><p>Open source under AGPL-3.0</p><ul><li><a href="../../en/imprint/">Legal notice</a></li><li><a href="../../en/privacy/">Privacy policy</a></li></ul></div>

@@ -1,10 +1,15 @@
 # Paneroom
 
-Paneroom ist ein Ende-zu-Ende verschlüsselter Tresor für Fotos, Videos und Dokumente. Eine Datei öffnet sich nur, wenn alle Beteiligten zustimmen. Löschen kann jeder allein. Jede Ansicht trägt den Namen der Person, die schaut.
+Paneroom zeigt vertrauliche Dateien, ohne sie herauszugeben: Drehbücher, Pitch-Decks, Entwürfe, private Fotos. Der Browser verschlüsselt alles, bevor es hochgeladen wird. Eingeladene Personen sehen die Dateien im Browser, mit ihrem Namen als Wasserzeichen, und der Ersteller sieht, wer was wann geöffnet hat.
 
 Der Name verbindet *pane*, die Glasscheibe, und *room*, den Raum. Paneroom ist ein Raum hinter Glas: Man sieht hinein, kann aber nichts mitnehmen. So soll die App mit Inhalten umgehen.
 
-> **Paneroom ist ein Prototyp.** Die Verschlüsselung ist echt, alles andere ist eine Demo im Browser. Es gibt kein Sicherheitsaudit und keinen Server. Schütze damit keine wirklich privaten Inhalte.
+> **Paneroom ist eine öffentliche Beta.** Die App unter https://paneroom.com/app/ läuft mit Konten und einem Server in Frankfurt am Main. Es gibt noch kein Sicherheitsaudit. Leg nichts ab, dessen Verlust oder Bekanntwerden dir schaden würde.
+
+- `app/` die App: Anmelden, Räume, verschlüsselter Upload, Einladung per Link mit Freigabe, Viewer mit Wasserzeichen, Protokoll, Zugang beenden. pdf.js liegt unverändert in `app/vendor/pdfjs` (Apache-2.0).
+- `supabase/` Tabellen, Zeilenregeln, Serverfunktionen und Gegenproben des Servers.
+- `demo/` die Demo ohne Server, mit Projektraum und privatem Tresor.
+- `docs/security-design.md` wie die Verschlüsselung gebaut ist und wo sie Grenzen hat.
 
 ## Ausprobieren
 
@@ -68,7 +73,9 @@ src/crypto.js         Kryptokern mit seal, open, splitKey, combineKey, reshare, 
 src/project.js        Demo, Projektraum: Dateien an benannte Personen, Wasserzeichen, Protokoll, Zugang beenden
 src/app.js            Demo, privater Tresor: Freigabe durch beide, Viewer, Wasserzeichen und Löschen
 src/style.css         Gestaltung
-test/crypto.test.js   Tests für den Kryptokern, Aufruf mit node --test
+test/crypto.test.js   Tests für den Kryptokern der Demo, Aufruf mit node --test
+test/keys.test.js     Tests für die Schlüssel der App
+test/app_e2e.py       Durchlauf der App mit zwei Personen gegen einen nachgebauten Server
 ```
 
 ### So benutzt du den Kryptokern

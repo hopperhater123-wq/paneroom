@@ -91,6 +91,9 @@ main:focus{outline:none}
 .hero-grid{display:grid;gap:clamp(40px,6vw,72px);align-items:center}
 @media (min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
 .hero .lead{max-width:34ch}
+/* Stand auf einen Blick, bevor man den Rest liest */
+.status-pill{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:14px;font-weight:600}
+.status-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px rgba(20,20,20,.3)}
 
 /* Das Bild: Drehbuch im geschützten Viewer, Wasserzeichen mit Namen */
 .viewer{margin:0;width:100%;max-width:560px;justify-self:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;
@@ -258,9 +261,10 @@ mark.missing{background:#FDE7C4;color:#6B3A00;padding:1px 6px;border-radius:4px;
   .btn{transition:background .15s,color .15s,box-shadow .15s,scale .15s ease-out}
   .btn:active{scale:.97}
   .hero-copy>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
-  .hero-copy>:nth-child(2){animation-delay:.07s}
-  .hero-copy>:nth-child(3){animation-delay:.14s}
-  .hero-copy>:nth-child(4){animation-delay:.21s}
+  .hero-copy>:nth-child(2){animation-delay:.06s}
+  .hero-copy>:nth-child(3){animation-delay:.12s}
+  .hero-copy>:nth-child(4){animation-delay:.18s}
+  .hero-copy>:nth-child(5){animation-delay:.24s}
   .viewer{animation:rise .7s cubic-bezier(.2,.7,.2,1) .12s both}
   .viewer-wm{animation:stamp .45s ease-out .8s both}
 }

@@ -164,10 +164,11 @@ export const PAGES = {
       body: `
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
+    <p class="status-pill">In Entwicklung, Warteliste offen</p>
     <h1>Zeigen, ohne herzugeben.</h1>
     <p class="lead">Drehbücher, Pitch-Decks und Entwürfe zeigen, ohne die Datei herauszugeben. Jede Ansicht trägt den Namen der Person, die liest.</p>
     <div class="actions"><a class="btn" href="${c.href("contact")}">Auf die Warteliste</a><a class="btn ghost" href="${c.root}demo/">${play}Demo ansehen</a></div>
-    <p class="note">Paneroom ist in Entwicklung. Die Demo läuft im Browser und sendet keine Daten. Wechsle kurz das Fenster: Die Beispielseite verschwimmt.</p>
+    <p class="note">Die App gibt es noch nicht. Die Demo läuft im Browser und sendet keine Daten. Wechsle kurz das Fenster: Die Beispielseite verschwimmt.</p>
   </div>
   ${pane("de")}
 </div></section>
@@ -241,10 +242,11 @@ ${ctaBand(c, "Du produzierst Film oder Serie?", "Trag dich auf die Warteliste ei
       body: `
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
+    <p class="status-pill">In development, waitlist open</p>
     <h1>Show it without handing it over.</h1>
     <p class="lead">Show scripts, pitch decks and designs without handing over the file. Every view carries the name of the person reading.</p>
     <div class="actions"><a class="btn" href="${c.href("contact")}">Join the waitlist</a><a class="btn ghost" href="${c.root}demo/">${play}View the demo</a></div>
-    <p class="note">Paneroom is in development. The demo runs in your browser and sends no data. The demo is in German. Switch to another window for a moment: the sample page blurs.</p>
+    <p class="note">The app does not exist yet. The demo runs in your browser, sends no data and is in German. Switch to another window for a moment: the sample page blurs.</p>
   </div>
   ${pane("en")}
 </div></section>
